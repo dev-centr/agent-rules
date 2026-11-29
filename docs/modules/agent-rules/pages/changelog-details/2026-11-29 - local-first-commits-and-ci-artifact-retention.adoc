@@ -1,0 +1,20 @@
+= 2026-11-29
+:hide-page:
+:navtree-parent: changelog.adoc
+:page-audience: Maintainers and AI coding agents tracking this policy change
+:page-usage-context: Changelog detail for local-first close-out and GitHub Actions artifact retention
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Grok Bot
+:page-last-edited: 2026-11-29
+
+== Local-first commits and CI artifact retention
+
+Standing end-of-run close-out used to commit **and push** after every productive chat, so work would sync across machines and land on PR branches automatically. That also fired GitHub Actions on every iteration, stacked 90-day `actions/upload-artifact` uploads (the default when `retention-days` is omitted), and made it hard to stack follow-up work on one local branch.
+
+== Summary of changes
+
+* Rewrote `general/end-of-run.md` as **local-first**: commit on a feature branch, report the hash, and do not push unless the user explicitly asks to push or deploy. A gentle daily unpushed-commits check (hive-watch ahead/dirty status and skill `routine-ledger`) replaces any background auto-push timer.
+* Documented **branch stacking**: in solo owned repos, continue on the same local feature branch or an open PR branch; reserve separate PRs for shared repos, forks, or isolated review.
+* Added `general/ci-artifact-retention.md` and xref:ci-artifact-retention.adoc[CI artifact retention]: required `retention-days` (`1` release handoff, `3` CI/debug), split fast artifact-free push/PR CI from tag / `workflow_dispatch` packaging, `concurrency` with `cancel-in-progress: true` on push/PR workflows, and a 7-day-or-less org/repo default as a backstop that agents must not change unless asked.
+* Updated skills `git-commit`, `push-code`, `polyglot-ci` (including `workflow.yml`), `ship-app`, `draft-pr`, `github-repo-access`, `demo-site-wiring`, `routine-ledger`, plus `user.md`, `AGENTS.md`, `general/global.md`, `general/parallel-git-closeout.md`, `general/github-push-routing.md`, `general/github-actions-versions.md`, `general/hive-watch.md`, `general/harness.md`, `harness.example.md`, `agents/demos-and-push.md`, and the end-of-run, actor-model, and agent-harness docs pages.
+* Skill `issues-repo-record` on `ISSUES_REPO` still commits and pushes — that filing path is unchanged.

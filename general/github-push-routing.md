@@ -7,7 +7,7 @@ Discovery + cache: skill `github-repo-access`; machine cache in `$CODE_ROOT/mach
 
 ## Rule
 
-Before **push** (including end-of-run), the agent probes **this user's effective access** on the target repo and follows the route — even when the user or a teammate asked to push.
+Before **push** (only when the user asked to push or deploy — `general/end-of-run.md` is commit-only by default), the agent probes **this user's effective access** on the target repo and follows the route — even when the user or a teammate asked to push.
 
 Load skill **`github-repo-access`** when push or PR is in scope.
 
@@ -34,7 +34,7 @@ When the user asks to **push** (or repeats a teammate's push instruction) but ro
 2. Say what you **will** do (open PR, push fork branch).
 3. Suggest they **share this text or a screenshot** with whoever told them to push — often missing **write** role, wrong remote, or branch protection — not something to override in the agent.
 
-Do not treat standing end-of-run authorization (`general/end-of-run.md`) as permission to bypass GitHub.
+Do not treat standing end-of-run **commit** authorization (`general/end-of-run.md`) as permission to push, or as permission to bypass GitHub when a push *was* requested.
 
 ## Exceptions
 
@@ -47,5 +47,5 @@ Do not treat standing end-of-run authorization (`general/end-of-run.md`) as perm
 - Skill `github-repo-access`
 - Skill `push-code` — probes before step 4 push
 - Skill `draft-pr` — when route is `branch_pr` or `fork_pr`
-- `general/end-of-run.md` — permission-aware end-of-run
+- `general/end-of-run.md` — local-first commit; permission-aware when a push is requested
 - `machine.example.md` — cache block template

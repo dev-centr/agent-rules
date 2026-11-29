@@ -50,4 +50,4 @@ Names borrow from Gentoo Portage profiles (`default/linux/amd64/23.0/desktop`), 
 - Skill `polyglot-ci` — CI matrix mechanics
 - Skill `tag-release` — version tags
 - Skill `ship-app` — Band A installers still required on top of zip slices
-- `general/end-of-run.md` — commit/push after editing patterns
+- `general/end-of-run.md` — commit locally after editing patterns; push only when asked

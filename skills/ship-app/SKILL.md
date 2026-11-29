@@ -36,7 +36,7 @@ Treat these as required or adapted per the delivery-class matrix **before** call
 - Debug dump (redacted)
 - Update path
 - Installer / package
-- CI release pipeline (current action majors per `general/github-actions-versions.md`; `.github/dependabot.yml` for github-actions, grouped, monthly)
+- CI release pipeline (current action majors per `general/github-actions-versions.md`; `.github/dependabot.yml` for github-actions, grouped, monthly; split fast artifact-free CI from tag/`workflow_dispatch` packaging, and set `retention-days` on every upload — `general/ci-artifact-retention.md`, skill `polyglot-ci`)
 
 Copy the matching **delivery-class** auxiliary matrix (desktop / web / mobile) into the project plan; ship Band A first.
 

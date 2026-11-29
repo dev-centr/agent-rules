@@ -16,7 +16,7 @@ Policy detail: `general/github-push-routing.md`.
 
 ## When to run
 
-- Before **push** or **end-of-run push** in a repo (skill `push-code` calls this)
+- Before an **authorized push** in a repo (skill `push-code` calls this when the user asked to push or deploy)
 - Before **PR** when upstream write is missing (skill `draft-pr` pairs with this)
 - User asks to **push** but access may not allow it
 - First push/PR in a repo this session and cache is stale (>24h) or missing
@@ -112,7 +112,7 @@ When the user (or a teammate's instruction relayed through them) asked to **push
 3. If the user believes they should have access, ask them to **screenshot or paste** the agent's explanation (or `gh repo view --json viewerPermission`) and share with whoever told them to push — often a **policy or role** fix, not an agent override.
 4. Do **not** force-push, bypass protection, or push to upstream without write.
 
-Standing end-of-run push (`general/end-of-run.md`) **defers** to this skill when route ≠ `direct_push` — use PR path instead of failing silently.
+When a push **was requested**, `general/end-of-run.md` **defers** to this skill when route ≠ `direct_push` — use PR path instead of failing silently. End-of-run itself does not push.
 
 ## Related
 

@@ -2,7 +2,7 @@
 
 **Scope:** owned orgs only - DevCentr, HCI-Nerdz, OpenShellOrg, and related owned orgs. This is **not** a default for every AI user; it is house workflow for these orgs.
 
-Skill body: **`demo-site-wiring`**. End-of-run push: skill **`push-code`** / `general/end-of-run.md`.
+Skill body: **`demo-site-wiring`**. End-of-run close-out: skill **`git-commit`** / `general/end-of-run.md` (push only when asked — skill **`push-code`**).
 
 ## UI concepts ship with demos
 
@@ -14,16 +14,16 @@ When inventing or shipping a **new UI concept / idea** (interactive explainer, l
 
 Agents should load `demo-site-wiring` on these triggers without waiting for an explicit "make a demo" ask.
 
-## Do not suppress push / PR for demo prototyping
+## Do not skip local commits for demo prototyping
 
-Prototyping often wants local iteration before or beside commit + PR. That tension was considered and **rejected as a reason to disable auto push/PR**.
+Prototyping often wants local iteration before a PR. That is fine — house policy is already local-first — but it is **not** a reason to leave demo work uncommitted in chat memory.
 
-- Keep standing end-of-run commit + push (`push-code`) and normal PR norms.
-- Local preview is encouraged and does **not** block push.
-- Iterate by subsequent commits and PR updates - do **not** hold the first push "until the demo feels done."
-- Goal: avoid cross-machine friction; push so work is visible elsewhere.
+- Keep standing end-of-run **local commits** (`git-commit`) and stack on the same branch.
+- Local preview is encouraged. **Push and open or update a PR only when asked.**
+- Iterate by subsequent local commits until the user wants the work published.
+- Goal: keep demo work in git; publish when asked, not on a timer.
 
-**Parallel waves are different:** deferring push until concurrent workers finish (`general/parallel-git-closeout.md`) is **not** “suppress push for prototyping.” Still push once at wave/session close — just do not let every Task leaf hit the remote mid-swarm.
+**Parallel waves:** workers and the coordinator stay commit-only (`general/parallel-git-closeout.md`) unless the user asked to push. That is the same local-first rule, not a special demo exception.
 
 ## Suite / variant anchoring visuals
 

@@ -1,11 +1,11 @@
-= End-of-run commit, push, and PR updates
-:navtitle: End-of-run commit and push
-:description: Why DevCentr agents commit, push, and update PRs before finishing a chat — multi-machine sync, review in PRs, auditable push history.
-:page-audience: Contributors and maintainers who wonder why agents auto-commit after every chat
+= End-of-run commit (local-first)
+:navtitle: End-of-run commit (local-first)
+:description: Why DevCentr agents commit locally at the end of a chat and wait for an explicit push or deploy request — local testing, stacked branches, and a daily unpushed-commits reminder instead of auto-push.
+:page-audience: Contributors and maintainers who wonder why agents commit locally after a chat and do not push automatically
 :page-usage-context: Explanation on the docs hub; portable rule in `general/end-of-run.md`
 :page-orig-author: Ryan Johnson
-:page-last-author: Cursor agent on behalf of Ryan Johnson
-:page-last-edited: 2026-09-10
+:page-last-author: name=Ryan Johnson; harness=Grok Bot
+:page-last-edited: 2026-11-29
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -21,69 +21,64 @@ Last updated:: {page-last-edited}
 ****
 endif::[]
 
-If someone's agent keeps committing and pushing at the end of every chat — or updating an open pull request — that is intentional house policy, not a runaway loop.
+If an agent commits at the end of a chat and then **stops without pushing**, that is intentional house policy, not a stuck run.
 
 == The rule (short)
 
-When an agent run **changes files** in an owned repo, it closes the run with **logical commits**, a **push**, and (when a PR is in play) **PR updates** — unless you said not to commit or push.
+When an agent run **changes files** in an owned repo, it closes the run with **logical commits** on a feature branch and **does not push**, unless you explicitly asked to push, deploy, or open a PR.
+
+The agent reports the repo, branch, and commit hash so you can review and ask for a push later.
 
 Portable source: link:https://github.com/dev-centr/agent-rules/blob/main/general/end-of-run.md[`general/end-of-run.md`] in the agent-rules repo.
-Skills: `push-code`, `git-commit`, `draft-pr`.
+Skills: `git-commit` (default close-out), `push-code` (only when push was requested), `draft-pr`.
 
 == Why we do it
 
-=== Easier to reason about than chat memory
+=== Test and iterate locally first
 
-Chat threads are a poor system of record. At the end of a day you should not have to reopen old conversations to remember what still needs committing, pushing, or opening as a PR.
+Pushing every agent turn fires GitHub Actions. Heavy packaging workflows (multi-OS installers, large artifact uploads) are expensive in time and in Actions storage. Local tests and builds catch problems before a push is warranted.
 
-Standing end-of-run close-out makes **git and the remote** the source of truth. The last reply in a chat corresponds to a synced tree on GitHub (or your forge).
+=== Stack work on one branch
 
-=== Two machines at once
+In solo owned repos, follow-up work should land on the **same local feature branch** (or on an already-open PR branch) until you have tested the stack and asked to publish. Opening a new PR for every agent turn, or waiting for a previous PR to merge before continuing, gets in the way of stacked changes.
 
-Many of us develop on **laptop and desktop** in the same week — sometimes the same day. When every productive chat ends with push:
+Reserve separate PRs for shared repos, forks of upstream projects, or changes that actually need isolated review.
 
-* The other machine can `git pull` and continue without guessing which chat last touched the repo.
-* You are not carrying uncommitted work across sleep, travel, or a different IDE session.
-* Hive-watch and normal git workflows see the same HEAD on both boxes.
+=== Git is still the system of record
 
-=== Contributors and review in pull requests
+Chat threads are a poor place to leave uncommitted work. End-of-run **commits** keep the change in git on your machine. They do not have to hit the remote immediately.
 
-For org-owned work, changes should land in **pull requests** where review happens — not as a pile of local-only edits tied to one chat session.
+=== Forgotten pushes get a reminder, not a timer
 
-End-of-run push keeps the PR branch current. Iteration is **later commits and PR updates**, not “wait until the demo feels done” (see xref:changelog-details/2026-08-28 - demos-and-push-workflow.adoc[Demos + push workflow]).
+A silent 24-hour auto-push is a bad fit: it can publish half-finished experiments, collide with another agent's edits, or fire while a machine is asleep.
 
-=== Auditing updates on GitHub
+A **gentle daily unpushed-commits check** lists local repos with unpushed commits or leftover dirty trees and waits for you to decide. Hive-watch ahead/behind status can feed that list. Nothing in that reminder runs `git push`.
 
-GitHub records each push to a PR branch:
+=== Two machines
 
-* The **Commits** tab lists every commit on the branch.
-* The PR **timeline** shows when new commits arrived.
-* Reviewers can inspect individual commit diffs and compare how the PR changed between pushes.
-
-You do not lose history when an agent pushes several times across chats — each push adds reviewable commits (normal `git push`, not force-push to shared branches).
+When you want the other machine to continue the same work, ask to push (or pick items from the daily list). Standing auto-push is not required just in case both desks are in use.
 
 == When it does *not* apply
 
-* You explicitly said not to commit or not to push.
+* You explicitly said not to commit.
+* You **explicitly asked to push or deploy** — then skill `push-code` (and `github-repo-access` routing) applies.
 * Secrets are present — stop and warn; never commit them.
-* Push would require force to `main`/`master`, or there is no upstream — report instead of forcing.
+* Detached HEAD or a commit hook failure — report instead of bypassing hooks.
 * Read-only / ask mode where the harness forbids writes.
-* **Parallel worker leaves** in a multitask / multi-subagent / harness swarm wave — those nodes **commit locally** and defer push to the coordinator after the wave (cuts remote CI rebuild storms). Detail: link:https://github.com/dev-centr/agent-rules/blob/main/general/parallel-git-closeout.md[`general/parallel-git-closeout.md`].
+* Skill `issues-repo-record` on `ISSUES_REPO` — that filing repo still commits **and** pushes.
+* **Parallel worker leaves** in a multitask / multi-subagent / harness swarm wave — those nodes **commit locally**; the coordinator also stays commit-only unless you asked to push. Detail: link:https://github.com/dev-centr/agent-rules/blob/main/general/parallel-git-closeout.md[`general/parallel-git-closeout.md`].
 
-== Parallel waves (deferred push)
+== Parallel waves
 
-Standing end-of-run push still applies to the **session**, not to every concurrent Task leaf.
+Workers and the parent stay **commit-only**. Parents must put `GIT_CLOSEOUT=commit-only` in the worker prompt and omit any “push before final reply” language. Cursor often copies always-on rules into subagents; without an explicit omit, a stale brief can still tell a leaf to push.
 
-* **Workers** — `GIT_CLOSEOUT=commit-only` / `coordinator-batch`: commit only unless that worker needs the remote *now* to validate.
-* **Parent / coordinator** — after workers finish, one batched `push-code` per affected repo.
-* **Briefing** — parents must put the close-out line in the worker prompt and **omit** standing “push before final reply” text. Cursor often copies always-on rules into subagents; without an explicit omit, every leaf pushes and CI queues pile up.
-
-DevCentr harness stores `gitCloseout` on each node and injects a system addendum on spawn so inherited push authorization cannot silently win. Variable: `GIT_CLOSEOUT` in `$CODE_ROOT/harness.md`.
+DevCentr harness stores `gitCloseout` on each node and injects a system addendum on spawn. Variable: `GIT_CLOSEOUT` in `$CODE_ROOT/harness.md`.
 
 == Related
 
+* xref:ci-artifact-retention.adoc[CI artifact retention] — why routine pushes should not upload heavy artifacts
 * xref:harness-neutral.adoc[Harness-neutral architecture] — where portable rules vs machine-local config live
-* xref:skills-catalog.adoc[Skills catalog] — `push-code`, `git-commit`, `draft-pr`
+* xref:skills-catalog.adoc[Skills catalog] — `git-commit`, `push-code`, `draft-pr`
 * xref:actor-model-agentic-ui.adoc[Actor-model agentic UI] — task nodes + wait graph
 * xref:agent-harness.adoc[Agent harness] — runtime that injects close-out briefs
-* link:https://github.com/dev-centr/agent-rules/blob/main/agents/demos-and-push.md[`agents/demos-and-push.md`] — do not suppress push/PR while prototyping demos (wave-end push still happens)
+* link:https://github.com/dev-centr/agent-rules/blob/main/agents/demos-and-push.md[`agents/demos-and-push.md`] — still **commit** demo work at close-out; push only when asked

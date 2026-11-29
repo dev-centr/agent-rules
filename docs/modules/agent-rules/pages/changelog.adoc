@@ -22,11 +22,20 @@ endif::[]
 
 == 2026-11-29
 
+Local-first close-out, short-lived GitHub Actions artifacts, and UX defaults.
+
 === UX defaults for auth tabs and single-row phone headers
 
 * Added portable rule `general/ux-defaults.md`, on-demand skill `ux-defaults` (`skills/ux-defaults/SKILL.md`), catalog entry in `skills/CATALOG.md`, and thin pointers in `user.md`, `general/view-conformance.md`, `skills/view-conformance/SKILL.md`, and `skills/web-ui-design-references/SKILL.md`.
 * Records advisory product defaults — not `view-check` rules — for a tabbed Sign in / Join (or Log in / Sign up) switcher with Sign in preselected, and a single-row phone header with a hamburger menu and role-based slots. A product may set them aside when it has a reason.
 * Detail: xref:changelog-details/2026-11-29 - ux-defaults.adoc[UX defaults for auth tabs and single-row phone headers].
+
+=== Local-first commits and CI artifact retention
+
+* End-of-run close-out is now **commit locally, do not push** unless the user asks to push or deploy (`general/end-of-run.md`). No background auto-push timer; a gentle daily unpushed-commits check lists leftovers instead. Solo repos stack on the same local feature branch (or an open PR branch); separate PRs stay for shared repos, forks, or isolated review.
+* New portable rule `general/ci-artifact-retention.md` and docs page xref:ci-artifact-retention.adoc[CI artifact retention]: every `actions/upload-artifact` step must set `retention-days` (`1` for release handoff, `3` for CI/debug), heavy packaging stays on `v*` tags and `workflow_dispatch`, push/PR workflows get `concurrency` / `cancel-in-progress: true`, and org/repo default retention of 7 days or less is a backstop (not changed by agents unless asked).
+* Wired through `user.md`, `AGENTS.md`, `general/global.md`, `general/parallel-git-closeout.md`, skills `git-commit`, `push-code`, `polyglot-ci` (template included), `ship-app`, `routine-ledger`, and the end-of-run docs page.
+* Detail: xref:changelog-details/2026-11-29 - local-first-commits-and-ci-artifact-retention.adoc[Local-first commits and CI artifact retention].
 
 == 2026-11-24
 

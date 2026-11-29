@@ -146,13 +146,12 @@ Do **not** skip intermediates (e.g. labeling the org crumb “HCI Nerdz” while
 
 Reference implementations: `HCI-Nerdz/context-edge` (selector → separate pages); `HCI-Nerdz/virtual-pages` (hub → `/edge|preview|contrast/`); `HCI-Nerdz/shell-context-demo` (in-page tabs + swapping mockup); org catalog example: `HCI-Nerdz/HCI-Nerdz.github.io` `src/lib/demos.ts`.
 
-## Push / PR while prototyping (anti-suppression)
+## Commits while prototyping
 
-Do **not** disable standing end-of-run commit/push (`push-code`) or normal PR norms because demo work is “still prototyping.”
+Do **not** skip end-of-run **local commits** (`git-commit`, `general/end-of-run.md`) because demo work is “still prototyping.”
 
-- Local preview is encouraged; it does **not** block push.
-- Iterate via subsequent commits and PR updates.
-- Cross-machine visibility beats holding the first push until the demo feels finished.
+- Local preview is encouraged. Push and open or update a PR only when asked.
+- Iterate via subsequent local commits on the same branch until the user wants the work published.
 
 ## Conflicts
 

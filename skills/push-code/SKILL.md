@@ -2,18 +2,17 @@
 name: push-code
 description: >-
   Use when pushing code, git push, push changes, push to remote, push my
-  commits, on pushing code, when the user asks to push, at the end of an
-  agent run that changed files (standing end-of-run authorization), after
-  github-repo-access routes branch_pr or fork_pr, or when a multitask /
-  multi-subagent / harness wave finishes and deferred worker commits need
-  one batched push (GIT_CLOSEOUT, parallel-git-closeout, commit-only workers).
+  commits, on pushing code, or when the user asks to push or deploy. Do not
+  auto-push at end of run (local-first — skill git-commit / general/end-of-run.md).
+  Also after github-repo-access routes branch_pr or fork_pr following an
+  authorized push request.
 ---
 
 # Push code
 
-Push when the user asked **or** when closing an agent run that changed files (`general/end-of-run.md`). If they only asked to commit (and not to push, and it is not end-of-run), use skill `git-commit` and stop before push.
+Push when the user **explicitly asked** to push or deploy. End-of-run close-out is **commit-only** (`general/end-of-run.md`): if they did not ask to push, use skill `git-commit` and stop before push. Do not add a background auto-push timer.
 
-**When asked why** commit/push runs after every chat: cite `general/end-of-run.md` § Why — work lives on the remote instead of in chat memory (especially across two machines); PRs carry reviewable commits; GitHub keeps per-push history on the PR branch.
+**When asked why** agents commit at the end of a chat but do not push: cite `general/end-of-run.md` § Why — local tests and stacked branches stay on the machine until you ask to publish; a daily unpushed-commits check (not a 24-hour auto-push) surfaces forgotten work; PRs are for shared repos, forks, or isolated review.
 
 **Exception:** skill `issues-repo-record` — every `ISSUES_REPO` record ends with push (including media backup under `images/`, and image-only pushes before embed on the raw-URL fallback).
 
@@ -24,7 +23,7 @@ In **multitask / multi-subagent / harness swarm** waves (`general/parallel-git-c
 | Who | Action |
 | --- | --- |
 | **Worker** (`GIT_CLOSEOUT=commit-only` or `coordinator-batch`) | Skill `git-commit` only — **do not** run this skill’s push step unless push is required *now* to validate (CI the worker owns, preview URL, forge attach needing remote). |
-| **Coordinator / parent** (after workers finish) | Run this skill once per affected repo — batched push to cut remote CI rebuild wait. |
+| **Coordinator / parent** (after workers finish) | Finish remaining logical commits (`git-commit`). **Do not push** unless the user asked to push or deploy. |
 
 Parents launching Cursor Task (or peers): put `GIT_CLOSEOUT=commit-only` in the worker prompt and **omit** standing “push before final reply” text from that brief. Do not assume copied always-on rules will self-suppress.
 

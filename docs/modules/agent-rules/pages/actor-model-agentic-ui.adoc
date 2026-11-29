@@ -178,9 +178,9 @@ Subagents declare subscriptions ahead of time:
 
 Example subscription on a node struct: `waitOn: [{ node: "task-cla", mode: "warn" }]`.
 
-== Git close-out (deferred push)
+== Git close-out (commit-only)
 
-Parallel `task` nodes must not each inherit standing end-of-run **push**. High-volatility waves (2+ concurrent non-terminal tasks) default leaves to **`coordinator-batch` / `commit-only`**: commit locally; the coordinator pushes once after the wave.
+Parallel `task` nodes must not each inherit a push. High-volatility waves (2+ concurrent non-terminal tasks) default leaves to **`coordinator-batch` / `commit-only`**: commit locally; the coordinator also commits only, and pushes solely when the user asked (`general/end-of-run.md`).
 
 The harness records `gitCloseout` on the node and injects a **system addendum** on spawn / provider session so copied always-on push rules cannot silently win (the Cursor Task failure mode).
 
@@ -192,7 +192,7 @@ The harness records `gitCloseout` on the node and injects a **system addendum** 
 | Commit OK; no push unless validation needs the remote now
 
 | `per-node`
-| Single-agent / low volatility — commit + push on that node’s close-out
+| Single-agent / low volatility — commit locally on that node’s close-out; push only if the user asked
 
 | `off`
 | No automatic close-out for this node

@@ -15,7 +15,7 @@ These apply universally unless a profile says otherwise.
 - When working from a to-do list in a file, use checkmark emojis to mark off completed items in the file.
 - Update changelogs according to the style already detected in the repository.
 - **Sync with remote before multi-file work:** in each affected git repo, `git fetch` and check `git status -sb` for `behind`. If the branch tracks a remote and is behind, pull/rebase (or merge) **before** coding. Do not invent a large change set against a stale local HEAD.
-- **End of agent run:** after file changes, logical commits + push before the final reply — `general/end-of-run.md` (skill `push-code`).
+- **End of agent run (local-first):** after file changes, logical commits and **no push** unless asked to push or deploy — `general/end-of-run.md` (skill `git-commit`; skill `push-code` when push was requested). Actions artifact policy: `general/ci-artifact-retention.md`.
 - **Sync skills/rules on drift:** skill `sync-agent-rules` — detail `general/rules-skills-sync.md`. Set version = `$AGENT_RULES_PATH` git SHA stamped in `$CODE_ROOT/harness.md`.
 - **Diagram SVG output:** whenever creating, rendering, exporting, or substantially editing a diagram in any context, load skill `diagram-svg-output`; ship standalone SVG with bundled light/dark presets and fixed output when required.
 

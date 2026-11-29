@@ -76,8 +76,8 @@ ACTOR_WAIT_GRAPH = warn | enforce | off
 ACTOR_NODE_STORE = jsonl-per-node | off
 
 # Git close-out for parallel / swarm work (see general/parallel-git-closeout.md)
-# coordinator-batch: task leaves commit locally; coordinator pushes after the wave (cuts CI thrash)
-# per-node: each node may commit+push on its own close-out (single-agent / low volatility)
+# coordinator-batch: task leaves commit locally; coordinator finishes remaining commits after the wave (no push unless asked)
+# per-node: each node commits locally on close-out; push only if the user asked (single-agent / low volatility)
 # off: no automatic close-out policy on nodes
 GIT_CLOSEOUT = coordinator-batch | per-node | off
 

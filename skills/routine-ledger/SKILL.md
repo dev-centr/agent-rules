@@ -89,6 +89,12 @@ Look for a record in repo rules, then `<org>/agent-rules`, then the owner's ledg
 
 Once per owner, and again only for a newly onboarded harness or org. Read `bootstrap/*.json5`. If that scope is `complete`, cover only history after `covered_until`. Register clear watches. List unclear ones for the owner.
 
+## 9. Daily unpushed-commits reminder
+
+House close-out is local-first (`general/end-of-run.md`): agents commit and do not auto-push. To catch work the user forgot to come back and publish, register a **gentle daily reminder** (do not register a delayed auto-push).
+
+The run should list repos under `$CODE_ROOT` with unpushed commits or leftover dirty trees (hive-watch `ahead` / `dirty` status is a good input) and stop. Never `git push` as part of the reminder.
+
 ## Tests
 
 `powershell -NoProfile -File skills/routine-ledger/test.ps1` checks this frontmatter, UTF-8/LF, and the schemas. The command's own checks are `dub test --compiler=ldc2` in `dev-centr/routine-timer`.

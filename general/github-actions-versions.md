@@ -128,5 +128,6 @@ Syntax reference: <https://docs.github.com/en/code-security/dependabot/working-w
 4. `pnpm/action-setup` has no `version` input when `package.json` declares `packageManager` (prefer `packageManager` only).
 5. `.github/dependabot.yml` exists with the grouped, monthly `github-actions` entry.
 6. After pushing, open the run and confirm there is no "Node.js 20 is deprecated" (or newer runtime) annotation.
+7. Every `actions/upload-artifact` step sets `retention-days` (`1` for release handoff, `3` for CI/debug). Heavy packaging is on tags / `workflow_dispatch` only. Push/PR workflows have `concurrency` with `cancel-in-progress: true`. Detail: `general/ci-artifact-retention.md`.
 
-Related: skill `polyglot-ci`, skill `bootstrap-org`, skill `tag-release` (major tags for actions you publish).
+Related: skill `polyglot-ci`, skill `bootstrap-org`, skill `tag-release` (major tags for actions you publish), `general/ci-artifact-retention.md`.

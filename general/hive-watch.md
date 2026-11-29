@@ -12,7 +12,7 @@ Prefer [**hive-watch**](https://github.com/dev-centr/hive-watch) — a **machine
 
 | Path | Content |
 | --- | --- |
-| `$CODE_ROOT/hive-watch.status.json` | Per-repo ahead / behind / dirty after last fetch |
+| `$CODE_ROOT/hive-watch.status.json` | Per-repo ahead / behind / dirty after last fetch (ahead + dirty feed the daily unpushed-commits reminder; never auto-push — `general/end-of-run.md`) |
 | `$CODE_ROOT/machine.md` | `<!-- hive-watch:begin -->` … **Last checked** ISO timestamp … `<!-- hive-watch:end -->` |
 
 Agents read those artifacts. Run skill **`hive-watch`** when installing or when the stamp is stale.
@@ -46,3 +46,4 @@ Never commit `machine.md`, `harness.md`, or `hive-watch.status.json`.
 - Skill `sync-agent-rules` (agent-rules/skills install — not the same as git remotes)
 - Skill `harness-setup`
 - `skills/BOOTSTRAP.md`
+- `general/end-of-run.md` — daily unpushed-commits check uses ahead/dirty status; does not push

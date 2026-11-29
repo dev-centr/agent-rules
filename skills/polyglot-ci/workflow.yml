@@ -1,5 +1,8 @@
 # Copy to .github/workflows/release.yml and replace the Build step.
 # Action majors verified 2026-10-06 (node24); recheck per general/github-actions-versions.md.
+# Artifact policy: general/ci-artifact-retention.md
+#   - packaging only on v* tags and workflow_dispatch (keep a separate artifact-free ci.yml on push/PR)
+#   - retention-days: 1 on release-handoff uploads
 # Also copy dependabot.yml (this folder) to .github/dependabot.yml.
 name: Release matrix
 
@@ -7,7 +10,11 @@ on:
   push:
     tags:
       - 'v[0-9]+.[0-9]+.[0-9]+'
-  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
 
 jobs:
   build:
@@ -38,6 +45,7 @@ jobs:
             app
             app.exe
             **/${{ matrix.triplet }}/**
+          retention-days: 1
 
   pack:
     if: github.ref_type == 'tag'
