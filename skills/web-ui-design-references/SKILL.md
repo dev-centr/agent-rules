@@ -40,4 +40,4 @@ Edit `$CODE_ROOT/github.com/dev-centr/general-knowledge/docs/modules/ROOT/pages/
 
 ## Before calling a design done
 
-Check layout against skill **`view-conformance`** (edge inset, page class, WCAG 2.2 target size, header fit, phone input size, muted-control reasons) and run `view-check`. Visual taste does not override those rules.
+Check layout against skill **`view-conformance`** (edge inset, page class, WCAG 2.2 target size, header fit, phone input size, muted-control reasons) and run `view-check`. Visual taste does not override those rules. For auth pages and phone headers, also apply the advisory defaults in skill **`ux-defaults`** (tabbed Sign in / Join, single-row menu) unless the product has a reason to differ; those are not `view-check` rules.

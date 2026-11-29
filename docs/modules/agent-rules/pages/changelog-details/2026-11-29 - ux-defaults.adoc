@@ -1,0 +1,19 @@
+= UX defaults for auth tabs and single-row phone headers
+:hide-page:
+:navtree-parent: changelog.adoc
+:page-audience: Maintainers and AI coding agents designing auth pages and phone headers
+:page-usage-context: Changelog detail for the advisory UX defaults rule and skill
+:page-orig-author: name=Ryan Johnson; harness=Grok Bot; model=unknown
+:page-last-author: name=Ryan Johnson; harness=Grok Bot; model=unknown
+:page-last-edited: 2026-11-29
+
+These are default patterns, not hard layout rules and not `view-check` checks. A product may set them aside when it has a reason.
+
+== Summary of changes
+
+* Added portable rule `general/ux-defaults.md` for:
+** A tabbed Sign in / Join (or Log in / Sign up) switcher at the top of auth forms, with Sign in preselected, instead of a subtle "Join now" footer link. Notes the Sign in vs Log in label tradeoff.
+** A single-row phone header (about 48px to 56px, at most three or four items) with a hamburger menu and role-based visible slots, preferred over a two-row phone header.
+* Added canonical skill `skills/ux-defaults/SKILL.md` and registered it in `skills/CATALOG.md`.
+* Added thin pointers from `user.md`, `general/view-conformance.md`, `skills/view-conformance/SKILL.md`, and `skills/web-ui-design-references/SKILL.md`, keeping the defaults clearly separate from automated `view-check` rules.
+* Human write-up: HCI Nerdz `ux-defaults.adoc`.

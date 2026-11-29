@@ -24,3 +24,7 @@ Web views meet the human layout rules in HCI Nerdz **View conformance** (`$CODE_
 ## Verify
 
 Snapshot the view with `view-check/examples/playwright/` (360, 390, and 1280px; light and dark), then run `view-check --profile mobile-web --snapshot-dir <dir>/mobile` and `view-check --profile web --snapshot-dir <dir>/desktop`. Exit 0 means no errors; read warnings and notes too.
+
+## Advisory UX defaults (not checked)
+
+Tabbed Sign in / Join forms and single-row phone headers with a hamburger menu are product defaults, not `view-check` rules. Load skill **`ux-defaults`** and see [`general/ux-defaults.md`](./ux-defaults.md). A second-row phone header still satisfies the checker when every control stays in view.

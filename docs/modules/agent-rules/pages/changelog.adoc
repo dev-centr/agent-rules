@@ -3,8 +3,8 @@
 :page-audience: Maintainers and readers tracking functional history of this component
 :page-usage-context: Timeline index on the docs hub; detail pages under `changelog-details/` inherit this audience unless scoped narrower
 :page-orig-author: Ryan Johnson
-:page-last-author: name=Ryan Johnson; harness=Antigravity; model=Gemini 4 Neon
-:page-last-edited: 2026-11-24
+:page-last-author: name=Ryan Johnson; harness=Grok Bot; model=unknown
+:page-last-edited: 2026-11-29
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -19,6 +19,14 @@ Latest contributor:: {page-last-author}
 Last updated:: {page-last-edited}
 ****
 endif::[]
+
+== 2026-11-29
+
+=== UX defaults for auth tabs and single-row phone headers
+
+* Added portable rule `general/ux-defaults.md`, on-demand skill `ux-defaults` (`skills/ux-defaults/SKILL.md`), catalog entry in `skills/CATALOG.md`, and thin pointers in `user.md`, `general/view-conformance.md`, `skills/view-conformance/SKILL.md`, and `skills/web-ui-design-references/SKILL.md`.
+* Records advisory product defaults — not `view-check` rules — for a tabbed Sign in / Join (or Log in / Sign up) switcher with Sign in preselected, and a single-row phone header with a hamburger menu and role-based slots. A product may set them aside when it has a reason.
+* Detail: xref:changelog-details/2026-11-29 - ux-defaults.adoc[UX defaults for auth tabs and single-row phone headers].
 
 == 2026-11-24
 
