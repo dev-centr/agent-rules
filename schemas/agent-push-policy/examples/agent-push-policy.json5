@@ -1,0 +1,5 @@
+{
+  schema: "agent-push-policy/1",
+  policy: "always-push",
+  reason: "Shared agent-rules must stay in sync across machines.",
+}

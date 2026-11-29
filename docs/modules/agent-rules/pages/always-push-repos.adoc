@@ -1,0 +1,59 @@
+= Always-push repos
+:navtitle: Always-push repos
+:description: Exception to local-first close-out — a repo-root marker and a machine-local catalog tell agents which repos must be pushed so every machine stays in sync.
+:page-audience: Maintainers and AI coding agents deciding whether to push at the end of a run
+:page-usage-context: Explanation on the docs hub; portable rule in `general/always-push-repos.md`
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Grok Bot; model=unknown
+:page-last-edited: 2026-11-29
+
+ifndef::page-context-active[]
+[.page-context.page-context-lead]
+****
+Audience:: {page-audience}
+****
+
+[.page-context.page-context-footer]
+****
+Original author:: {page-orig-author}
+Latest contributor:: {page-last-author}
+Last updated:: {page-last-edited}
+****
+endif::[]
+
+House close-out is **local-first** by default: agents commit on the machine and wait for an explicit push or deploy request (xref:end-of-run-commit-push.adoc[End-of-run commit (local-first)]).
+
+Some repositories cannot wait. Shared **agent-rules** trees have to stay at the same HEAD on every machine, or later chats load stale skills and rules. Those repos opt into **always-push** with a committed marker; agents copy what they find into a machine-local catalog and push at end of run.
+
+== Precedence
+
+. Default: commit locally; do not push unless asked.
+. If `.agent-push-policy.json5` at the repo root says `policy: "always-push"`, or the repo is in `$CODE_ROOT/always-push-repos.json5`, or it is an owned clone named `agent-rules`: **commit and push**.
+. Push is still route-aware (`github-repo-access`). This is not permission to force-push or to push a guest upstream.
+
+== Marker
+
+The only filename is **`.agent-push-policy.json5`**, at the repository root — not under `.github/`. Schema: link:https://github.com/dev-centr/agent-rules/blob/main/schemas/agent-push-policy/agent-push-policy.schema.json[`schemas/agent-push-policy/agent-push-policy.schema.json`].
+
+[source,json5]
+----
+{
+  schema: "agent-push-policy/1",
+  policy: "always-push",
+  reason: "Shared agent-rules must stay in sync across machines.",
+}
+----
+
+== Catalog
+
+The catalog lives at **`$CODE_ROOT/always-push-repos.json5`** (machine-local, next to `machine.md` and `hive-watch.status.json`). Schema: link:https://github.com/dev-centr/agent-rules/blob/main/schemas/agent-push-policy/always-push-repos.schema.json[`schemas/agent-push-policy/always-push-repos.schema.json`].
+
+Agents inspect a repo, upsert or remove its catalog entry, and then follow the close-out rule. Owned `agent-rules` clones are registered even before the marker is added (`source: "name-heuristic"`).
+
+Portable source: link:https://github.com/dev-centr/agent-rules/blob/main/general/always-push-repos.md[`general/always-push-repos.md`].
+Skill: `always-push-repos`.
+
+== Related
+
+* xref:end-of-run-commit-push.adoc[End-of-run commit (local-first)]
+* `general/harness-boundary.md` — the catalog is machine-local; the marker is project source

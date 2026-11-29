@@ -10,7 +10,7 @@ Detail for user.md one-liner + skills `git-commit` / `push-code`.
 When an agent run **changes files** in one or more git repos, **before ending the run** (final user-facing reply):
 
 1. In each affected repo, run local tests/builds that fit the change, then split the dirty tree into **logical commits** on a feature branch (skill `git-commit` / `push-code` commit steps).
-2. **Stop without pushing** unless the user explicitly asked to push, deploy, open a PR, or otherwise publish the work.
+2. **Stop without pushing** unless the user explicitly asked to push, deploy, open a PR, or otherwise publish the work — or the repo is **always-push** (marker `.agent-push-policy.json5`, catalog `$CODE_ROOT/always-push-repos.json5`, or an owned clone named `agent-rules`; skill `always-push-repos`). Always-push repos are committed **and** pushed at end of run so every machine stays in sync.
 3. In the final reply, report the repo, branch, and commit hash (and any worktree path) so the user can review and ask for a push later.
 
 This is **standing user authorization to commit locally**. It is **not** authorization to push. Do not wait for a separate “commit” message at the end of a productive run — but do wait for an explicit push or deploy request before `git push`.
@@ -51,7 +51,7 @@ Detail: `general/parallel-git-closeout.md`. Parents must still omit push authori
 ## Exceptions
 
 - User said **not** to commit (e.g. “leave uncommitted”). Honor that.
-- User **explicitly asked to push or deploy** — then skill `push-code` (including `github-repo-access` routing).
+- User **explicitly asked to push or deploy**, or the repo is **always-push** (skill `always-push-repos`) — then skill `push-code` (including `github-repo-access` routing). Guest-repo / fork / protected-branch gates still apply.
 - Secrets / credentials present — stop and warn; never commit them.
 - Detached HEAD, no branch, or a commit hook failure — stop and report; do not `--no-verify`.
 - Read-only / ask mode where the harness forbids writes — skip.
@@ -70,6 +70,7 @@ Detail: `general/parallel-git-closeout.md`. Parents must still omit push authori
 - Skill `push-code` — logical commit units, then push **only when asked**
 - Skill `draft-pr` — after an authorized push when opening a PR
 - Skill `github-repo-access` — permission probe + cache before push
+- Skill `always-push-repos` / `general/always-push-repos.md` — exception for repos that must stay in sync across machines
 - Skill `routine-ledger` — daily unpushed-commits reminder (no auto-push)
 - `general/ci-artifact-retention.md` — why routine pushes should not upload heavy CI artifacts
 - `general/parallel-git-closeout.md` — commit-only workers in swarms

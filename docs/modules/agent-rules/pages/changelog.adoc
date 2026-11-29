@@ -22,7 +22,13 @@ endif::[]
 
 == 2026-11-29
 
-Local-first close-out, short-lived GitHub Actions artifacts, and UX defaults.
+Local-first close-out, short-lived GitHub Actions artifacts, always-push repos, and UX defaults.
+
+=== Always-push repo marker and local catalog
+
+* Added `.agent-push-policy.json5` (canonical repo-root marker, not under `.github/`), schemas under `schemas/agent-push-policy/`, the machine-local catalog `$CODE_ROOT/always-push-repos.json5`, portable rule `general/always-push-repos.md`, skill `always-push-repos`, and docs page xref:always-push-repos.adoc[Always-push repos].
+* Default close-out stays local-first, except repos with the marker, catalog entries, or owned clones named `agent-rules`, which agents register and push at end of run (still route-aware).
+* Detail: xref:changelog-details/2026-11-29 - always-push-repos.adoc[Always-push repo marker and local catalog].
 
 === UX defaults for auth tabs and single-row phone headers
 

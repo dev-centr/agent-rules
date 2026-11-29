@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.devcentr.org/schemas/agent-push-policy/always-push-repos.schema.json",
+  "title": "Machine-local always-push repo catalog ($CODE_ROOT/always-push-repos.json5)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "updated", "repos"],
+  "properties": {
+    "schema": { "const": "always-push-repos/1" },
+    "updated": { "type": "string", "format": "date-time" },
+    "repos": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/repo" }
+    }
+  },
+  "$defs": {
+    "repo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path", "policy", "reason", "source", "markerPresent", "registered"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$",
+          "description": "GitHub owner/repo."
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Main clone path relative to $CODE_ROOT, using forward slashes (for example github.com/dev-centr/agent-rules)."
+        },
+        "policy": { "const": "always-push" },
+        "reason": { "type": "string", "minLength": 1 },
+        "source": {
+          "enum": ["marker", "name-heuristic"],
+          "description": "marker = .agent-push-policy.json5 was found in the repo; name-heuristic = owned clone named agent-rules (org overlay or canonical) registered so machines stay in sync before the marker is added."
+        },
+        "markerPresent": { "type": "boolean" },
+        "registered": { "type": "string", "format": "date-time" },
+        "updated": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

@@ -55,7 +55,7 @@ Repo-local `AGENTS.md` in the active project is **additive** — read it when yo
 ## Org obligations (always on dev-centr work)
 
 - **Sync before multi-file work:** in each affected git repo, `git fetch` and check `git status -sb` for `behind`; pull/rebase before coding on a stale HEAD.
-- **End of agent run (local-first):** after file changes, logical commits on a feature branch and **no push** unless asked to push or deploy (`general/end-of-run.md`; skill `git-commit`). Stack on the same local branch in solo repos. Skill `push-code` only when push was requested.
+- **End of agent run (local-first):** after file changes, logical commits on a feature branch and **no push** unless asked to push or deploy, or the repo is always-push (`general/end-of-run.md`; skills `git-commit`, `always-push-repos`). Stack on the same local branch in solo repos. Skill `push-code` when push was requested or the repo must stay in sync across machines.
 - **One Antora site per org:** skill `antora-org-site` (hub at [docs.devcentr.org](https://docs.devcentr.org); Valentus lean + **Facto** compose pack — confirm; `agents/engineering/antora.md`). Hub link-cache poke: skill `docs-hub-link-invalidate`.
 - **Antora registry readiness:** any Antora extension, theme, UI bundle, or paint you create or change ships registry-ready in the same change - skill `antora-registry-ready` (topics, metadata, previews, scheme declarations, homepage, Antora version compatibility).
 - **Public web crawlability:** skill `web-crawlability` — content routes return meaningful no-JavaScript HTML; generate and maintain `/sitemap.xml` + `/robots.txt`; state each page with Schema.org JSON-LD; feeds supplement rather than replace HTML. Detail: `general/web-crawlability.md`.

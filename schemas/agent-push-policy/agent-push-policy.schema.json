@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.devcentr.org/schemas/agent-push-policy/agent-push-policy.schema.json",
+  "title": "Repo push policy marker (.agent-push-policy.json5)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "policy", "reason"],
+  "properties": {
+    "schema": { "const": "agent-push-policy/1" },
+    "policy": { "const": "always-push" },
+    "reason": { "type": "string", "minLength": 1 }
+  }
+}

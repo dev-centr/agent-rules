@@ -10,7 +10,7 @@ description: >-
 
 # Push code
 
-Push when the user **explicitly asked** to push or deploy. End-of-run close-out is **commit-only** (`general/end-of-run.md`): if they did not ask to push, use skill `git-commit` and stop before push. Do not add a background auto-push timer.
+Push when the user **explicitly asked** to push or deploy, **or** when the repo is **always-push** (skill `always-push-repos`: marker `.agent-push-policy.json5`, catalog `$CODE_ROOT/always-push-repos.json5`, or an owned clone named `agent-rules`). End-of-run close-out is otherwise **commit-only** (`general/end-of-run.md`): if they did not ask to push and the repo is not always-push, use skill `git-commit` and stop before push. Do not add a background auto-push timer.
 
 **When asked why** agents commit at the end of a chat but do not push: cite `general/end-of-run.md` § Why — local tests and stacked branches stay on the machine until you ask to publish; a daily unpushed-commits check (not a 24-hour auto-push) surfaces forgotten work; PRs are for shared repos, forks, or isolated review.
 

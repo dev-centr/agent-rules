@@ -21,7 +21,7 @@ House policy is already **local-first** (`general/end-of-run.md`): no standing p
 | Role | Close-out |
 | --- | --- |
 | **Worker** (Task tool, multitask worker, harness `task` node, parallel child) | **Commit locally** only — skill `git-commit`. **Do not push** unless push is required *now* to validate something the user asked for (CI check the worker owns, Pages preview the user asked for, forge attach that needs a remote URL) or skill `issues-repo-record` requires it. |
-| **Coordinator / parent** (after all workers in the wave finish) | Logical commits if still dirty. **Do not push** unless the user asked to push or deploy. Report branches and hashes. |
+| **Coordinator / parent** (after all workers in the wave finish) | Logical commits if still dirty. **Do not push** unless the user asked to push or deploy, **or** a repo is always-push (skill `always-push-repos`). Report branches and hashes. |
 
 Standing end-of-run authorization (`general/end-of-run.md`) is **commit-only** for the session and for every parallel leaf.
 

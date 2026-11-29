@@ -25,7 +25,7 @@ If an agent commits at the end of a chat and then **stops without pushing**, tha
 
 == The rule (short)
 
-When an agent run **changes files** in an owned repo, it closes the run with **logical commits** on a feature branch and **does not push**, unless you explicitly asked to push, deploy, or open a PR.
+When an agent run **changes files** in an owned repo, it closes the run with **logical commits** on a feature branch and **does not push**, unless you explicitly asked to push, deploy, or open a PR — or the repo is **always-push** (shared `agent-rules` trees and any repo that opts in with `.agent-push-policy.json5`; see xref:always-push-repos.adoc[Always-push repos]).
 
 The agent reports the repo, branch, and commit hash so you can review and ask for a push later.
 
@@ -61,7 +61,7 @@ When you want the other machine to continue the same work, ask to push (or pick 
 == When it does *not* apply
 
 * You explicitly said not to commit.
-* You **explicitly asked to push or deploy** — then skill `push-code` (and `github-repo-access` routing) applies.
+* You **explicitly asked to push or deploy**, or the repo is **always-push** — then skill `push-code` (and `github-repo-access` routing) applies. See xref:always-push-repos.adoc[Always-push repos].
 * Secrets are present — stop and warn; never commit them.
 * Detached HEAD or a commit hook failure — report instead of bypassing hooks.
 * Read-only / ask mode where the harness forbids writes.
@@ -76,6 +76,7 @@ DevCentr harness stores `gitCloseout` on each node and injects a system addendum
 
 == Related
 
+* xref:always-push-repos.adoc[Always-push repos] — exception for shared agent-rules and other marked repos that must stay in sync across machines
 * xref:ci-artifact-retention.adoc[CI artifact retention] — why routine pushes should not upload heavy artifacts
 * xref:harness-neutral.adoc[Harness-neutral architecture] — where portable rules vs machine-local config live
 * xref:skills-catalog.adoc[Skills catalog] — `git-commit`, `push-code`, `draft-pr`

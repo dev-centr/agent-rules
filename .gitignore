@@ -28,6 +28,7 @@
 !/user.md
 !/.editorconfig
 !/.encoding-allow
+!/.agent-push-policy.json5
 !/.gitattributes
 !/.github/
 !/.github/**

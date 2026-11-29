@@ -5,6 +5,7 @@
 * xref:asd-ste100-agent-output.adoc[ASD-STE100 for agent output (reference)]
 * xref:harness-neutral.adoc[Harness-neutral architecture]
 * xref:end-of-run-commit-push.adoc[End-of-run commit (local-first)]
+* xref:always-push-repos.adoc[Always-push repos]
 * xref:ci-artifact-retention.adoc[CI artifact retention]
 * xref:agent-workspace.adoc[Agent workspace]
 * xref:agent-harness.adoc[Agent harness]

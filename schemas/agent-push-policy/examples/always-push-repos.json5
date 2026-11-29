@@ -1,0 +1,16 @@
+{
+  schema: "always-push-repos/1",
+  updated: "2026-11-29T14:00:00-06:00",
+  repos: [
+    {
+      id: "dev-centr/agent-rules",
+      path: "github.com/dev-centr/agent-rules",
+      policy: "always-push",
+      reason: "Shared agent-rules must stay in sync across machines.",
+      source: "marker",
+      markerPresent: true,
+      registered: "2026-11-29T14:00:00-06:00",
+      updated: "2026-11-29T14:00:00-06:00",
+    },
+  ],
+}

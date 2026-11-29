@@ -8,7 +8,7 @@ description: >-
 
 # Git commit
 
-Create a commit when the user asked, **or** when `general/end-of-run.md` requires closing out a dirty tree at the end of an agent run. Default close-out is **local-only** — do not push unless the user asked (skill `push-code`). In solo owned repos, stack on the same feature branch (or an open PR branch) instead of starting a new one each turn. If unclear whether a mid-run snapshot should be committed, ask first.
+Create a commit when the user asked, **or** when `general/end-of-run.md` requires closing out a dirty tree at the end of an agent run. Default close-out is **local-only** — do not push unless the user asked (skill `push-code`) or the repo is always-push (skill `always-push-repos`). In solo owned repos, stack on the same feature branch (or an open PR branch) instead of starting a new one each turn. If unclear whether a mid-run snapshot should be committed, ask first.
 
 **Exception:** skill `issues-repo-record` — recording in `ISSUES_REPO` is part of filing; commit there without a separate ask.
 
