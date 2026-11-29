@@ -37,3 +37,7 @@ Edit `$CODE_ROOT/github.com/dev-centr/general-knowledge/docs/modules/ROOT/pages/
 2. Record **Added (`YYYY-MM-DD`)** — required minimum for every entry.
 3. Include a **direct Wayback Machine snapshot URL** (`https://web.archive.org/web/<timestamp>/<url>`) verified to return HTTP 200 on or near the date added. If no recent snapshot exists yet, capture one via Wayback Machine or link the calendar (`https://web.archive.org/web/*/<url>`) and note that a dated snapshot is pending.
 4. Keep notes concrete and honest — do not fabricate visual details you have not inspected.
+
+## Before calling a design done
+
+Check layout against skill **`view-conformance`** (edge inset, page class, WCAG 2.2 target size, header fit, phone input size, muted-control reasons) and run `view-check`. Visual taste does not override those rules.
