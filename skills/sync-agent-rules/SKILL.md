@@ -6,7 +6,9 @@ description: >-
   agent-rules behind origin, AGENT_RULES_SYNCED_SHA mismatch,
   skills-set label, AGENT_RULES_SYNCED_LABEL, sync skills, update local skills,
   refresh harness install, new machine skills catch-up, autoupdate agent-rules,
-  or keeping skills/rules current across machines.
+  or keeping skills/rules current across machines. Also when pre-pull
+  agent-rules security review, rules-supply-chain-guard, or inspecting
+  HEAD..@{u} before pulling or applying agent-rules updates.
 ---
 
 # Sync agent rules and skills
@@ -82,9 +84,10 @@ Autoupdate. Do not only report drift. Label mismatch alone is informational if S
 
 In `$AGENT_RULES_PATH` first (skills + shared templates). Also fetch the personal overlay fork when it supplies compose/paste inputs (`profiles/`, personal tweaks) — that refresh is **overlay currency**, not template parity:
 
-1. `git fetch` (include tags: `git fetch --tags` or `git fetch origin tag skills-set/*` as needed)
-2. If tracking branch is **behind** and the working tree is clean enough to fast-forward/rebase: pull or rebase onto upstream.
-3. If local **owned** commits would be overwritten or the tree is dirty with unrelated WIP: stop, report, and ask — do not destroy work.
+1. `git fetch` (include tags: `git fetch --tags` or `git fetch origin tag skills-set/*` as needed). **Never** run a blind `git pull`.
+2. **If the tracking branch is behind:** before any merge, rebase, reset, checkout, or `git pull`, load skill **`rules-supply-chain-guard`** and complete its review and presence check on `HEAD..@{u}` (`general/rules-supply-chain-guard.md`). If that skill aborts, stop here — do not apply the update and do not stamp `AGENT_RULES_SYNCED_SHA` to the incoming SHA.
+3. Only after that review passes, and if the working tree is clean enough to fast-forward/rebase: pull or rebase onto upstream.
+4. If local **owned** commits would be overwritten or the tree is dirty with unrelated WIP: stop, report, and ask — do not destroy work.
 
 Do **not** force-push. Do **not** reset away uncommitted user edits. Do **not** merge the team template into the personal overlay unless the user requests that.
 
@@ -150,6 +153,7 @@ AGENT_RULES_SYNCED_AT = <ISO-8601 date>
 ## Related
 
 - First-time probe → skill `harness-setup`
+- Pre-pull / pre-apply security review → skill `rules-supply-chain-guard` (`general/rules-supply-chain-guard.md`)
 - Persist a new preference → skill `record-rule`
 - Product app version tags → skill `tag-release` (different axis from `skills-set/*`)
 - Detail / always-on pointer → `general/rules-skills-sync.md`

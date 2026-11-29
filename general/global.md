@@ -17,6 +17,7 @@ These apply universally unless a profile says otherwise.
 - **Sync with remote before multi-file work:** in each affected git repo, `git fetch` and check `git status -sb` for `behind`. If the branch tracks a remote and is behind, pull/rebase (or merge) **before** coding. Do not invent a large change set against a stale local HEAD.
 - **End of agent run (local-first):** after file changes, logical commits and **no push** unless asked to push or deploy, or the repo is always-push — `general/end-of-run.md` (skill `git-commit`; skill `push-code` when push was requested or skill `always-push-repos` applies). Actions artifact policy: `general/ci-artifact-retention.md`.
 - **Sync skills/rules on drift:** skill `sync-agent-rules` — detail `general/rules-skills-sync.md`. Set version = `$AGENT_RULES_PATH` git SHA stamped in `$CODE_ROOT/harness.md`.
+- **Rules/skills supply-chain guard:** before pulling or applying updates to `$AGENT_RULES_PATH` or any `agent-rules` overlay, skill `rules-supply-chain-guard` — detail `general/rules-supply-chain-guard.md`.
 - **Diagram SVG output:** whenever creating, rendering, exporting, or substantially editing a diagram in any context, load skill `diagram-svg-output`; ship standalone SVG with bundled light/dark presets and fixed output when required.
 
 ## AI operations and formatting

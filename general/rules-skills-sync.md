@@ -7,9 +7,11 @@ the shared agent-rules reference so every machine stays current.
 
 ## Rule
 
-When **this harness's** local skills, rule overlays, or rules/skills dependencies **drift** from the shared reference (`$AGENT_RULES_PATH`), the agent **must** run skill **`sync-agent-rules`** and **apply** updates (fetch/pull reference, repair **this harness's** discovery installs directly from canonical repos, verify `PATH` integrity and auto-install missing rules/skills dependencies, refresh **this harness's** `$LOCAL_RULES_DIR` / always-on pointers, and stamp **this harness's** SHA + label in `$HARNESS`). Do not only diagnose.
+When **this harness's** local skills, rule overlays, or rules/skills dependencies **drift** from the shared reference (`$AGENT_RULES_PATH`), the agent **must** run skill **`sync-agent-rules`** and **apply** updates (fetch the reference, run skill **`rules-supply-chain-guard`** before any pull or apply, repair **this harness's** discovery installs directly from canonical repos, verify `PATH` integrity and auto-install missing rules/skills dependencies, refresh **this harness's** `$LOCAL_RULES_DIR` / always-on pointers, and stamp **this harness's** SHA + label in `$HARNESS`). Do not only diagnose.
 
 **Always sync when local is out of date - no asking, no deferring.** Check at session start (before relying on skills) and again after you commit to, pull, or push `$AGENT_RULES_PATH` yourself: your own commits move `HEAD` past this harness's `AGENT_RULES_SYNCED_SHA` and may add catalog skills that are not yet installed. Nothing else updates the stamp automatically.
+
+**Before any pull or apply** of `$AGENT_RULES_PATH`, an org `agent-rules` overlay, or a personal `agent-rules` repo: run skill **`rules-supply-chain-guard`**. `git fetch` first (never a blind `git pull`). Inspect `HEAD..@{u}`, scan for malicious changes, and confirm the guard rule, skill, and mandatory pointers are still present and unweakened in the incoming ref. If the review fails, abort, keep local rules pinned at the last known-good SHA, and wait for explicit human approval. An agent must never delete, rename, or weaken this guard. Detail: `general/rules-supply-chain-guard.md`.
 
 **Canonical-first, harness-isolated:** never author a shared skill directly inside a harness's private skills directory. Add it under `$AGENT_RULES_PATH/skills/<name>/` and register it in `skills/CATALOG.md`. Each harness owns **only its own** discovery directory, local rules/shims, and sync stamp in `$HARNESS` — never depend on or edit another harness's rules or skills files. Other harnesses on the same workstation detect drift against their own sync stamps and update themselves when they next run.
 
@@ -53,6 +55,7 @@ Label mismatch with a matching SHA is informational only. Layered model: persona
 ## Related
 
 - Skill `sync-agent-rules`
+- Skill `rules-supply-chain-guard` (mandatory before pull/apply) — `general/rules-supply-chain-guard.md`
 - Skill `harness-setup` (first probe / missing `harness.md`)
 - `skills/CATALOG.md`, `skills/BOOTSTRAP.md`
 - `general/harness-boundary.md`

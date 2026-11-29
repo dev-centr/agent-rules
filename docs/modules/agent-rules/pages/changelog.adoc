@@ -22,7 +22,14 @@ endif::[]
 
 == 2026-11-29
 
-Local-first close-out, short-lived GitHub Actions artifacts, always-push repos, and UX defaults.
+Local-first close-out, short-lived GitHub Actions artifacts, always-push repos, a pre-pull supply-chain guard, and UX defaults.
+
+=== Rules and skills supply-chain guard
+
+* Added portable rule `general/rules-supply-chain-guard.md`, skill `rules-supply-chain-guard`, catalog entry, and docs page xref:rules-supply-chain-guard.adoc[Rules and skills supply-chain guard].
+* Before pulling or applying updates to `$AGENT_RULES_PATH` or any `agent-rules` overlay, agents must `git fetch` first, inspect `HEAD..@{u}`, and halt if the incoming ref looks malicious or if the guard or its mandatory pointers were removed or weakened — even by a human hand-push — keeping local rules pinned at the last known-good SHA. Agents must not delete or weaken the guard themselves.
+* Wired through `user.md`, `AGENTS.md`, `general/global.md`, `general/rules-skills-sync.md`, and skill `sync-agent-rules`.
+* Detail: xref:changelog-details/2026-11-29 - rules-supply-chain-guard.adoc[Rules and skills supply-chain guard].
 
 === Always-push repo marker and local catalog
 
