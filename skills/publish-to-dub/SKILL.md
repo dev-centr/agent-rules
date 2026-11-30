@@ -5,7 +5,9 @@ description: >-
   dlang", register a D package, DUB categories, code.dlang.org categories,
   dubx categories, dub-publish, README.md for code.dlang.org, DUB readme,
   or asks to publish to the DUB registry.
-  Official dub has no publish command.
+  Also when setting GitHub Actions DUB credentials, DUB_REGISTRY_USER,
+  DUB_REGISTRY_PASSWORD, or organization-level Actions secrets for DUB
+  publishing. Official dub has no publish command.
 ---
 # Publish to DUB (code.dlang.org)
 
@@ -68,7 +70,9 @@ Set-Content -Path (Join-Path $dir "password.incoming") -Value "<password>"
 dubx login --user <name> --save-credentials
 ```
 
-`--save-credentials` verifies, writes DPAPI `credentials.v1`, **deletes** `password.incoming`. Later commands reuse the store (no password flags). CI uses `DUB_REGISTRY_USER` / `DUB_REGISTRY_PASSWORD` secrets — not the local store.
+`--save-credentials` verifies, writes DPAPI `credentials.v1`, **deletes** `password.incoming`. Later commands reuse the store (no password flags). CI uses `DUB_REGISTRY_USER` / `DUB_REGISTRY_PASSWORD` Actions secrets — not the local store.
+
+When an organization publishes more than one DUB package, prefer **organization-level** GitHub Actions secrets for those two names over duplicating them as per-repo secrets. code.dlang.org does not currently offer org-scoped tokens or credentials, so using a maintainer's registry credentials at the organization level is reasonable for now; it also makes swapping to a dedicated org publisher account (or future DUB org credentials) a single-place update.
 
 If the user pasted a password in chat, write the drop file; do not put it on the command line.
 

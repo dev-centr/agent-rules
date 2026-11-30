@@ -14,3 +14,5 @@ Applies to **devcentr** and other org repos that use DUB. Repo-specific override
 Official `dub` has **no** `publish` command. When the user asks to **publish to dub / dlang**, use skill `publish-to-dub` (`skills/publish-to-dub/`) — `dubx` / `dub-publish`. Do not paste that skill body here.
 
 Always **set registry categories** (1–4 taxonomy ids) as part of that skill — infer, `dubx categories`, verify JSON. Do not leave them empty for the web UI.
+
+For GitHub Actions DUB publishing, prefer organization-level `DUB_REGISTRY_USER` / `DUB_REGISTRY_PASSWORD` secrets over per-repo copies (skill `publish-to-dub` §2).
