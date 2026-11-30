@@ -1,0 +1,16 @@
+= Required light and dark themes, and view-check until pass
+:hide-page:
+:navtree-parent: changelog.adoc
+:page-audience: Maintainers and AI coding agents designing web and UI surfaces
+:page-usage-context: Changelog detail for the required color-theme rule and view-check until pass
+:page-orig-author: name=Ryan Johnson; harness=Grok Bot; model=unknown
+:page-last-author: name=Ryan Johnson; harness=Grok Bot; model=unknown
+:page-last-edited: 2026-11-29
+
+== Summary of changes
+
+* Extended portable rule `general/ux-defaults.md` and skill `skills/ux-defaults/SKILL.md` with a **required** color-theme section, separate from the advisory auth, phone-header, and footer defaults.
+* Every web or UI design includes both a light mode and a dark mode. Detect the system theme with `prefers-color-scheme` and update the UI live when the OS theme changes. Provide an iconified light/dark state-change button in the top-right of the header, not a dropdown, when a button will do. Do not add an explicit "System" setting: when the OS theme changes, clear any manual override so the UI follows the new system theme.
+* Strengthened portable rule `general/view-conformance.md` and skill `skills/view-conformance/SKILL.md`: every designed page is snapshotted and checked with `dev-centr/view-check` in light and dark, then refined until the checker passes.
+* When the user explicitly requests a design they know breaks standard contrast or style guidelines, such as a novelty or intentionally non-standard theme, do not skip the checker. Record those waivers in a suppressions or exclusions file with a reason. For `view-check`, that is the per-view exception file passed with `--exceptions` (and/or `data-view-check-ignore` plus `data-view-check-reason` in markup). For Antora UI or theme contrast audits, that is the `suppress` list in `contrast-check.config.json` (or a linked `--suppress` file) used by `@antora-supplemental/contrast-check`. Never a silent skip.
+* Updated thin pointers in `user.md`, `skills/CATALOG.md`, and `skills/web-ui-design-references/SKILL.md`.

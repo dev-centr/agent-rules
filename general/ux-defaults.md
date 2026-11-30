@@ -1,8 +1,20 @@
 # UX defaults
 
-These are **advisory product defaults**, not hard layout rules and not `view-check` checks. A product may set them aside when it has a reason. The automated view rules stay in [`general/view-conformance.md`](./view-conformance.md) and HCI Nerdz **View conformance**; the human write-up for these defaults is HCI Nerdz **UX defaults** (`$CODE_ROOT/github.com/HCI-Nerdz/docs/docs/modules/ROOT/pages/ux-defaults.adoc`). Load skill **`ux-defaults`** when designing or reviewing auth pages, phone headers, or footers.
+Load skill **`ux-defaults`** when designing or reviewing a web or UI surface, including color themes, auth pages, phone headers, or footers.
 
-Do not add these patterns to `dev-centr/view-check`. A missing tabbed auth switcher, a two-row phone header, or a resting underline on footer nav links is not a checker failure.
+**Light and dark themes** (below) are required. The auth, phone-header, and footer patterns that follow are **advisory product defaults**, not hard layout rules and not `view-check` checks. A product may set those advisory defaults aside when it has a reason. The automated view rules stay in [`general/view-conformance.md`](./view-conformance.md) and HCI Nerdz **View conformance**; the human write-up for the advisory defaults is HCI Nerdz **UX defaults** (`$CODE_ROOT/github.com/HCI-Nerdz/docs/docs/modules/ROOT/pages/ux-defaults.adoc`).
+
+Do not add the advisory patterns to `dev-centr/view-check`. A missing tabbed auth switcher, a two-row phone header, or a resting underline on footer nav links is not a checker failure.
+
+## Light and dark themes (required)
+
+Every web or UI design includes both a light mode and a dark mode.
+
+- Detect the system theme with `prefers-color-scheme` and update the UI live when the OS theme changes.
+- Provide a UI control to switch themes. Prefer an iconified light/dark state-change button in the top-right of the header, not a dropdown, when a button will do.
+- Do not add an explicit "System" setting. When the OS theme changes, clear any manual override so the UI follows the new system theme.
+
+After designing a page, load skill **`view-conformance`** and run `dev-centr/view-check` in light and dark until it passes. See that rule for the intentional-exception carve-out and the suppressions file.
 
 ## Auth pages use a tabbed switcher
 

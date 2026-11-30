@@ -22,7 +22,14 @@ endif::[]
 
 == 2026-11-29
 
-Local-first close-out, short-lived GitHub Actions artifacts, always-push repos, a pre-pull supply-chain guard, and UX defaults including footer nav links.
+Local-first close-out, short-lived GitHub Actions artifacts, always-push repos, a pre-pull supply-chain guard, and UX defaults including required light and dark themes and footer nav links.
+
+=== Required light and dark themes, and view-check until pass
+
+* Extended portable rule `general/ux-defaults.md` and skill `ux-defaults` with a required color-theme rule: every web or UI design includes light and dark modes, follows `prefers-color-scheme` and updates live when the OS theme changes, and provides an iconified light/dark state-change button in the top-right header (not a dropdown when a button will do). There is no explicit "System" setting; a system theme change clears any manual override.
+* Strengthened portable rule `general/view-conformance.md` and skill `view-conformance`: every designed page is checked with `dev-centr/view-check` in light and dark and refined until the checker passes. When the user explicitly requests a design they know breaks standard contrast or style guidelines (for example a novelty or intentionally non-standard theme), do not skip the checker; record those waivers in a suppressions or exclusions file with a reason (the same pattern as Antora contrast-check `suppress` entries, or view-check's per-view exception file).
+* Updated thin pointers in `user.md`, `skills/CATALOG.md`, and `skills/web-ui-design-references/SKILL.md`.
+* Detail: xref:changelog-details/2026-11-29 - light-dark-theme-and-view-check-until-pass.adoc[Required light and dark themes, and view-check until pass].
 
 === Footer nav links skip the resting underline
 

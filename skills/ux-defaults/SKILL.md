@@ -8,15 +8,25 @@ description: >-
   (marketing, directory, document, workspace); footer navigation links;
   resting underlines; footer link hover or focus-visible styles; inline
   prose links stay underlined; Cloudflare-style footer hierarchy;
-  sentence-case or muted footer category headers; or advisory UX
-  defaults that are not view-check rules.
+  sentence-case or muted footer category headers; light and dark modes;
+  prefers-color-scheme or system theme detection; a light/dark header
+  theme toggle or iconified theme button; OS theme change resets a
+  manual override; or advisory UX defaults that are not view-check rules.
 ---
 
 # UX defaults
 
-Apply [`general/ux-defaults.md`](../../general/ux-defaults.md). The human write-up is HCI Nerdz `ux-defaults.adoc`.
+Apply [`general/ux-defaults.md`](../../general/ux-defaults.md). The human write-up for the advisory defaults is HCI Nerdz `ux-defaults.adoc`.
 
-These are **advisory product defaults**, not automated `view-check` rules. A product may set them aside when it has a reason. Do not fail a `view-check` run for missing them, and do not add them to `dev-centr/view-check`. Hard layout checks stay in skill **`view-conformance`**.
+**Light and dark themes** are required. The auth, phone-header, and footer patterns below are **advisory product defaults**, not automated `view-check` rules. A product may set those advisory defaults aside when it has a reason. Do not fail a `view-check` run for missing them, and do not add them to `dev-centr/view-check`. Hard layout checks stay in skill **`view-conformance`**.
+
+## Light and dark themes (required)
+
+1. Every web or UI design includes both a light mode and a dark mode.
+2. Detect the system theme with `prefers-color-scheme` and update the UI live when the OS theme changes.
+3. Provide a UI control to switch themes. Prefer an iconified light/dark state-change button in the top-right of the header, not a dropdown, when a button will do.
+4. Do not add an explicit "System" setting. When the OS theme changes, clear any manual override so the UI follows the new system theme.
+5. After designing a page, load skill **`view-conformance`** and run `dev-centr/view-check` until it passes (see that skill for the intentional-exception carve-out and the suppressions file).
 
 ## Auth pages
 
