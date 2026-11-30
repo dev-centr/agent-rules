@@ -1,8 +1,8 @@
 # UX defaults
 
-These are **advisory product defaults**, not hard layout rules and not `view-check` checks. A product may set them aside when it has a reason. The automated view rules stay in [`general/view-conformance.md`](./view-conformance.md) and HCI Nerdz **View conformance**; the human write-up for these defaults is HCI Nerdz **UX defaults** (`$CODE_ROOT/github.com/HCI-Nerdz/docs/docs/modules/ROOT/pages/ux-defaults.adoc`). Load skill **`ux-defaults`** when designing or reviewing auth pages or phone headers.
+These are **advisory product defaults**, not hard layout rules and not `view-check` checks. A product may set them aside when it has a reason. The automated view rules stay in [`general/view-conformance.md`](./view-conformance.md) and HCI Nerdz **View conformance**; the human write-up for these defaults is HCI Nerdz **UX defaults** (`$CODE_ROOT/github.com/HCI-Nerdz/docs/docs/modules/ROOT/pages/ux-defaults.adoc`). Load skill **`ux-defaults`** when designing or reviewing auth pages, phone headers, or footers.
 
-Do not add these patterns to `dev-centr/view-check`. Absence of a tabbed auth switcher or a single-row phone header is not a checker failure.
+Do not add these patterns to `dev-centr/view-check`. A missing tabbed auth switcher, a two-row phone header, or a resting underline on footer nav links is not a checker failure.
 
 ## Auth pages use a tabbed switcher
 
@@ -39,3 +39,12 @@ Use the same page classes as [`general/view-conformance.md`](./view-conformance.
 | `directory` / `feed` (search, commerce) | A search trigger and one primary utility, such as cart or filter. Auth goes in the menu. |
 | `document` / `article` (reading) | An optional search icon, so chrome does not eat reading space. |
 | `workspace` / `app` | The current section or primary action, and account or notifications. A bottom tab bar may hold the three to five core destinations instead. |
+## Footer nav links skip the resting underline
+
+A resting underline on a column of footer links looks dated. Most footer designs leave the underline off at rest and let grouping, typography, and hover or focus make the links obvious.
+
+Default: `text-decoration: none` on footer navigation links. Make the links themselves prominent: about 16px, at normal body contrast. Show an underline, a color shift, or both on `:hover` and `:focus-visible`. Keep the links in clearly grouped footer columns so they read as clickable by context.
+
+Make the category headers smaller than the links, in sentence case, with no all-caps or small-caps. Set them at a lower, muted contrast so the links stay the louder element. This is the preferred Cloudflare-style hierarchy: headers recede, links come forward.
+
+Leave inline prose links underlined. Those are in running text, not a nav column, and the underline is how readers tell them apart from the words around them.

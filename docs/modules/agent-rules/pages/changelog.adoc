@@ -22,7 +22,14 @@ endif::[]
 
 == 2026-11-29
 
-Local-first close-out, short-lived GitHub Actions artifacts, always-push repos, a pre-pull supply-chain guard, and UX defaults.
+Local-first close-out, short-lived GitHub Actions artifacts, always-push repos, a pre-pull supply-chain guard, and UX defaults including footer nav links.
+
+=== Footer nav links skip the resting underline
+
+* Extended portable rule `general/ux-defaults.md` and skill `ux-defaults` with an advisory default that footer navigation links are prominent (about 16px, normal body contrast) with no resting underline, then an underline and/or color shift on `:hover` and `:focus-visible`; category headers are smaller, sentence-case, and muted (Cloudflare-style hierarchy); inline prose links stay underlined. These are not `view-check` rules.
+* Updated thin pointers in `user.md`, `general/view-conformance.md`, `skills/view-conformance/SKILL.md`, `skills/CATALOG.md`, and `skills/web-ui-design-references/SKILL.md`.
+* Human write-up: HCI Nerdz `ux-defaults.adoc`.
+* Detail: xref:changelog-details/2026-11-29 - footer-nav-links.adoc[Footer nav links skip the resting underline].
 
 === Rules and skills supply-chain guard
 

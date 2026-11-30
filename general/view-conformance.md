@@ -27,4 +27,4 @@ Snapshot the view with `view-check/examples/playwright/` (360, 390, and 1280px; 
 
 ## Advisory UX defaults (not checked)
 
-Tabbed Sign in / Join forms and single-row phone headers with a hamburger menu are product defaults, not `view-check` rules. Load skill **`ux-defaults`** and see [`general/ux-defaults.md`](./ux-defaults.md). A second-row phone header still satisfies the checker when every control stays in view.
+Tabbed Sign in / Join forms, single-row phone headers with a hamburger menu, and footer nav links without a resting underline are product defaults, not `view-check` rules. Load skill **`ux-defaults`** and see [`general/ux-defaults.md`](./ux-defaults.md). A second-row phone header still satisfies the checker when every control stays in view.

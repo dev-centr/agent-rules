@@ -22,4 +22,4 @@ Apply [`general/view-conformance.md`](../../general/view-conformance.md). The hu
 4. **Mark intentional exceptions** in markup with `data-view-check-ignore` and `data-view-check-reason`, or in the per-view exception file. Screen-reader-only text needs no marking.
 5. **Verify:** snapshot with `view-check/examples/playwright/snapshot.js` at 360, 390, and 1280px in light and dark, then run `view-check` with `mobile-web` for phone snapshots and `web` for desktop snapshots. Report errors, warnings, and the excluded-node notes.
 6. **Leftovers:** anything a rule cannot measure (copy, taste, motion) goes in the report as a manual item.
-7. **Advisory UX defaults:** do not treat a missing tabbed auth switcher or a two-row phone header as a `view-check` failure. Prefer those patterns unless the product has a reason to differ; load skill **`ux-defaults`**.
+7. **Advisory UX defaults:** do not treat a missing tabbed auth switcher, a two-row phone header, or a resting underline on footer nav links as a `view-check` failure. Prefer those patterns unless the product has a reason to differ; load skill **`ux-defaults`**.

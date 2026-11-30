@@ -1,0 +1,18 @@
+= Footer nav links skip the resting underline
+:hide-page:
+:navtree-parent: changelog.adoc
+:page-audience: Maintainers and AI coding agents designing footers and site chrome
+:page-usage-context: Changelog detail for the advisory footer nav link UX default
+:page-orig-author: name=Ryan Johnson; harness=Grok Bot; model=unknown
+:page-last-author: name=Ryan Johnson; harness=Grok Bot; model=unknown
+:page-last-edited: 2026-11-29
+
+These are default patterns, not hard layout rules and not `view-check` checks. A product may set them aside when it has a reason.
+
+== Summary of changes
+
+* Extended portable rule `general/ux-defaults.md` and skill `skills/ux-defaults/SKILL.md` with an advisory default that footer navigation links are prominent (about 16px, at normal body contrast) with no resting underline (`text-decoration: none` at rest), then an underline and/or a color shift on `:hover` and `:focus-visible`.
+* Keep the links in clearly grouped footer columns so they read as clickable by context, and leave inline prose links underlined.
+* Make category headers smaller than the links, in sentence case (no all-caps or small-caps), and at a lower, muted contrast so the links stay louder. This is the preferred Cloudflare-style hierarchy.
+* Updated thin pointers in `user.md`, `general/view-conformance.md`, `skills/view-conformance/SKILL.md`, `skills/CATALOG.md`, and `skills/web-ui-design-references/SKILL.md`.
+* Human write-up: HCI Nerdz `ux-defaults.adoc`.

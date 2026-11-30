@@ -5,8 +5,11 @@ description: >-
   pages; a tabbed Sign in / Join or Log in / Sign up switcher; burying a
   Join now footer link; mobile or phone headers; hamburger menus versus
   dual-row or two-row headers; header slot priority by page role
-  (marketing, directory, document, workspace); or advisory UX defaults
-  that are not view-check rules.
+  (marketing, directory, document, workspace); footer navigation links;
+  resting underlines; footer link hover or focus-visible styles; inline
+  prose links stay underlined; Cloudflare-style footer hierarchy;
+  sentence-case or muted footer category headers; or advisory UX
+  defaults that are not view-check rules.
 ---
 
 # UX defaults
@@ -33,3 +36,11 @@ These are **advisory product defaults**, not automated `view-check` rules. A pro
    - **document / reading:** optional search icon + Menu.
    - **workspace / app:** current or primary action + account/notifications + Menu (or a bottom tab bar for the three to five core destinations).
 4. Overflow, clipped controls, and desktop links hidden with no menu trigger remain hard `view-conformance` failures. A second-row header still passes those checks when every control stays in view.
+## Footer nav links
+
+1. Do not show a resting underline on footer navigation links (`text-decoration: none` at rest).
+2. Make the links themselves prominent: about 16px, at normal body contrast.
+3. Show an underline, a color shift, or both on `:hover` and `:focus-visible`.
+4. Group the links in clear footer columns so they are obviously clickable by context.
+5. Make category headers smaller than the links, in sentence case (no all-caps or small-caps), and at a lower, muted contrast so the links stay louder. This is the preferred Cloudflare-style hierarchy.
+6. Keep inline prose links underlined. Those are not footer nav links.
