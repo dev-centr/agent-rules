@@ -1,13 +1,14 @@
 ---
-name: agent-provenance
+name: code-provenance
 description: >-
   Use before agent file edits, writes, patches, shell-generated changes, or commits;
   when bootstrapping Git AI, git-ai, agent-v1, install-hooks, AI blame,
-  refs/notes/ai, user/harness/model attribution, unknown models or new harnesses,
-  mixed-agent sessions, provenance trailers, or unsupported coding agents arise.
+  refs/notes/ai, code provenance, user/harness/model attribution, unknown models
+  or new harnesses, mixed-agent sessions, provenance trailers, Harness trailer,
+  Model trailer, or the former name agent-provenance.
 ---
 
-# Agent provenance
+# Code provenance
 
 Keep logical commits; do not split features by model. Git AI checkpoints provide
 line-level provenance between commits. Existing human author/signing and harness
@@ -23,9 +24,10 @@ adds `Co-authored-by: Cursor <cursoragent@cursor.com>`. Grok has no such account
 does not block the graph, and it does not put Grok on the graph.
 
 Do not invent a `Co-authored-by` email for Grok, xAI, or a model. A model id
-belongs in the Git AI `model` field, the `Agent-Model` trailer, and the docs
-byline `model` key. A harness appears on the graph only after a real GitHub
-account exists for that harness and the trailer uses that account's email.
+belongs in the Git AI `model` field, the `Model` trailer, and the docs byline
+`model` key. A harness id belongs in the `Harness` trailer. A harness appears
+on the graph only after a real GitHub account exists for it and the commit
+trailer uses that account's email.
 
 ## Identity and trust
 
@@ -35,8 +37,8 @@ normal Git identity with `git var GIT_AUTHOR_IDENT`; never change git config or
 invent the directing human. Inspect the resulting note's `human_author` after a
 verification commit; missing/wrong identity is a reported gap, not guessed data.
 
-- Harness: stable lowercase slug, e.g. `grok-bot`; not a model name. If the
-  harness is genuinely unknown, use `unknown` and record the limitation.
+- Harness: the harness id, such as `cursor` or `grok-bot`. Not a model id.
+  If the harness is genuinely unknown, use `unknown` and record the limitation.
 - Model: exact identifier explicitly exposed by the harness, otherwise `unknown`.
   Never infer it from branding, task type, or an earlier session. Respect harness
   identity/disclosure policy; an unavailable identifier remains `unknown`.
@@ -121,7 +123,7 @@ encoding to UTF-8, restoring it afterward. Write files with `UTF8Encoding($false
 never default `Set-Content`, `Out-File`, or `>` on Windows PowerShell 5.1.
 
 ```powershell
-. "$AGENT_RULES_PATH/skills/agent-provenance/checkpoint.ps1"
+. "$AGENT_RULES_PATH/skills/code-provenance/checkpoint.ps1"
 # Retain $sessionId for the whole session; $messages is the sanitized real session.
 if (-not $sessionId) { $sessionId = [guid]::NewGuid().ToString() }
 Invoke-GitAiEdit -Repo (Get-Location).Path -Harness 'grok-bot' -Model 'unknown' `
@@ -132,7 +134,7 @@ Invoke-GitAiEdit -Repo (Get-Location).Path -Harness 'grok-bot' -Model 'unknown' 
 ```
 
 ```bash
-source "$AGENT_RULES_PATH/skills/agent-provenance/checkpoint.bash"
+source "$AGENT_RULES_PATH/skills/code-provenance/checkpoint.bash"
 # Set GIT_AI_SESSION once from the real conversation ID or a retained generated UUID.
 # GIT_AI_TRANSCRIPT_JSON is {"messages":[...]} from the harness's JSON serializer.
 # No shell evaluation of transcript content; it is data.
@@ -187,15 +189,17 @@ or no-network guarantee.
 
 ## Optional GitHub-visible trailers
 
-[notes-to-trailers.ps1](notes-to-trailers.ps1) automatically derives sorted,
-deduplicated `Agent-Harness:` / `Agent-Model:` lines from **existing commit notes**,
-handling both `sessions` and legacy `prompts`. Model values retain the harness
-association. It is a read-only exporter, disabled unless the exact owned repo is
-explicitly allow-listed by its caller. It never changes authors, signatures,
-commit messages, Git config, or notes and never pushes. Example:
+[notes-to-trailers.ps1](notes-to-trailers.ps1) derives `Harness:` and `Model:`
+lines from **existing commit notes**, handling both `sessions` and legacy
+`prompts`. Each line holds one value. `Harness` is the harness id. `Model` is
+the model id. The Git AI note keeps the pair on one `agent_id`; the trailers
+do not pack the harness into the model line. It is a read-only exporter,
+disabled unless the exact owned repo is explicitly allow-listed by its caller.
+It never changes authors, signatures, commit messages, Git config, or notes
+and never pushes. Example:
 
 ```powershell
-& "$AGENT_RULES_PATH/skills/agent-provenance/notes-to-trailers.ps1" `
+& "$AGENT_RULES_PATH/skills/code-provenance/notes-to-trailers.ps1" `
   -Commit HEAD -OwnedRepository 'dev-centr/agent-rules'
 ```
 
@@ -211,7 +215,7 @@ manually guess a model list. Upstream repos remain trailer-free.
 
 ## Adapter tests
 
-Run `powershell -NoProfile -File skills/agent-provenance/test.ps1` from the
+Run `powershell -NoProfile -File skills/code-provenance/test.ps1` from the
 repository root. It mocks Git/Git AI and checks ordering, Unicode serialization,
 partial-write failure handling, encoding restoration, modern and legacy note
 parsing, and upstream/opt-in gates. It does not establish live Git AI support.

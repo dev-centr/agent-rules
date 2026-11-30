@@ -43,7 +43,7 @@ try {
             foreach ($property in $map.PSObject.Properties) { $records[$property.Name] = $property.Value }
         }
     }
-    $tools = @(); $models = @()
+    $pairs = @()
     foreach ($line in ($parts[0] -split "`n")) {
         if ($line -notmatch '^  (\S+) [0-9,-]+\r?$') { continue }
         $key = ($Matches[1] -split '::')[0]
@@ -54,9 +54,10 @@ try {
         if (-not $tool) { $tool = 'unknown' }
         if (-not $model) { $model = 'unknown' }
         if ($tool -match '[\r\n\x00-\x1f]' -or $model -match '[\r\n\x00-\x1f]') { throw 'Invalid agent identity.' }
-        $tools += $tool
-        $models += "$tool/$model"
+        $pairs += [pscustomobject]@{ Harness = $tool; Model = $model }
     }
-    foreach ($tool in ($tools | Sort-Object -Unique)) { "Agent-Harness: $tool" }
-    foreach ($model in ($models | Sort-Object -Unique)) { "Agent-Model: $model" }
+    foreach ($pair in ($pairs | Sort-Object Harness, Model -Unique)) {
+        "Harness: $($pair.Harness)"
+        "Model: $($pair.Model)"
+    }
 } finally { [Console]::OutputEncoding = $oldEncoding }

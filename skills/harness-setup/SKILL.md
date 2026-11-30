@@ -78,7 +78,7 @@ Ongoing drift (missing links, behind origin, stale `AGENT_RULES_SYNCED_SHA`): sk
 
 ## Step 4a - Install and verify Git AI
 
-Load skill `agent-provenance`. During authorized machine bootstrap, detect
+Load skill `code-provenance`. During authorized machine bootstrap, detect
 `git-ai` on PATH and install it if missing using the upstream Windows or POSIX
 installer documented there. Do not install merely because a documentation task
 mentions it. Run `git ai install-hooks` for the current supported harness and

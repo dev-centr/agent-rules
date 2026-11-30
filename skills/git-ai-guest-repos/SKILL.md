@@ -100,5 +100,5 @@ implemented yet.
 
 ## Related
 
-- `agent-provenance`: core Git AI setup and owned-repo notes sharing.
+- `code-provenance`: core Git AI setup and owned-repo notes sharing.
 - `harness-setup` Step 4a: install guard.

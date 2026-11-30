@@ -55,9 +55,11 @@ $global:fixture = "src/example.txt`n  s_one::t_one 1-2`n  legacy 3`n  h_person 4
 $exporter = Join-Path $here 'notes-to-trailers.ps1'
 $output = @(& $exporter -OwnedRepository 'dev-centr/agent-rules')
 Assert ($output.Count -eq 4) 'Wrong number of trailers.'
-Assert ($output -contains 'Agent-Harness: cursor') 'Legacy record not handled.'
-Assert ($output -contains 'Agent-Model: future-harness/unknown') 'Session record not handled.'
-Assert (-not ($output -match 'unused')) 'Unattested session leaked into trailers.'
+Assert ($output -contains 'Harness: cursor') 'Legacy harness not handled.'
+Assert ($output -contains 'Model: exact-model') 'Legacy model not handled.'
+Assert ($output -contains 'Harness: future-harness') 'Session harness not handled.'
+Assert ($output -contains 'Model: unknown') 'Session model not handled.'
+Assert (-not ($output -match 'Agent-Model|future-harness/unknown|unused')) 'Harness packed into the model line, or an unattested session leaked.'
 Assert (@(& $exporter).Count -eq 0) 'Default exporter not disabled.'
 $global:upstream = $true
 Assert (@(& $exporter -OwnedRepository 'dev-centr/agent-rules').Count -eq 0) 'Upstream remote not excluded.'

@@ -14,7 +14,7 @@ Create a commit when the user asked, **or** when `general/end-of-run.md` require
 
 ## Provenance before committing
 
-Load skill `agent-provenance` before the first agent edit, not only at commit time.
+Load skill `code-provenance` before the first agent edit, not only at commit time.
 Use native Git AI hooks when verified; otherwise wrap writes with `agent-v1`.
 After committing, inspect notes/stats for the actual user, harness and model;
 report missing instrumentation rather than guessing. Preserve existing author,
