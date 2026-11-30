@@ -9,6 +9,7 @@ Use this file when `ENVIRONMENT = windows` in your profile (or when you are clea
 - Agent terminals are often **Windows PowerShell 5.1** (`powershell.exe`, console code page 437), not 7. In 5.1, `Get-Content` reads BOM-less UTF-8 as ANSI and `Set-Content` / `Out-File` / `>` write it back, double-encoding every non-ASCII character (an em dash becomes three junk characters). Never rewrite text files that way; use the file-edit tool, `pwsh`, or `[IO.File]::WriteAllText($p, $t, [Text.UTF8Encoding]::new($false))`. Detail and guard: `general/text-encoding.md`.
 - **Profile paths:** use `$env:USERPROFILE` or `[Environment]::GetFolderPath('UserProfile')`. Cmd-style `%userprofile%` is **not** expanded in PowerShell and creates a literal `%userprofile%` folder under the profile if used as a path segment.
 - **Agent workspace:** canonical `%LOCALAPPDATA%\AgentWorkspace`; optional junction `%USERPROFILE%\AgentWorkspace` (`AGENT_WORKSPACE_LINK`). Record workspace, link, temp, utilities in `$HARNESS`; detail `general/agent-workspace.md` + `general/agent-temp.md`.
+- **CLI registration:** CLIs we ship (and apps that expose a public command) register in the OpenShellOrg canonical shim directory; they do not append a private install folder to `PATH`. Skill `cli-shims`; detail `general/cli-shims.md`.
 - When you install a tool in PowerShell and it adds itself to `PATH`, refresh the session:
 
 ```powershell

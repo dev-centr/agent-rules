@@ -5,7 +5,8 @@ description: >-
   application, GUI, CLI, TUI, library, game client, or service; login,
   password reset, forgot password; Software
   Product Essentials; About dialog; Help; debug dump; auto-update; installer;
-  MSI; MSIX; winget; CI release pipeline; calling 1.0 done.
+  MSI; MSIX; winget; add to PATH; CLI registration; canonical shim; CI release
+  pipeline; calling 1.0 done.
 ---
 
 # Ship an application
@@ -44,9 +45,11 @@ Windows GUI: plan MSI/MSIX or winget-friendly installers and auto-update (or Sto
 
 Package format defaults per artifact type (CLI, GUI, library, service, SDK), with reasons: skill `package-formats` (explanation: https://docs.devcentr.org/general-knowledge/explanation/architecture/distribution-and-packaging/package-formats-by-software-type/).
 
+**CLI registration:** installers and packages that expose a public command register it in the OpenShellOrg canonical shim directory. They do not append the application's private install folder to `PATH`. Raw `PATH` mutation is a legacy escape hatch only. Skill `cli-shims`; detail `general/cli-shims.md`.
+
 Stamp build metadata at CI/compile time. About, `--version`, crash headers, and updaters share one version truth. Prefer platform-native distribution first; add in-app updaters when the channel needs them. Follow type pages instead of forcing GUI patterns onto libraries or services.
 
-CLI and TUI apps: load skill `openshell-cli` before writing the command. Help is an authored `help.sdl` rendered by prohelp. A new D command uses prohelp-cli and arsd.cli. A service that can run more than once also loads skill `service-manager`. A singleton does not use that id space.
+CLI and TUI apps: load skill `openshell-cli` before writing the command, and skill `cli-shims` when the installer or package must put the command on `PATH`. Help is an authored `help.sdl` rendered by prohelp. A new D command uses prohelp-cli and arsd.cli. A service that can run more than once also loads skill `service-manager`. A singleton does not use that id space.
 
 **Login:** a password, passphrase, or PIN is unfinished until the sign-in surface can reset it. That surface may be a website, an app screen, or a CLI command. Provider-only sign-in with no local password does not add a password reset. Detail: `general/login-reset.md`.
 

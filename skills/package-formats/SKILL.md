@@ -5,8 +5,9 @@ description: >-
   "should we ship a snap", Snap, Flatpak, AppImage, MSI, MSIX, winget, .pkg,
   .dmg, Homebrew tap, brew formula, .deb, .rpm, nfpm, AUR, PKGBUILD, -bin
   package, Nix flake, nix run, container image, systemd unit, packaging a CLI,
-  GUI app, library, service, daemon, SDK, or toolchain for release, or
-  "release in standard package formats".
+  GUI app, library, service, daemon, SDK, or toolchain for release,
+  "release in standard package formats", add install dir to PATH, CLI
+  registration, or canonical shim directory.
 ---
 
 # Package formats by software type
@@ -20,6 +21,7 @@ Architectures come from skill `release-targets`. CI wiring comes from skill `pol
 
 ## Agent rules
 
+- Public CLI commands are registered in the OpenShellOrg canonical shim directory; packages and installers do not append a private install folder to `PATH`. Skill `cli-shims`; detail `general/cli-shims.md`.
 - Publishing to winget-pkgs, the AUR, homebrew-core, or nixpkgs is a manual, maintainer-owned step. Never submit without asking.
 - Generate tap formulas, PKGBUILD, `.SRCINFO` and Nix sources from `SHA256SUMS` with scripts in `packaging/`. Do not hand-edit checksums.
 - A missing tap-push token warns and documents the manual bump; it never fails the release.

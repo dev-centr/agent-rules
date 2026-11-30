@@ -45,3 +45,4 @@ Any agent harness we own and build (including `dev-centr/harness`) must enforce 
 - `general/windows.md`
 - `general/harness.md`
 - Reference article: https://docs.devcentr.org/general-knowledge/reference/windows-path-truncation/
+- Long-term fix when shipping CLIs: register them in the canonical shim directory instead of appending private install folders to `PATH` — `general/cli-shims.md` (skill `cli-shims`)

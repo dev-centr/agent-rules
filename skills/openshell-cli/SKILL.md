@@ -3,7 +3,8 @@ name: openshell-cli
 description: >-
   Use when creating or changing a CLI, command-line help, help.sdl, prohelp,
   prohelp-cli, arsd.cli, --help, -help, first-run usage text, a daemon serve
-  command, or a hand-written help string.
+  command, a hand-written help string, registering a CLI on PATH, canonical
+  shim directory, osh-shim, or .shim.kdl.
 ---
 
 # OpenShellOrg CLI
@@ -18,6 +19,7 @@ Read the page that matches the change:
 - Help: [CLI Help](https://docs.opensh.org/open-shell-org/standard-cli-help/) (`CH-n`).
 - Which arguments are a usage error: [CLI Dispatch](https://docs.opensh.org/open-shell-org/standard-cli-dispatch/) (`CD-n`).
 - More than one running process: skill `service-manager` and [Service Manager](https://docs.opensh.org/open-shell-org/standard-service-manager/) (`SM-n`).
+- How the command gets on `PATH`: skill `cli-shims` and [CLI Shims](https://docs.opensh.org/open-shell-org/standard-cli-shims/) (`SH-n`). House pointer `general/cli-shims.md`.
 
 ## Which library
 
@@ -31,4 +33,4 @@ Read the page that matches the change:
 
 The file is SDL. The root is `command "<name>"` with `summary`, `description`, and `section` blocks for the jobs a new person does first (`start`, then the other groups). The first section is the start path from skill `new-user-text`. A service start section matches the Service Manager card: background by default, the id, the stop command, and `-listen`.
 
-Cite `CO-n`, `CH-n`, `CD-n`, and `SM-n` in the change notes. Do not paste those standards into the tool's repository.
+Cite `CO-n`, `CH-n`, `CD-n`, `SM-n`, and `SH-n` in the change notes. Do not paste those standards into the tool's repository.

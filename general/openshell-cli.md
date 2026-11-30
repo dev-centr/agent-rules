@@ -8,6 +8,7 @@ A CLI we build uses the OpenShellOrg standards and the prohelp library. Do not h
 | Help | [CLI Help](https://docs.opensh.org/open-shell-org/standard-cli-help/) (`CH-n`). The text is an authored `help.sdl`, rendered by [prohelp](https://github.com/openshellorg/prohelp). |
 | Which arguments are errors | [CLI Dispatch](https://docs.opensh.org/open-shell-org/standard-cli-dispatch/) (`CD-n`). |
 | More than one process | [Service Manager](https://docs.opensh.org/open-shell-org/standard-service-manager/) (`SM-n`). Pointer: `general/service-manager.md`. |
+| How the command gets on `PATH` | [CLI Shims](https://docs.opensh.org/open-shell-org/standard-cli-shims/) (`SH-n`). Pointer: `general/cli-shims.md`. |
 
 Skill: `openshell-cli`.
 
