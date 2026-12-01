@@ -32,6 +32,8 @@ Command: `dev-centr/routine-timer` (`routine-timer`). It submits due work with `
 
 Layout: `routines/<id>.json5`, `runs/<yyyy>/<mm>/<routine-id>/<run-id>.json5`, `targets/<harness-id>.json5`, `machines/<machine-id>.json5`, `pm/<scope>.json5`, `bootstrap/<scope>.json5`, `archive/<yyyy>/<routine-id>.json5`.
 
+Creating or changing one of those JSON5 files loads skill `config-file-ownership` and updates `.devcentr/file-ownership.sdl` in the repo that contains the file. Schemas in this repo are already claimed. A guest repo does not get a claim written into it.
+
 Validate with `node skills/routine-ledger/validate.mjs <schema> <file>` or with `routine-timer targets validate --ledger <dir>`.
 
 ## 3. Timer

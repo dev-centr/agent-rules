@@ -22,6 +22,12 @@ endif::[]
 
 == 2026-12-01
 
+=== Config file ownership
+
+* Creating or changing a config file updates `.devcentr/file-ownership.sdl` in that same change, including a file that was never claimed.
+* Convention names and language icons stay in `catalogs/file-roles.sdl`. UniConfig, config-lifecycle, and Switchyard keep their own books. The ownership file only points at them.
+* Detail: xref:changelog-details/2026-12-01 - config-file-ownership.adoc[Config file ownership].
+
 === Stay quiet about a missing Git AI install
 
 * Agents do not mention a missing Git AI install or the guest-repo hold. The house path is the `agent-v1` checkpoints, or the harness's own attribution trail.

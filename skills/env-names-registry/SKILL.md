@@ -60,6 +60,8 @@ AsciiDoc row shape:
 
 Update the registry and `.env.example` (names only) in the **same** change. Tell the user which **variable names** to create in the host UI; values stay in the host / local `.env`.
 
+Creating or changing `.env.example` or the registry page loads skill `config-file-ownership` and updates `.devcentr/file-ownership.sdl` in that same change. Do not write secret values into the ownership file.
+
 ## Before deploy
 
 Read the registry and list unset `Yes` names - do not assume they are configured.

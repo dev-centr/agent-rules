@@ -13,6 +13,8 @@ description: >-
 Which package formats to build per software type: skill `package-formats` (explanation: https://docs.devcentr.org/general-knowledge/explanation/architecture/distribution-and-packaging/package-formats-by-software-type/).
 
 Read [patterns.sdl](patterns.sdl) and [../../general/release-target-patterns.md](../../general/release-target-patterns.md).
+
+Changing `patterns.sdl` loads skill `config-file-ownership`. The claim lives in this repo's `.devcentr/file-ownership.sdl`. Update that claim if the path or the role sentence changes.
 Docs: https://docs.devcentr.org/general-knowledge/latest/explanation/architecture/release-target-patterns.html
 
 ## Do this

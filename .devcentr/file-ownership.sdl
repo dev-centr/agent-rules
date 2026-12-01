@@ -1,0 +1,54 @@
+// Who is responsible for files this repo maintains.
+// Schemas stay in their own catalogs. Key lifecycle stays in config-lifecycle indexes.
+// Switchyard reads this file plus catalogs/file-roles.sdl. It does not keep a third copy.
+
+catalog "file-ownership" version "1" {
+  owner "dev-centr/config-file-ownership" {
+    repository "https://github.com/dev-centr/agent-rules"
+    glyph agents
+    file "catalogs/file-roles.sdl" {
+      scope sole
+      role "Shared filename roles and Explorer glyph ids."
+    }
+    file ".devcentr/file-ownership.sdl" {
+      scope sole
+      role "Ownership claims for files this repo maintains."
+    }
+  }
+
+  owner "dev-centr/font-project-lock" {
+    repository "https://github.com/dev-centr/agent-rules"
+    glyph agents
+    file "catalogs/project-typefaces.sdl" {
+      scope sole
+      role "Canonical project typeface catalog. Per-repo pins are .devcentr/fonts.sdl in that repo."
+    }
+  }
+
+  owner "dev-centr/release-targets" {
+    repository "https://github.com/dev-centr/agent-rules"
+    glyph agents
+    file "skills/release-targets/patterns.sdl" {
+      scope sole
+      role "Release architecture patterns."
+    }
+  }
+
+  owner "dev-centr/always-push-repos" {
+    repository "https://github.com/dev-centr/agent-rules"
+    glyph agents
+    file "schemas/agent-push-policy/*" {
+      scope sole
+      role "Schema and example for .agent-push-policy.json5. Each repo claims its own policy file."
+    }
+  }
+
+  owner "dev-centr/routine-ledger" {
+    repository "https://github.com/dev-centr/agent-rules"
+    glyph agents
+    file "schemas/routine-ledger/*" {
+      scope sole
+      role "JSON Schemas for the routine ledger. Ledger JSON5 is claimed in the repo that contains it."
+    }
+  }
+}

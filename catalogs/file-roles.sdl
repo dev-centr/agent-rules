@@ -1,0 +1,204 @@
+// Filename meaning and Explorer glyph ids.
+// Not ownership. Not a UniConfig schema. Not a config-lifecycle index.
+// Ownership claims live in each repo at .devcentr/file-ownership.sdl.
+// Skill: config-file-ownership. Detail: general/config-file-ownership.md.
+
+catalog "file-roles" version "2026.12.01" {
+  source "dev-centr/agent-rules/catalogs/file-roles.sdl"
+
+  glyph "home" hint "Repo front door"
+  glyph "license" hint "License text"
+  glyph "contributing" hint "How to contribute"
+  glyph "agents" hint "Agent instructions"
+  glyph "conduct" hint "Code of conduct"
+  glyph "security" hint "Security contact"
+  glyph "changelog" hint "Project history"
+  glyph "git" hint "Git metadata"
+  glyph "editorconfig" hint "Editor defaults"
+  glyph "header" hint "C or C++ header"
+  glyph "c" hint "C source"
+  glyph "dlang" hint "D source or Dub package"
+  glyph "node" hint "Node package"
+  glyph "rust" hint "Rust package"
+  glyph "go" hint "Go module"
+  glyph "python" hint "Python project"
+  glyph "workflow" hint "GitHub Actions workflow"
+
+  role "readme" {
+    kind convention
+    glyph home
+    audience "any developer"
+    note "The repo front door. Explorer should show a home mark, not a generic text icon."
+    name "README"
+    name "README.*"
+    name "readme"
+    name "readme.*"
+  }
+
+  role "license" {
+    kind convention
+    glyph license
+    audience "any developer"
+    note "License text."
+    name "LICENSE"
+    name "LICENSE.*"
+    name "LICENCE"
+    name "LICENCE.*"
+    name "COPYING"
+    name "COPYING.*"
+    name "UNLICENSE"
+  }
+
+  role "contributing" {
+    kind convention
+    glyph contributing
+    audience "any developer"
+    note "How to contribute."
+    name "CONTRIBUTING"
+    name "CONTRIBUTING.*"
+    name "contributing"
+    name "contributing.*"
+  }
+
+  role "agents" {
+    kind convention
+    glyph agents
+    audience "any developer"
+    note "Instructions for coding agents."
+    name "AGENTS.md"
+    name "AGENTS.adoc"
+  }
+
+  role "code-of-conduct" {
+    kind convention
+    glyph conduct
+    audience "any developer"
+    note "Code of conduct."
+    name "CODE_OF_CONDUCT"
+    name "CODE_OF_CONDUCT.*"
+  }
+
+  role "security" {
+    kind convention
+    glyph security
+    audience "any developer"
+    note "How to report a vulnerability."
+    name "SECURITY.md"
+    name "SECURITY.adoc"
+    name "SECURITY.txt"
+  }
+
+  role "changelog" {
+    kind convention
+    glyph changelog
+    audience "any developer"
+    note "Project history."
+    name "CHANGELOG"
+    name "CHANGELOG.*"
+    name "HISTORY"
+    name "HISTORY.md"
+    name "HISTORY.adoc"
+  }
+
+  role "git-metadata" {
+    kind convention
+    glyph git
+    audience "any developer"
+    note "Git metadata at the repo root."
+    name ".gitignore"
+    name ".gitattributes"
+    name ".gitmodules"
+    name ".mailmap"
+  }
+
+  role "editorconfig" {
+    kind convention
+    glyph editorconfig
+    audience "any developer"
+    note "Editor formatting defaults."
+    name ".editorconfig"
+  }
+
+  role "c-header" {
+    kind language
+    glyph header
+    audience "C and C++ developers"
+    note "Header file. Associated with C and C++. Not owned by one app."
+    extension ".h"
+    extension ".hh"
+    extension ".hpp"
+    extension ".hxx"
+  }
+
+  role "c-source" {
+    kind language
+    glyph c
+    audience "C developers"
+    note "C source."
+    extension ".c"
+  }
+
+  role "d-source" {
+    kind language
+    glyph dlang
+    audience "D developers"
+    note "D source."
+    extension ".d"
+    extension ".di"
+  }
+
+  role "dub-package" {
+    kind language
+    glyph dlang
+    audience "D developers"
+    note "Dub package manifest."
+    name "dub.json"
+    name "dub.sdl"
+    name "dub.selections.json"
+  }
+
+  role "node-package" {
+    kind language
+    glyph node
+    audience "Node developers"
+    note "Node package manifest or lockfile."
+    name "package.json"
+    name "pnpm-lock.yaml"
+    name "package-lock.json"
+  }
+
+  role "rust-package" {
+    kind language
+    glyph rust
+    audience "Rust developers"
+    note "Cargo manifest or lockfile."
+    name "Cargo.toml"
+    name "Cargo.lock"
+  }
+
+  role "go-module" {
+    kind language
+    glyph go
+    audience "Go developers"
+    note "Go module files."
+    name "go.mod"
+    name "go.sum"
+  }
+
+  role "python-project" {
+    kind language
+    glyph python
+    audience "Python developers"
+    note "Python project manifest."
+    name "pyproject.toml"
+    name "requirements.txt"
+  }
+
+  role "github-actions" {
+    kind convention
+    glyph workflow
+    audience "any developer"
+    note "GitHub Actions workflow."
+    path ".github/workflows/*"
+  }
+}

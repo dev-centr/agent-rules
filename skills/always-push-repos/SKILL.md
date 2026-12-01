@@ -23,6 +23,8 @@ Repo root only: **`.agent-push-policy.json5`**. Never under `.github/`. Never an
 
 Validate `schema: "agent-push-policy/1"`, `policy: "always-push"`, and a non-empty `reason`.
 
+Creating or changing `.agent-push-policy.json5` loads skill `config-file-ownership` and updates that repo's `.devcentr/file-ownership.sdl` in the same change. The schema in this repo is already claimed. The machine catalog `$CODE_ROOT/always-push-repos.json5` is not a project claim.
+
 ## Machine-local catalog
 
 **`$CODE_ROOT/always-push-repos.json5`** — hive inventory on this machine (same place as `machine.md` and `hive-watch.status.json`). Schema: `schemas/agent-push-policy/always-push-repos.schema.json`. Do not commit this file. Paths in the catalog are relative to `$CODE_ROOT` with forward slashes.

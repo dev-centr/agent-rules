@@ -5,7 +5,7 @@
 :page-usage-context: Docs-hub reference / inventory (may be used as a lookup page). Living source of truth remains `skills/CATALOG.md` in the repo
 :page-orig-author: Ryan Johnson
 :page-last-author: name=Ryan Johnson; harness=Cursor; model=grok-4.7
-:page-last-edited: 2026-11-20
+:page-last-edited: 2026-12-01
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -105,6 +105,9 @@ xref:harness-neutral.adoc[Harness-neutral architecture]
 
 | `env-names-registry`
 | Env var names registry; `.env.example`; never secret values
+
+| `config-file-ownership`
+| Create or change a config file; `.devcentr/file-ownership.sdl`; filename roles and Explorer glyphs
 
 | `outdated-code-protocol`
 | Context7 unavailable; local library-docs fallback

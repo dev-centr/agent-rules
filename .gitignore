@@ -7,6 +7,8 @@
 !/agents/**
 !/catalogs/
 !/catalogs/**
+!/.devcentr/
+!/.devcentr/**
 !/docs/
 !/docs/**
 !/general/

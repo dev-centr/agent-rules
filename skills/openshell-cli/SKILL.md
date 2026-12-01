@@ -29,6 +29,8 @@ Read the page that matches the change:
 
 `help.sdl` is the only copy of the help. A string in `main` that repeats it is a bug.
 
+Creating or changing `help.sdl` loads skill `config-file-ownership` and updates `.devcentr/file-ownership.sdl` in the same change.
+
 ## Help file
 
 The file is SDL. The root is `command "<name>"` with `summary`, `description`, and `section` blocks for the jobs a new person does first (`start`, then the other groups). The first section is the start path from skill `new-user-text`. A service start section matches the Service Manager card: background by default, the id, the stop command, and `-listen`.

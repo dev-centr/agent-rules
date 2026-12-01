@@ -1,0 +1,13 @@
+= 2026-12-01
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Config file ownership
+
+Apps and skills that create or change a config file now record that file in one ownership catalog, including a later edit and a file that was never claimed.
+
+* `.devcentr/file-ownership.sdl` in the repo that contains the file says who is responsible, including keys inside a shared file.
+* `catalogs/file-roles.sdl` holds convention names and language associations (`README`, `LICENSE`, `CONTRIBUTING`, `AGENTS.md`, headers, `dub.json`, and the rest) and the Explorer glyph id for each.
+* UniConfig keeps the edit schema. OpenShell config-lifecycle keeps key status. Switchyard is the only applier for Explorer icons. The ownership file points at the other books and does not copy them.
+* Detail: `general/config-file-ownership.md`. Skill: `config-file-ownership`.

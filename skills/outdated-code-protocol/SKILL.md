@@ -21,6 +21,8 @@ Fallback when Context7 MCP is missing or ignored. Prefer **local indexed docs or
 
 Use that exact local filename unless the user asks otherwise.
 
+Creating or changing either JSON5 file loads skill `config-file-ownership` and updates `.devcentr/file-ownership.sdl` in the same change. Owner id: `dev-centr/outdated-code-protocol`. The local file is gitignored; the claim still names it.
+
 ## Setup
 
 1. Add `.gitignore` entries for `AI-LOCAL-LIBRARY-DOCS.local.json5` and `docs/_local-library-docs/`.

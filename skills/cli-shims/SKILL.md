@@ -35,3 +35,5 @@ Windows Strict uses the signed `osh-shim.exe` dispatcher plus `<command>.shim.kd
 When Ibex is available: `ibex shim add|remove|list|verify` and `ibex shim emit-template` for installer snippets. Run `ibex shim verify --strict` in CI before a release. For `PATH` health, overflow auto-shimming (`pathman extend sync|watch`), shim-aware command resolution (`pathman which`), and legacy cleanup on Windows, use `pathman` — never `setx`.
 
 Shipping a product: also load skills `ship-app` and `package-formats`. Authoring the command itself: skill `openshell-cli`.
+
+Creating or changing a `<command>.shim.kdl` source file in the product repo loads skill `config-file-ownership` and updates that repo's `.devcentr/file-ownership.sdl` in the same change. The installed copy under the shim directory is not a project claim.
