@@ -1,0 +1,8 @@
+= 2026-12-01
+
+== Winget updates use the organization token
+
+* `WINGET_TOKEN` is an organization Actions secret on `dev-centr`, visibility all. A public repository reads it as `secrets.WINGET_TOKEN`.
+* Do not create a repository secret, and do not mint a personal token. On GitHub Free, a private repository cannot read an organization secret.
+* The release workflow calls `vedantmgoyal9/winget-releaser@v2` with that secret and `fork-user: AMDphreak`. That action updates a package already in winget-pkgs.
+* The first version is still a pull request opened with `gh`. Detail: `general/winget-submission.md`.

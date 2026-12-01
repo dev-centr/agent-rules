@@ -14,7 +14,11 @@ When they ask:
 4. Put the files at `manifests/<letter>/<Publisher>/<App>/<version>/`.
 5. Return the pull request URL.
 
-`WINGET_TOKEN` and `winget-releaser` only bump a package that is already merged. A missing token does not mean the person has to open the first pull request. `gh` on their account is enough.
+Dev-Centr stores `WINGET_TOKEN` as an organization Actions secret with visibility all. A public repository reads it as `secrets.WINGET_TOKEN`. Do not create a repository secret, and do not mint a personal token. On GitHub Free, a private repository cannot read that organization secret.
+
+The release workflow submits with `vedantmgoyal9/winget-releaser@v2`, `token: ${{ secrets.WINGET_TOKEN }}`, and `fork-user: AMDphreak`. That action updates a package that is already in winget-pkgs. It does not replace the first pull request.
+
+A missing token does not mean the person has to open the first pull request. `gh` on the `AMDphreak` fork is enough for that first pull request.
 
 Do not tell the person to run `wingetcreate` prompts, or to file the pull request, when `gh` can do it.
 

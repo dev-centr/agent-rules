@@ -22,6 +22,12 @@ endif::[]
 
 == 2026-12-01
 
+=== Winget updates use the organization token
+
+* Dev-Centr stores `WINGET_TOKEN` as an organization Actions secret. Public repos read it as `secrets.WINGET_TOKEN`. Do not create a repository token.
+* `winget-releaser` updates a package that is already merged. The first version is still a pull request.
+* Detail: xref:changelog-details/2026-12-01 - winget-org-token.adoc[Winget updates use the organization token].
+
 === Winget submission is the agent's pull request
 
 * When asked, open the winget-pkgs pull request and return its URL. A manifest in the product repo is not a submission.
