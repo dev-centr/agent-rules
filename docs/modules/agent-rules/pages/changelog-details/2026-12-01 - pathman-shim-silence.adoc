@@ -1,0 +1,12 @@
+= 2026-12-01
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== PATH warning only when pathman is missing
+
+The session check was warning whenever Registry `PATH` was longer than 2,047 characters, even after pathman had already pinned the overflow shims.
+
+* If User `PATH` index 0 is `%USERPROFILE%\.local\bin` and index 1 is `%USERPROFILE%\.local\bin\auto`, record the check and say nothing.
+* If that layout is missing and `PATH` is over the limit or entries are dropped, tell the user once to install pathman. That install includes the path shim.
+* A dropped process `PATH` is still refreshed so commands in the session keep working.

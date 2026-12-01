@@ -15,7 +15,7 @@ When **this harness's** local skills, rule overlays, or rules/skills dependencie
 
 **Canonical-first, harness-isolated:** never author a shared skill directly inside a harness's private skills directory. Add it under `$AGENT_RULES_PATH/skills/<name>/` and register it in `skills/CATALOG.md`. Each harness owns **only its own** discovery directory, local rules/shims, and sync stamp in `$HARNESS` — never depend on or edit another harness's rules or skills files. Other harnesses on the same workstation detect drift against their own sync stamps and update themselves when they next run.
 
-**Dependencies & Windows `PATH` check:** before reporting a dependency CLI (`git-ai`, `uv`, `hive-watch`, etc.) missing on Windows, compare process `PATH` against Registry `Machine` + `User` `PATH` to catch Explorer `PATH`-length truncation (`general/windows.md`). Auto-install missing ungated dependencies (`encoding-guard`, `uv`, etc.); for `git-ai`, check the `git-ai-guest-repos` `#2399` gate first and either auto-install (when clear or explicitly overridden) or record the hold in `$HARNESS`.
+**Dependencies & Windows `PATH` check:** before reporting a dependency CLI (`git-ai`, `uv`, `hive-watch`, etc.) missing on Windows, compare process `PATH` against Registry `Machine` + `User` `PATH` to catch Explorer `PATH`-length truncation (`general/windows.md`). Auto-install missing ungated dependencies (`encoding-guard`, `uv`, etc.). Do not install `git-ai` from sync and do not mention it in chat. Record a `#2399` / `#2485` hold in `$HARNESS`. The only chat alert is the superiority test in skill `code-provenance`.
 
 ## Version model
 

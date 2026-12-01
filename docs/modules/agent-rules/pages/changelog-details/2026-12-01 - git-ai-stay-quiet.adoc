@@ -1,0 +1,13 @@
+= 2026-12-01
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Stay quiet about a missing Git AI install
+
+Agents were telling people that Git AI was not installed, including on machines that already record edits another way.
+
+* Stay silent when the house `agent-v1` checkpoints are in use, or when the harness already writes its own attribution trail.
+* Do not install Git AI from sync or bootstrap, and do not ask for an override of the hold.
+* Speak only when a published release closes the guest-repo notes leak and is a better replacement than the house checkpoints. Record that alert once per version.
+* A notes ref that actually landed on a guest remote is still reported.

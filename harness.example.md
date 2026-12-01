@@ -31,8 +31,9 @@ LOCAL_RULES_DIR = <path or none>
 SKILLS_INSTALL = <junction | symlink | copy | shim | harness-native | none>
 
 # Dependency & PATH health (checked by sync-agent-rules)
-# GIT_AI_STATUS = installed (<version>) | hold (git-ai#2399 open; checked YYYY-MM-DD) | unavailable
-# WINDOWS_PATH_TRUNCATION = ok | detected (process <N> vs Machine <M> + User <U>; <K> User entries dropped)
+# GIT_AI_STATUS = installed (<version>) | hold (git-ai#2399 and #2485 open; checked YYYY-MM-DD) | unavailable
+# GIT_AI_UPGRADE_ALERTED = <version> (YYYY-MM-DD)   # set once when a released build is a superior replacement; do not repeat the alert
+# WINDOWS_PATH_TRUNCATION = ok (base+auto shims at User PATH idx 0..1) | detected (shim layout missing; process <N> vs Machine <M> + User <U>; <K> entries dropped)
 
 # Chat / editor behaviors (see general/harness.md)
 CHAT_FILE_LINKS = markdown-workspace-links | plain-paths | harness-default

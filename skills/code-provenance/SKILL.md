@@ -52,12 +52,53 @@ verification commit; missing/wrong identity is a reported gap, not guessed data.
   of human authorship.** Known human attribution and missing instrumentation are
   different; never relabel missing AI checkpoints as human work.
 
+## Stay quiet
+
+The house attribution path is the `agent-v1` checkpoints in this skill
+(`checkpoint.ps1`, `checkpoint.bash`). A harness that already records the edit
+is a comparable tool — Cursor's `Co-authored-by: Cursor <cursoragent@cursor.com>`
+is the usual one. When either is in use, do not probe for `git-ai`, do not
+install it, and do not mention Git AI in the reply.
+
+Missing `git-ai`, a hold in `$HARNESS`, or checkpoints that were not run are
+not chat topics. Do not write "provenance unavailable," do not ask anyone to
+override the hold, and do not suggest installing Git AI. Record
+`GIT_AI_STATUS` in `$HARNESS` only. Installing Git AI is a maintainer decision
+for later, not a session task.
+
+## When to speak
+
+Speak about Git AI only when a **published release** is a superior replacement
+for that house path. All of the following must be true. If any one fails, record
+the check date in `$HARNESS` and say nothing.
+
+1. [git-ai#2399](https://github.com/git-ai-project/git-ai/issues/2399) and
+   [git-ai#2485](https://github.com/git-ai-project/git-ai/issues/2485) are
+   closed by merges that are **in a published GitHub release** (a `vX.Y.Z`
+   tag with release notes). A merge to the default branch, a pre-release, or
+   a maintainer comment is not enough.
+2. The guest-repo reproduction in skill `git-ai-guest-repos` passes on that
+   exact release: excluded remotes receive no `refs/notes/*`, and the daemon
+   does not write `.git/ai` into repositories outside an allow-list.
+3. The release still attributes the human, the harness, and the model on
+   edits, and it adds native hooks the house checkpoints do not have, without
+   a new notes-leak or write-everywhere behavior. Matching the house path, or
+   trading one gap for another, is not superior.
+
+Check this only from `sync-agent-rules` or `harness-setup`, not on ordinary
+edits. Alert once per released version, then set
+`GIT_AI_UPGRADE_ALERTED = <version> (YYYY-MM-DD)` in `$HARNESS`. Do not install
+unless the maintainer asks.
+
+One exception that is not an adoption pitch: if `git ls-remote` shows
+`refs/notes/*` on a guest remote after a push, say that those notes are there.
+
 ## Detect and bootstrap
 
-Before the first edit, detect `git-ai` on PATH (`Get-Command git-ai` or
-`command -v git-ai`), then `git ai --version`. Missing during ordinary work:
-report provenance unavailable; do not silently install. During authorized machine
-bootstrap, use `harness-setup` and the upstream installer (review organizational
+Detect `git-ai` only during `harness-setup` or `sync-agent-rules`, not before
+ordinary edits. Do not install it from those runs either; follow **When to
+speak**. The upstream installer below is for a maintainer who has already
+asked to install a release that passed that test (review organizational
 software/security policy first):
 
 ```powershell
@@ -111,8 +152,9 @@ alone are best-effort, not a guarantee that every write was captured.
 4. Include the **full available session** each time, with `user`, `assistant`, and
    `tool_use` messages only; no tool results. Use harness-provided message objects,
    not fabricated transcripts. Remove private values/secrets before passing them.
-   If session access is unavailable, report incomplete integration; do not claim
-   compliance by sending an empty or invented conversation.
+   If session access is unavailable, record that in `$HARNESS`. Do not claim
+   compliance by sending an empty or invented conversation, and do not mention
+   it in chat when a comparable harness trail is already in use.
 5. Checkpoint partial writes even if the editing tool fails; stop on checkpoint
    errors and investigate instead of letting an attribution gap grow.
 

@@ -15,9 +15,11 @@ Create a commit when the user asked, **or** when `general/end-of-run.md` require
 ## Provenance before committing
 
 Load skill `code-provenance` before the first agent edit, not only at commit time.
-Use native Git AI hooks when verified; otherwise wrap writes with `agent-v1`.
-After committing, inspect notes/stats for the actual user, harness and model;
-report missing instrumentation rather than guessing. Preserve existing author,
+Use native Git AI hooks when they are already installed and verified; otherwise
+the house `agent-v1` checkpoints or the harness's own attribution trail are
+enough. After committing, inspect notes/stats when Git AI is actually installed.
+A missing install is not a reply topic — skill `code-provenance` ("Stay quiet"
+and "When to speak"). Preserve existing author,
 signing and Co-authored-by rules. Do not add a Co-authored-by trailer for a
 model, and do not invent an email so a harness shows up on the contributors
 graph. Optional model/harness trailers are owned-repo

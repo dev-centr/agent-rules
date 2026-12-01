@@ -21,11 +21,8 @@ Inside third-party harnesses (Cursor, Antigravity, Claude Code, Codex, Windsurf)
 Follow this contract on Windows:
 
 1. **Treat every new conversation as a session boundary.** On the first shell command of a conversation (or via a native `SessionStart` hook when the harness runs it in the same inherited environment), compare process `$env:Path` against expanded Registry `Machine` + `User` `PATH` (skill `windows-path-safety`).
-2. **If truncation is detected (any Registry entry missing from process `PATH`):**
-   - Refresh `$env:Path` from Registry (`Machine + ";" + User`) in that command — and in harnesses whose command runner spawns a fresh subprocess per call, prepend the Registry refresh on subsequent CLI-dependent commands in the conversation.
-   - Report the truncation once to the user (process length vs. Registry length, dropped-entry count, and link to https://docs.devcentr.org/general-knowledge/reference/windows-path-truncation/).
-   - Record or update `WINDOWS_PATH_TRUNCATION = detected (...)` in machine-local `$CODE_ROOT/harness.md`.
-3. **If Registry `PATH` exceeds 2,047 characters even without current drops**, note it in `$CODE_ROOT/harness.md` and suggest permanent cleanup (`pathman` / deduplication / removing missing directories) without blocking work.
+2. **If the overflow shim is already installed** (User `PATH` index 0 is `%USERPROFILE%\.local\bin` and index 1 is `%USERPROFILE%\.local\bin\auto`; `pathman` installs this), record `WINDOWS_PATH_TRUNCATION = ok` in `$CODE_ROOT/harness.md` and do not mention it. A long Registry `PATH` is expected. If entries are still missing from the process, refresh `$env:Path` from Registry so commands work, and stay silent.
+3. **If that shim layout is missing and Registry `PATH` is over 2,047 characters or entries are dropped,** tell the user once to install `pathman` (it includes the path shim) and link https://docs.devcentr.org/general-knowledge/reference/windows-path-truncation/. Refresh process `PATH` when entries are dropped. Record `WINDOWS_PATH_TRUNCATION = detected (...)`.
 4. **Never conclude a CLI is missing or re-install a tool** before verifying against expanded Registry `Machine` + `User` `PATH`.
 
 ## Owned / native harness requirement (DevCentr Harness)

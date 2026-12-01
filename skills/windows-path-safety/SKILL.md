@@ -41,18 +41,11 @@ $dropped = @(& $split $m) + @(& $split $u) | Where-Object { -not $procSet.Contai
 
 ## 2. Act on the result
 
-- **`Dropped > 0` (truncation detected):**
-  1. Refresh `$env:Path` from Registry (`Machine + ";" + User`) before invoking user-installed CLIs:
-     ```powershell
-     $env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
-     ```
-  2. In harnesses where every tool command runs in a fresh subprocess, prepend that refresh to CLI-dependent commands for the rest of the conversation.
-  3. Notify the user once (process vs. Registry lengths, dropped count) with a link to https://docs.devcentr.org/general-knowledge/reference/windows-path-truncation/.
-  4. Record `WINDOWS_PATH_TRUNCATION = detected (process <P> vs Machine <M> + User <U>; <K> entries dropped; checked YYYY-MM-DD)` in machine-local `$CODE_ROOT/harness.md`.
-- **`Dropped == 0` and `Over2047 == true`:**
-  - Record warning in `$CODE_ROOT/harness.md` (`User` or combined `PATH` > 2,047 chars; at risk of Explorer truncation) and suggest trimming duplicates/missing dirs or using `pathman`.
-- **`Dropped == 0` and `Over2047 == false`:**
-  - Record `WINDOWS_PATH_TRUNCATION = ok (checked YYYY-MM-DD)` if updating `$CODE_ROOT/harness.md`; proceed normally.
+The overflow workaround is installed when User `PATH` index 0 is `%USERPROFILE%\.local\bin` and index 1 is `%USERPROFILE%\.local\bin\auto`. [`pathman`](https://github.com/dev-centr/pathman) is the installer for that layout. It ships the overflow shim (`pathman extend`).
+
+- **Shim layout is in place:** record `WINDOWS_PATH_TRUNCATION = ok (process <P> vs Machine <M> + User <U>; <K> entries dropped; base+auto shims at User PATH idx 0..1; checked YYYY-MM-DD)` in `$CODE_ROOT/harness.md`. Do not mention `PATH` length, truncation risk, or pathman. If `Dropped > 0`, still refresh process `PATH` from Registry so this session can see commands, and prepend that refresh on later CLI commands when each command is a fresh process. No chat alert.
+- **Shim layout is missing, and `Dropped > 0` or `Over2047`:** tell the user once to install pathman (it includes the path shim) and link https://docs.devcentr.org/general-knowledge/reference/windows-path-truncation/. If `Dropped > 0`, refresh process `PATH` as above before other CLIs. Record `WINDOWS_PATH_TRUNCATION = detected (...)` in `$CODE_ROOT/harness.md`.
+- **`Dropped == 0` and `Over2047 == false`:** record `WINDOWS_PATH_TRUNCATION = ok (checked YYYY-MM-DD)` if updating `$CODE_ROOT/harness.md`. No alert.
 
 ## 3. Owned harnesses (native process-launch repair)
 

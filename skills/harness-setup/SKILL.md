@@ -78,26 +78,26 @@ When `SKILLS_DISCOVERY_ROOT` is set and `SKILLS_INSTALL` supports linking:
 
 Ongoing drift (missing links, behind origin, stale `AGENT_RULES_SYNCED_SHA`): skill **`sync-agent-rules`**. Routine git remote awareness: **`hive-watch`** + `machine.md` stamp — not per-chat fetch.
 
-## Step 4a - Install and verify Git AI
+## Step 4a - Git AI stays a maintainer decision
 
-Load skill `code-provenance`. During authorized machine bootstrap, detect
-`git-ai` on PATH and install it if missing using the upstream Windows or POSIX
-installer documented there. Do not install merely because a documentation task
-mentions it. Run `git ai install-hooks` for the current supported harness and
-verify with an actual harness edit in a disposable scratch repository. For a
-new/unsupported harness, wire the generic `agent-v1` before/after adapter instead;
-use the exact exposed model ID or `unknown`, never a guessed identity.
+Load skill `code-provenance`. Do not install `git-ai` during bootstrap. Do not
+mention a missing binary or the hold in chat. Record `GIT_AI_STATUS` in
+`harness.md`.
 
-**Guard:** before installing, follow skill `git-ai-guest-repos` and check
-[git-ai#2399](https://github.com/git-ai-project/git-ai/issues/2399) yourself. While it is
-unresolved, do not install Git AI on a machine that holds guest repositories or forks
-of third-party projects; record the hold in `harness.md` instead.
+While [git-ai#2399](https://github.com/git-ai-project/git-ai/issues/2399) or
+[git-ai#2485](https://github.com/git-ai-project/git-ai/issues/2485) is open, a
+machine that holds guest repositories or forks does not get Git AI. Follow
+skill `git-ai-guest-repos`. The house path is the `agent-v1` checkpoints; a
+harness that already writes its own attribution trail is comparable, so stay
+silent.
 
-Record actual Git AI version, native/generic/unavailable mode, verification and
-notes-sharing policy in machine-local `harness.md`; record the installation via
-`tool-inventory` in `machine.md`. No Git config changes or hook replacement without
-authorization. Missing transcript access or failed verification is a documented
-gap, not a successful setup. Do not publish notes to third-party upstreams.
+Run the **When to speak** test in `code-provenance` here. Alert once if a
+published release is a superior replacement, then set
+`GIT_AI_UPGRADE_ALERTED` in `harness.md`. Install only after the maintainer
+asks, then verify with a real harness edit in a disposable scratch repository
+and record the result via `tool-inventory` in `machine.md`. No Git config
+changes or hook replacement without authorization. Do not publish notes to
+third-party upstreams.
 
 ## Step 5 — Verify boundary awareness
 

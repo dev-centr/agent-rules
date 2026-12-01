@@ -22,6 +22,18 @@ endif::[]
 
 == 2026-12-01
 
+=== Stay quiet about a missing Git AI install
+
+* Agents do not mention a missing Git AI install or the guest-repo hold. The house path is the `agent-v1` checkpoints, or the harness's own attribution trail.
+* The only chat alert is when a published Git AI release is a superior replacement for that house path. Issues #2399 and #2485 are still the gate, and they must be in a release, not only merged.
+* Detail: xref:changelog-details/2026-12-01 - git-ai-stay-quiet.adoc[Stay quiet about a missing Git AI install].
+
+=== PATH warning only when pathman is missing
+
+* A Windows `PATH` over 2,047 characters is not a chat alert when `%USERPROFILE%\.local\bin` and `\auto` are already User `PATH` indices 0 and 1.
+* Mention installing pathman only when that shim layout is missing.
+* Detail: xref:changelog-details/2026-12-01 - pathman-shim-silence.adoc[PATH warning only when pathman is missing].
+
 === Agent shell probe does not freeze a broken pwsh
 
 * Skill `harness-setup` records the live agent process and whether `pwsh` is installed as two facts. A one-time `pwsh` launch failure is a dated triage note, not a stored "no pwsh" fact.

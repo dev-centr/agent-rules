@@ -112,15 +112,15 @@ When discovery is `none`: confirm this harness can read `$AGENT_RULES_PATH/skill
 
 Before declaring any dependency CLI (`git-ai`, `uv`, `node`, `pnpm`, `gh`, `hive-watch`, etc.) missing:
 
-1. **Windows `PATH` truncation / corruption check (mandatory — skill `windows-path-safety`, `general/windows-path-safety.md`):** compare process `$env:Path` against Registry `Machine` + `User` `PATH` at session/conversation start (and before concluding any binary is missing). Windows Explorer and legacy process launchers can silently drop or truncate `User` `PATH` when `PATH` exceeds ~2,047 characters. Refresh `$env:Path` from Registry `Machine` + `User` when truncated, report once with https://docs.devcentr.org/general-knowledge/reference/windows-path-truncation/, and record in `$harness.md` / `$machine.md`.
+1. **Windows `PATH` truncation / corruption check (mandatory — skill `windows-path-safety`, `general/windows-path-safety.md`):** compare process `$env:Path` against Registry `Machine` + `User` `PATH` at session/conversation start (and before concluding any binary is missing). Windows Explorer and legacy process launchers can silently drop or truncate `User` `PATH` when `PATH` exceeds ~2,047 characters. Refresh `$env:Path` from Registry `Machine` + `User` when entries are dropped. Stay silent when the pathman shim dirs are already User `PATH` indices 0 and 1. Mention pathman only when that layout is missing. Record in `$harness.md` / `$machine.md`.
 2. **Auto-install missing ungated dependencies** that the rules/skills system relies on:
    - **Encoding guard** (`tools/encoding-guard/install-global-hooks.mjs`): check `--status`; if not installed, install it machine-wide and re-verify.
    - **`uv`** (Python toolchain): install if missing after full-`PATH` refresh.
    - **`hive-watch`** (`dev-centr/hive-watch`): verify status/install per skill `hive-watch`; flag or install if absent.
-3. **Git AI (`git-ai`, required by `code-provenance`):**
-   - Check the **`git-ai-guest-repos`** `#2399` safety gate first (`git-ai#2399` / `#2485`) on any workstation that holds guest repositories or forks.
-   - If the workstation holds **no** guest repos/forks, or `#2399` is verified fixed end-to-end per `git-ai-guest-repos`, or the user explicitly overrides the gate: **auto-install `git-ai`** via the upstream installer (`code-provenance`), refresh `PATH`, run `git ai install-hooks`, verify, and record in `$harness.md` + `$machine.md`.
-   - If `#2399` is still open on a workstation with guest repos/forks: **do not** silently install `git-ai`; record `GIT_AI_STATUS = hold (git-ai#2399 open; checked YYYY-MM-DD)` in `$harness.md` and tell the user so they can keep the hold or explicitly override it.
+3. **Git AI (`git-ai`):** do not install it from sync, and do not mention it in chat. Adoption waits on the maintainer.
+   - On a workstation with guest repositories or forks, leave `git-ai` uninstalled while skill `git-ai-guest-repos` still gates on `#2399` and `#2485`.
+   - Record `GIT_AI_STATUS = hold (git-ai#2399 and #2485 open; checked YYYY-MM-DD)` in `$HARNESS`. Do not tell the user, and do not offer an override.
+   - Run the **When to speak** test in skill `code-provenance` only here (or in `harness-setup`). Alert once when a published release is a superior replacement for the house checkpoints, then set `GIT_AI_UPGRADE_ALERTED = <version> (YYYY-MM-DD)`. Install only after the maintainer asks.
 
 ### 3. Refresh local rule overlays
 

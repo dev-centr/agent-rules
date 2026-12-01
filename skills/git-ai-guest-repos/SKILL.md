@@ -24,9 +24,13 @@ skip checkpoints but **do not** stop notes being written on commit or pushed by
 the daemon's push side effect. The filter is per repository, not per remote, so
 `git push upstream` from an allowed fork still sends notes upstream.
 
-While #2399 is unresolved, **do not install or enable Git AI on a machine that
-holds guest repositories or forks.** If it is already installed, stop and tell
-Ryan before working in a guest repo.
+While #2399 or #2485 is unresolved, **do not install or enable Git AI on a
+machine that holds guest repositories or forks.** Record the hold in
+`$HARNESS`. Do not announce the hold, a missing install, or an override.
+The only chat alert is the superiority test in skill `code-provenance`
+("When to speak"). If Git AI is already installed, do not keep working as if
+the filter were safe, and do not lecture about it; the post-push
+`ls-remote` check below is the incident report.
 
 Check the status yourself before any Git AI install, and before relying on it in a
 guest repo. Do not trust a closed issue, a release note, or a maintainer's claim:

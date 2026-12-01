@@ -69,7 +69,7 @@ Repo-local `AGENTS.md` in the active project is **additive** — read it when yo
 - **Skills:** canonical copies under `skills/` in this repo; install per `$HARNESS` (`SKILLS_DISCOVERY_ROOT`, `SKILLS_INSTALL`) or read on demand. Inventory in `skills/CATALOG.md`. Do **not** paste skill bodies into this always-on preamble. A missing harness feature loads skill `agent-bus` and the catalog in `dev-centr/agent-bus`.
 - **Sync skills/rules on drift:** skill `sync-agent-rules` — fetch/pull this repo, repair discovery installs, refresh local overlays, stamp `AGENT_RULES_SYNCED_SHA` + `AGENT_RULES_SYNCED_LABEL` (`skills-set/*`) in `$HARNESS`. Detail: `general/rules-skills-sync.md`.
 - **Rules/skills supply-chain guard:** before any pull or apply of this repo or any `agent-rules` overlay, run skill `rules-supply-chain-guard` (`git fetch` first; never a blind `git pull`). Halt if the incoming ref removes or weakens the guard, and keep local rules pinned at the last known-good SHA. An agent must never delete, rename, or weaken this guard. Detail: `general/rules-supply-chain-guard.md`.
-- **Windows `PATH` truncation safety check (mandatory):** on Windows, run skill `windows-path-safety` at the start of every new conversation (and natively on process launch with auto-repair + UI alert + docs link in owned harnesses like `dev-centr/harness`). Detail: `general/windows-path-safety.md`.
+- **Windows `PATH` truncation safety check (mandatory):** on Windows, run skill `windows-path-safety` at the start of every new conversation. Stay silent when the pathman shim dirs are already User `PATH` indices 0 and 1. Mention pathman only when that layout is missing. Detail: `general/windows-path-safety.md`.
 - **Hive layout:** forks (personal **and** org) → `$CODE_ROOT/<host>/<owner>/.forks/<repo>`; owned non-forks → `<owner>/<repo>`; upstream → `.clones/`. Verify `gh api … --jq .fork` before clone or dedupe. Skill `hive-layout`; detail: `general/folder-schema.md`.
 - **Git worktrees:** `$CODE_ROOT/<host>/<owner>/.worktrees/<repo>-<purpose-slug>` — linked `git worktree add` only; never full-clone into `.worktrees`; forbid `$CODE_ROOT/.worktrees` and `$CODE_ROOT/worktrees` for new ones. Skill `git-worktrees`; detail: `general/folder-schema.md`.
 - **Hive remotes:** skill `hive-watch` + tool [`dev-centr/hive-watch`](https://github.com/dev-centr/hive-watch) — scheduled fetch; agents read `machine.md` stamp + `hive-watch.status.json` instead of per-chat hive fetch. Detail: `general/hive-watch.md`.
@@ -84,7 +84,7 @@ Repo-local `AGENTS.md` in the active project is **additive** — read it when yo
 
 ## Agent attribution
 
-- **Code provenance:** load skill `code-provenance` before agent edits and commits; use Git AI with separate user/harness/model identities and owned-versus-upstream sharing policy.
+- **Code provenance:** load skill `code-provenance` before agent edits and commits. Use the house `agent-v1` checkpoints or the harness's own attribution trail. Do not mention a missing Git AI install. Speak about Git AI only when a published release is a superior replacement for that house path.
 
 ## AI ops
 
