@@ -49,4 +49,6 @@ Follow the SDL shape in `general/config-file-ownership.md`.
 - `lifecycle-index` only as a path. Do not paste deprecated or expired status here.
 - `icon` (repo-relative image) or `glyph` (an id from `file-roles.sdl`) so Explorer can show the owning app instead of a generic type icon.
 
-Do not edit the Windows registry. `DefaultIcon` is per extension and cannot tell `README.md` from other Markdown. Switchyard's hook has to be filename-aware. Until `lock-icons` applies the catalog, the SDL file is still the registration.
+Do not edit the Windows registry. `DefaultIcon` is per extension and cannot tell `README.md` from other Markdown. Switchyard registers one thumbnail handler that draws a matching file and forwards every other file to the handler it replaced.
+
+`switchyard thumb settings` lists each extension. `switchyard thumb revert .md` puts one extension back. `switchyard thumb revert --all` restores every extension and leaves the handler registered. `switchyard thumb uninstall` restores every extension and removes the handler. `switchyard thumb install .md` turns one extension back on.

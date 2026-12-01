@@ -11,3 +11,4 @@ Apps and skills that create or change a config file now record that file in one 
 * `catalogs/file-roles.sdl` holds convention names and language associations (`README`, `LICENSE`, `CONTRIBUTING`, `AGENTS.md`, headers, `dub.json`, and the rest) and the Explorer glyph id for each.
 * UniConfig keeps the edit schema. OpenShell config-lifecycle keeps key status. Switchyard is the only applier for Explorer icons. The ownership file points at the other books and does not copy them.
 * Detail: `general/config-file-ownership.md`. Skill: `config-file-ownership`.
+* `switchyard thumb revert .md` restores one extension. `thumb revert --all` restores every extension and leaves the handler registered. `thumb uninstall` restores every extension and removes the handler. `thumb settings` lists each extension.

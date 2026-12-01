@@ -95,3 +95,5 @@ Windows `DefaultIcon` is per extension. It paints every `.md` file the same, so 
 3. Otherwise leave the ordinary content-type icon.
 
 A convention role does not lose to a generic extension. A sole-owned app file (`*.local.json5` that one skill writes) beats the generic JSON icon.
+
+Switchyard is that handler. It stores the previous thumbnail handler per extension. `switchyard thumb settings` lists them. `switchyard thumb revert .md` puts one extension back. `switchyard thumb revert --all` restores every extension and leaves the handler registered. `switchyard thumb uninstall` restores every extension and removes the handler.

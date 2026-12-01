@@ -28,6 +28,11 @@ endif::[]
 * Convention names and language icons stay in `catalogs/file-roles.sdl`. UniConfig, config-lifecycle, and Switchyard keep their own books. The ownership file only points at them.
 * Detail: xref:changelog-details/2026-12-01 - config-file-ownership.adoc[Config file ownership].
 
+=== Thumbnail revert per extension
+
+* Switchyard can put one thumbnail extension back, restore every extension, or remove the handler.
+* Detail: xref:changelog-details/2026-12-01 - config-file-ownership.adoc[Config file ownership].
+
 === Stay quiet about a missing Git AI install
 
 * Agents do not mention a missing Git AI install or the guest-repo hold. The house path is the `agent-v1` checkpoints, or the harness's own attribution trail.
