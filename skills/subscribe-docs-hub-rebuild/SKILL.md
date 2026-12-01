@@ -75,7 +75,7 @@ Optional: resolve `github.event.client_payload.ref` for checkout when dispatch c
    * **`notify-docs-hub.yml`** — content repos (`docs-source-updated`, usually `docs/**` paths)
    * **`notify-docs-hub-extension.yml`** — extensions/themes/packs (`extension-updated`)
 2. Bulk install on many extension repos: `node scripts/install-notify-docs-hub-extension.mjs` (manifest `notify-extension-repos.json` in that repo).
-3. Org (or repo) secret **`DOCS_DISPATCH_TOKEN`** (or **`DOCS_HUB_DISPATCH_TOKEN`** for link-cache invalidation): fine-grained PAT or GitHub App token with `contents: write` / `repository_dispatch` permission on the hub. If unset, notify workflows log and exit 0 (safe for forks).
+3. Org (or repo) secret **`DOCS_DISPATCH_TOKEN`** (or **`DOCS_HUB_DISPATCH_TOKEN`** for link-cache invalidation): fine-grained PAT or GitHub App token with `contents: write` / `repository_dispatch` permission on the hub. **GitHub Free caveat:** org-level secrets are only accessible to **public** repos on GitHub Free org plans — if a source repo is private (`gh api repos/<owner>/<repo> --jq .private == true`), configure the secret at the **repository level** instead. If unset, notify workflows log and exit 0 (safe for forks).
 
 **Quiet agent fallback (until GitHub CI auto-notify is active):** when an agent pushes `docs/**` changes to a content-source repo whose dependent docs hub is **not** yet auto-triggered by GitHub Actions (notify workflow missing, or `DOCS_DISPATCH_TOKEN` / `DOCS_HUB_DISPATCH_TOKEN` unset on org/repo):
 

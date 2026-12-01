@@ -120,6 +120,16 @@ updates:
 
 Syntax reference: <https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference>. Guide for humans: <https://docs.devcentr.org/general-knowledge/how-to/keep-github-actions-current/>.
 
+## Org-level Actions secrets & private repos (GitHub Free)
+
+On **GitHub Free** organization plans, **organization-level Actions secrets (`gh secret list --org <org>`) are only accessible to public repositories** — private repositories cannot read them (they evaluate to empty `""` at runtime, even when visibility is set to `ALL`).
+
+- **Never assume** an org-level secret (such as `WINGET_TOKEN`, `DOCS_DISPATCH_TOKEN`, `DOCS_HUB_DISPATCH_TOKEN`, or registry tokens) is available to a private repo.
+- Check repository visibility first (`gh api repos/<owner>/<repo> --jq .private`).
+  - **Public repos** can inherit org-level secrets directly.
+  - **Private repos** on GitHub Free must configure a **repository-level secret** (`gh secret set <NAME> --repo <owner>/<repo>`), or wait until the repo is made public.
+- Guard optional secret-gated workflow steps with `if: ${{ env.SECRET_NAME != '' }}` and emit a clear `::warning::` when empty so a private repo or fork explains why the step was skipped instead of failing ambiguously.
+
 ## Agent checklist (any workflow edit)
 
 1. Every `uses: owner/action@ref` is at the Pin above, or you verified a newer one with the commands above.
@@ -129,5 +139,6 @@ Syntax reference: <https://docs.github.com/en/code-security/dependabot/working-w
 5. `.github/dependabot.yml` exists with the grouped, monthly `github-actions` entry.
 6. After pushing, open the run and confirm there is no "Node.js 20 is deprecated" (or newer runtime) annotation.
 7. Every `actions/upload-artifact` step sets `retention-days` (`1` for release handoff, `3` for CI/debug). Heavy packaging is on tags / `workflow_dispatch` only. Push/PR workflows have `concurrency` with `cancel-in-progress: true`. Detail: `general/ci-artifact-retention.md`.
+8. Before referencing an organization-level secret (`WINGET_TOKEN`, `DOCS_DISPATCH_TOKEN`, etc.), verify the repo is **public** (`gh api repos/<owner>/<repo> --jq .private`); on GitHub Free, private repos cannot read org secrets and need a repo-level secret instead.
 
 Related: skill `polyglot-ci`, skill `bootstrap-org`, skill `tag-release` (major tags for actions you publish), `general/ci-artifact-retention.md`.
