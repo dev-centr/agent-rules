@@ -24,6 +24,7 @@ House release matrix for owned apps and CLIs. Expand **named patterns** from ski
 8. **Dependabot:** copy [dependabot.yml](dependabot.yml) to `.github/dependabot.yml` (ecosystem `github-actions`, one group `patterns: ["*"]`, `interval: "monthly"`, prefix `ci`). Merge into an existing file without dropping its ecosystems.
 9. After the first push, open the run and confirm there is no "Node.js 20 is deprecated" annotation.
 10. **pnpm:** put `pnpm/action-setup` before `actions/setup-node`. Omit `with.version` whenever `package.json` has `packageManager: "pnpm@…"`. Prefer reading `packageManager` only; a hard-coded `version` that disagrees fails the job. Pass `package_json_file` only when package.json is not at the repo root.
+11. **Org-level secrets (GitHub Free caveat):** on GitHub Free org plans, org-level secrets (`WINGET_TOKEN`, etc.) only work in **public** repos (`gh api repos/<owner>/<repo> --jq .private == false`). Never assume an org secret is readable in a private repo — configure a **repository-level secret** for private repos and guard optional publish steps with `if: ${{ env.TOKEN != '' }}` + a clear `::warning::`.
 
 ## Matrix (hosted) — pattern `desktop` / `common` (2026)
 
@@ -53,3 +54,4 @@ Users download one pack. [Binary Tailor](https://github.com/dev-centr/binary-tai
 - Use a weekly Dependabot schedule (house default is monthly; weekly is noise)
 - Hard-code `pnpm/action-setup` `version:` when `package.json` already has `packageManager`
 - Omit `retention-days` on `actions/upload-artifact`, or upload multi-OS installers / packs on routine push/PR CI (`general/ci-artifact-retention.md`)
+- Assume an org-level GitHub Actions secret is available inside a **private** repo on GitHub Free (org secrets are public-only on Free plans; use a repo-level secret for private repos)
