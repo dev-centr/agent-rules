@@ -45,6 +45,8 @@ Best-effort probe (use whatever the harness exposes):
 | Context7 MCP available? | `MCP_CONTEXT7` |
 | Token provenance emit/consume? | `TOKEN_PROVENANCE` (`emit-spans`, `consume-spans`, `off`) |
 | Shell that agent commands run in, and its file-write encoding (e.g. Windows PowerShell 5.1 = ANSI/OEM defaults) | `SHELL_ENCODING` |
+
+On Windows, record two facts and do not collapse them. The process the tool actually started (`$PSVersionTable`) is separate from whether `pwsh` is installed (`Get-Command pwsh`). A one-time `pwsh` launch failure is a dated triage note. Do not store `no pwsh` as a standing fact. The next session re-checks `Get-Command pwsh` before repeating it. File writes still follow `general/text-encoding.md`.
 | Agent workspace root | `AGENT_WORKSPACE_ROOT` (default `%LOCALAPPDATA%\AgentWorkspace` — `general/agent-workspace.md`) |
 | Workspace discoverability link | `AGENT_WORKSPACE_LINK` — `%USERPROFILE%\AgentWorkspace` junction or `$HOME/AgentWorkspace` symlink to canonical root |
 | Temp / scratch subfolder | `AGENT_TEMP_ROOT` (= `%AGENT_WORKSPACE_ROOT%/temp` — `general/agent-temp.md`) |

@@ -22,6 +22,11 @@ endif::[]
 
 == 2026-12-01
 
+=== Agent shell probe does not freeze a broken pwsh
+
+* Skill `harness-setup` records the live agent process and whether `pwsh` is installed as two facts. A one-time `pwsh` launch failure is a dated triage note, not a stored "no pwsh" fact.
+* Detail: xref:changelog-details/2026-12-01 - agent-shell-probe.adoc[Agent shell probe does not freeze a broken pwsh].
+
 === View checks use ui-check
 
 * Pointed `general/view-conformance.md`, `general/ux-defaults.md`, and skills `view-conformance`, `ux-defaults`, and `web-ui-design-references` at `dev-centr/ui-check` (binary `ui-check`). The local checkout may still be `view-check` until the GitHub rename lands.

@@ -1,0 +1,12 @@
+= 2026-12-01
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Agent shell probe does not freeze a broken pwsh
+
+`harness-setup` was writing a failed PowerShell 7 launch into `$CODE_ROOT/harness.md` as if `pwsh` were absent.
+
+* Record the process the agent tool actually started (`$PSVersionTable`) separately from whether `pwsh` is installed (`Get-Command pwsh`).
+* A one-time launch failure is a dated triage note. The next session re-checks `Get-Command pwsh` before repeating "no pwsh".
+* File writes still follow `general/text-encoding.md`.
