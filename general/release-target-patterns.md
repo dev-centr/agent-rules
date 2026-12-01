@@ -8,7 +8,7 @@ Published: https://docs.devcentr.org/general-knowledge/latest/explanation/archit
 
 1. Owned CLIs/services **default to pattern `common`** (alias `default`) for the **current** pattern year in `patterns.sdl`.
 2. **Desktop / GUI apps use `desktop`** and ship **platform-native installers/packages** across all major architectures that still work for each platform — **unless restricted or invalid for the app**:
-   - **Windows:** installers/packages (Inno Setup / MSI / MSIX + portable archive) for `x64`, `arm64`, and `x86` (32-bit x86 is legacy/optional — include when the toolchain and dependencies still support it cleanly).
+   - **Windows:** installers/packages (Inno Setup / MSI / MSIX + portable archive) for `x64` and `arm64` (32-bit Windows `x86` is heritage only — do not build for desktop).
    - **macOS:** installers/packages (`.dmg` / `.pkg`) built via GitHub Actions runners for all major architectures whose hosted runners still work (e.g. `macos-arm64` on `macos-15`/`macos-14`, and `macos-x64` only while an active Intel runner such as `macos-15-intel` works — never schedule retired/broken old macOS runners like `macos-13`).
    - **Linux:** packages/installers (`.deb`, `.rpm`, AppImage / archive) for `x64`, `arm64`, and `x86` (when toolchain/deps support 32-bit x86).
    - **FreeBSD:** packages/installers (`.pkg` / archive) for `x64`, `arm64`, and `x86` (via Cirrus, FreeBSD VM runner such as `vmactions/freebsd-vm`, self-hosted runner, or cross-compile where valid).
@@ -37,7 +37,7 @@ Names borrow from Gentoo Portage profiles (`default/linux/amd64/23.0/desktop`), 
 | Pattern | Also | Etymology / intent | Who for |
 | --- | --- | --- | --- |
 | `common` | `default` | Gentoo “default” + “what most consumers need” | Floor for every owned CLI/service ship |
-| `desktop` | — | Gentoo `…/desktop` overlay | GUI / desktop apps: installers/packages for Win (`x64`/`arm64`/[`x86`]), macOS (working runners), Linux (`x64`/`arm64`/`x86`), FreeBSD (`x64`/`arm64`/`x86`), unless restricted or invalid |
+| `desktop` | — | Gentoo `…/desktop` overlay | GUI / desktop apps: installers/packages for Win (`x64`/`arm64`), macOS (working runners), Linux (`x64`/`arm64`/`x86`), FreeBSD (`x64`/`arm64`/`x86`), unless restricted or invalid |
 | `cloud` | — | Cloud VMs / containers | Linux-only services |
 | `lab` | `hpc` | Research / HPC lab benches | POWER, RISC-V, s390x + dual-ISA Linux |
 | `edge` | — | Edge / SBC | arm64 + riscv Linux |

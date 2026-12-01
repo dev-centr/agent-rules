@@ -22,7 +22,7 @@ Docs: https://docs.devcentr.org/general-knowledge/latest/explanation/architectur
    - Dated (`common/2026`, “lab 2025”) → that `year` block only.
    - Unspecified → **`common`** (alias **`default`**) for CLIs/services; **`desktop`** for GUI/desktop apps.
 2. For **`desktop`** apps, ship **installers/packages** (not just raw binaries) across all valid targets unless otherwise restricted or invalid for the app:
-   - **Windows:** `windows-x64`, `windows-arm64`, and `windows-x86` (32-bit x86 is legacy/optional — include when toolchain and dependencies still support it cleanly).
+   - **Windows:** `windows-x64` and `windows-arm64` (32-bit Windows `x86` is heritage only).
    - **macOS:** `.dmg` / `.pkg` built on GitHub-hosted runners for all major architectures whose runners still work (e.g., `macos-arm64` on `macos-15`/`macos-14`, plus `macos-x64` only while an active Intel runner works — skip retired/broken runners like `macos-13`).
    - **Linux:** `.deb`, `.rpm`, AppImage / archive for `linux-x64`, `linux-arm64`, and `linux-x86` (when toolchain/deps support 32-bit x86).
    - **FreeBSD:** `.pkg` / archive for `freebsd-x64`, `freebsd-arm64`, and `freebsd-x86` (via Cirrus, FreeBSD VM runner action, self-hosted, or cross-compile).

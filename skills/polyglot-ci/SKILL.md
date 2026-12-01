@@ -31,7 +31,6 @@ House release matrix for owned apps and CLIs. Expand **named patterns** from ski
 | --- | --- | --- | --- | --- |
 | `windows-x64` | `windows-latest` | yes | yes | Inno Setup / MSI / MSIX + portable zip |
 | `windows-arm64` | `windows-11-arm` (omit if org cannot use it or deps lack ARM64; document why) | yes | yes | Inno Setup / MSI / MSIX + portable zip |
-| `windows-x86` | `windows-latest` (legacy/optional when toolchain & deps support 32-bit x86) | no | yes | Inno Setup / MSI + portable zip |
 | `macos-arm64` | `macos-15` (or `macos-14`) | no | yes | `.dmg` / `.pkg` |
 | `macos-x64` | `macos-15-intel` (include only while a hosted Intel runner still works; never schedule retired/broken runners like `macos-13`) | no | yes | `.dmg` / `.pkg` |
 | `linux-x64` | `ubuntu-latest` | yes | yes | `.deb`, `.rpm`, AppImage / tar.gz |
