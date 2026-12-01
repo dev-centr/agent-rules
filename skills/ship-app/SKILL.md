@@ -57,6 +57,6 @@ Functional shipping notes: skill `owned-changelog`. Version tags: skill `tag-rel
 
 Public web apps and sites: load skill `web-crawlability`. Content-first routes need meaningful raw HTML, generated sitemap/robots artifacts, and Schema.org JSON-LD that matches the visible page. Hydration and transitions remain client enhancements.
 
-All web sites and apps (Web Band A): load skill `agent-operable-web-ui` to ship mandatory feature-detected WebMCP (`document.modelContext`)—entry-point/navigation and declarative form tools on marketing, landing, and docs sites, plus domain tools or a structured UI bridge (e.g. Vercel UI SDK / shadcn UI SDK, beta reference) on interactive apps, with `allow` safety gates and server authz intact.
+All web sites and apps (Web Band A): load skill `agent-operable-web-ui` to ship mandatory feature-detected WebMCP (`document.modelContext`)—entry-point/navigation and declarative form tools on marketing, landing, and docs sites, plus domain tools or a structured UI bridge (e.g. Vercel UI SDK / shadcn UI SDK, beta reference) on interactive apps, with `allow` safety gates and server authz intact. SolidJS / SolidStart web projects MUST target **SolidJS v2.0+ (`solid-js >=2.0.0 <3`, `@solidjs/web >=2.0.0 <3`)** for `@ui-sdk/solid` compatibility (never Solid 1.x).
 
 **Product SVG logo / app glyph:** when the app needs an icon or mark family, load skill **`logo-svg-marks` on the first brand pass** (Opus design subagent; glyph + tile + mono) — do not ship a parent-authored placeholder SVG and wait for rejection.

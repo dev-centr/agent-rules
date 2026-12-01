@@ -20,7 +20,7 @@ Canonical hub proposal: antora-supplemental/docs `proposals/antora-next-shell.ad
 ## Architecture (short)
 
 1. **Build-time compiler** (Node orchestrator): git sources → manifest (page bodies, `page-meta.json`, `nav.json`, xrefs, search data).
-2. **SolidStart reader shell**: routes + layout in Solid; optional SSR/API (auth, registry-style tools); prod serves manifest-backed pages.
+2. **SolidStart reader shell**: routes + layout in **SolidJS v2.0+ (`solid-js >=2.0.0 <3`, `@solidjs/web >=2.0.0 <3`)** for `@ui-sdk/solid` and mandatory WebMCP compatibility; optional SSR/API (auth, registry-style tools); prod serves manifest-backed pages.
 3. **asciidoctor-d** (`dlang-supplemental/asciidoctor-d`): convert via **CLI or IPC** from the orchestrator — not inside Vinxi.
 
 Related shipped docs (legacy line, still valid beside next):

@@ -24,6 +24,7 @@ Apply [`general/agent-operable-web-ui.md`](../../general/agent-operable-web-ui.m
    - **Marketing, landing, and docs sites:** pair with skill `web-crawlability` AND register feature-detected `document.modelContext` entry-point/navigation tools (`get_site_entrypoints`, login/app/docs/pricing routes) plus declarative `<form toolname tooldescription>` on any HTML forms.
    - **Existing interactive SPAs:** feature-detect `document.modelContext` (not deprecated `navigator.modelContext`) and register typed domain tools via `document.modelContext.registerTool(...)`.
    - **New or cross-framework UI primitives:** optionally evaluate **Vercel UI SDK** (also known as **shadcn UI SDK**, `vercel-labs/ui`, Apache-2.0, beta — `@ui-sdk/core` + framework adapter + `createAgent` + `registerTools`); pin beta versions intentionally.
+   - **SolidJS version floor:** all new SolidJS / SolidStart sites and apps MUST target **SolidJS v2.0+ (`solid-js >=2.0.0 <3`, `@solidjs/web >=2.0.0 <3`)** for `@ui-sdk/solid` compatibility (Solid 1.x is unsupported). Never scaffold Solid 1.x.
 2. **Wire safety and provenance:**
    - Gate destructive, billing, permission, account, and external-send actions with explicit human confirmation (`allow` hook or modal).
    - Keep server-side authn/authz authoritative for every request.

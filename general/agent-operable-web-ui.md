@@ -8,6 +8,11 @@
 2. **Existing interactive SPAs:** register typed domain queries and gated actions via feature-detected `document.modelContext.registerTool(...)`. Always target `document.modelContext` (not the deprecated early-2026 `navigator.modelContext` alias) and no-op cleanly when absent.
 3. **New or cross-framework UI primitives:** optionally evaluate **Vercel UI SDK** (also known as **shadcn UI SDK**; `vercel-labs/ui` / `ui-sdk.dev`, Apache-2.0, public beta `0.1.0-beta.x`, `@ui-sdk/core` + framework adapters + `createAgent` / `registerTools`). WebMCP is mandatory; UI SDK stays an optional beta reference implementation rather than a forced dependency.
 
+## SolidJS version floor (mandatory)
+
+- Because WebMCP is mandatory and `@ui-sdk/solid` targets **SolidJS 2.0** (`solid-js >=2.0.0 <3` and `@solidjs/web >=2.0.0 <3`; Solid 1.x is unsupported), all new SolidJS and SolidStart web sites, docs shells, and web apps MUST use **SolidJS v2.0+ (`>=2.0.0 <3`)**.
+- Do not scaffold new web projects on Solid 1.x. When retrofitting existing Solid 1.x sites for WebMCP, either upgrade to Solid 2.0+ (required for `@ui-sdk/solid`) or wire plain feature-detected `document.modelContext` until the Solid 2.0+ upgrade lands.
+
 ## Safety and provenance rules
 
 - **Gate destructive and external-effect mutations:** intercept delete, billing, permission, account, and external-send actions behind explicit human confirmation (`allow` hook or confirmation flow).
