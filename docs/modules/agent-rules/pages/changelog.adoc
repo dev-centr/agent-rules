@@ -22,6 +22,11 @@ endif::[]
 
 == 2026-12-01
 
+=== Winget submission is the agent's pull request
+
+* When asked, open the winget-pkgs pull request and return its URL. A manifest in the product repo is not a submission.
+* Detail: xref:changelog-details/2026-12-01 - winget-submission.adoc[Winget submission is the agent's pull request].
+
 === Config file ownership
 
 * Creating or changing a config file updates `.devcentr/file-ownership.sdl` in that same change, including a file that was never claimed.

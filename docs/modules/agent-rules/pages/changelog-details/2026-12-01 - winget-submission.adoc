@@ -1,0 +1,9 @@
+= 2026-12-01
+
+== Winget submission is the agent's pull request
+
+* Do not submit to winget-pkgs, the AUR, homebrew-core, or nixpkgs until asked.
+* When asked, open the pull request with `gh` and return the URL.
+* A manifest in the product repository is the source the pull request copies. It is not the submission.
+* `WINGET_TOKEN` only covers later unattended updates after the first package is merged.
+* Detail: `general/winget-submission.md`. Skill: `package-formats`.
