@@ -4,7 +4,9 @@ When running tests, smoke scripts, benchmarks, or verification suites across a s
 
 ## Core requirements
 
-1. **Batch sequential steps in one headless shell.**
+1. **Prefer a Rundock transient battery when `rundock` is available.**
+   When running a multi-step test, verification, or benchmark series on a machine with `rundock`, launch it as a single transient battery (`rundock run --transient --archive-on-exit --wait --step "Label::cmd ..." ...` or `--steps-json ...`). Rundock runs every step silently (`CREATE_NO_WINDOW` + whole-tree Job Object teardown on Windows), records per-step timing, exit codes, and colorized output slices, and archives the transient card out of Active/Unused once finished.
+2. **Batch sequential steps in one headless shell.**
    Prefer running a series of test, build, or benchmark commands inside a single non-interactive shell invocation rather than spawning a rapid sequence of separate shells. Capture stdout/stderr and exit codes cleanly.
 2. **Never flash console windows on Windows.**
    - Do not spawn visible `cmd.exe`, `powershell.exe`, `pwsh.exe`, or `wt.exe` windows for tests or benchmarks.

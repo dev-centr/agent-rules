@@ -16,7 +16,8 @@ Canonical detail: `general/silent-test-shells.md`.
 
 ## Checklist
 
-- [ ] Combine sequential test/benchmark steps into a single headless shell invocation instead of firing many separate shells.
+- [ ] When `rundock` is available and running a multi-step test/benchmark series, prefer a **Rundock transient battery**: `rundock run --name verify --transient --archive-on-exit --wait --step "Step 1::..." --step "Step 2::..."` (or `--steps-json` / `--steps-file`). It runs silently under a Job Object and archives automatically after completion.
+- [ ] Otherwise, combine sequential test/benchmark steps into a single headless shell invocation instead of firing many separate shells.
 - [ ] On Windows, suppress child console windows (`CREATE_NO_WINDOW` / `-WindowStyle Hidden` / `windowsHide: true` / `Config.suppressConsole`).
 - [ ] Pass `-NoProfile -NonInteractive` (PowerShell) and `CI=true` (or non-interactive runner flags) so nothing prompts or steals focus.
 - [ ] Capture stdout/stderr to pipes or scratch logs (under `$AGENT_TEMP_ROOT/scratch/`) and report concise results plus any failure details.
