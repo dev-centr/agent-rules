@@ -4,7 +4,7 @@
 :page-usage-context: Timeline index on the docs hub; detail pages under `changelog-details/` inherit this audience unless scoped narrower
 :page-orig-author: Ryan Johnson
 :page-last-author: name=Ryan Johnson; harness=Grok Bot; model=unknown
-:page-last-edited: 2026-11-29
+:page-last-edited: 2026-12-01
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -19,6 +19,15 @@ Latest contributor:: {page-last-author}
 Last updated:: {page-last-edited}
 ****
 endif::[]
+
+== 2026-12-01
+
+=== Silent test shells — Rundock batch runs and CREATE_NO_WINDOW
+
+* Standardized portable rule `general/silent-test-shells.md` and skill `silent-test-shells` on the term **batch run** for multi-step Rundock verification (CLI `rundock run --transient --archive-on-exit --wait` and MCP `rundock_run` with `steps`), with a single headless shell fallback when `rundock` is absent.
+* Documented Windows `CREATE_NO_WINDOW` preference over `DETACHED_PROCESS` for headless daemons so child tools do not flash `conhost.exe`, and corrected D `execute(..., null, Config.suppressConsole)` in the skill quick-reference table.
+* Updated `user.md` pointer, `skills/CATALOG.md` triggers, and new docs hub page xref:silent-test-shells.adoc[Silent test and benchmark shells].
+* Detail: xref:changelog-details/2026-12-01 - silent-test-shells-batch-runs.adoc[Silent test shells — Rundock batch runs and CREATE_NO_WINDOW].
 
 == 2026-11-29
 

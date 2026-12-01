@@ -1,0 +1,30 @@
+= Silent test shells — Rundock batch runs and CREATE_NO_WINDOW
+:hide-page:
+:navtree-parent: changelog.adoc
+:page-audience: Maintainers and AI coding agents tracking testing and harness policy
+:page-usage-context: Changelog detail for silent-test-shells standardization (PR #7)
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Cursor Cloud Agent; model=unknown
+:page-last-edited: 2026-12-01
+
+== Context
+
+Portable rule `general/silent-test-shells.md` and skill `silent-test-shells` arrived on 2026-11-30 to stop flashing consoles during multi-step agent verification. Early wording used *transient battery* for Rundock multi-step runs. PR #7 (`agent/silent-batch-runs`) standardizes on **batch run**, documents MCP `rundock_run`, and clarifies why `CREATE_NO_WINDOW` beats `DETACHED_PROCESS` for headless Windows daemons whose children (for example `git`) would otherwise pop `conhost.exe`.
+
+== Summary of changes (2026-12-01)
+
+* Renamed Rundock guidance to **batch run**; documented CLI `rundock run --transient --archive-on-exit --wait --step ...` and MCP `rundock_run` with `steps`, `transient`, `archiveOnExit`, and `wait`.
+* Expanded Windows guidance: prefer `CREATE_NO_WINDOW` over `DETACHED_PROCESS` for headless helpers; always pass `Config.suppressConsole` in D `execute` / `spawnProcess`.
+* Updated skill description triggers (`batch runs`, builds) and anti-patterns (3–20 sequential shell tool calls; detached daemons without suppress-console).
+* Updated `user.md` always-on pointer to lead with Rundock batch runs when available.
+* Added docs hub page xref:silent-test-shells.adoc[Silent test and benchmark shells] and refreshed `skills/CATALOG.md` summary line.
+
+== Files touched
+
+* `general/silent-test-shells.md`
+* `skills/silent-test-shells/SKILL.md`
+* `user.md`
+* `skills/CATALOG.md`
+* `docs/modules/agent-rules/nav.adoc`
+* `docs/modules/agent-rules/pages/silent-test-shells.adoc`
+* `docs/modules/agent-rules/pages/changelog.adoc` (this index entry)

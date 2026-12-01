@@ -1,0 +1,76 @@
+= Silent test and benchmark shells
+:navtitle: Silent test shells
+:description: Run multi-step tests and benchmarks headlessly — Rundock batch runs when available, one combined shell otherwise, and CREATE_NO_WINDOW on Windows so consoles never flash or steal focus.
+:page-audience: Maintainers and AI coding agents running builds, tests, smoke scripts, or benchmarks
+:page-usage-context: Explanation on the docs hub; portable rule in `general/silent-test-shells.md`
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Cursor Cloud Agent; model=unknown
+:page-last-edited: 2026-12-01
+
+ifndef::page-context-active[]
+[.page-context.page-context-lead]
+****
+Audience:: {page-audience}
+****
+[.page-context.page-context-footer]
+****
+Original author:: {page-orig-author}
+Latest contributor:: {page-last-author}
+Last updated:: {page-last-edited}
+****
+endif::[]
+
+When agents run a *series* of shell steps — build, unit tests, integration smoke, benchmarks — each separate host shell call can flash a Windows console, steal desktop focus, and flood the chat with noise. The house policy is **silent and headless by default**: one **batch run** when `rundock` is installed, otherwise one non-interactive shell invocation, with subprocess APIs configured so child processes never open visible `conhost.exe` windows.
+
+== Rundock batch runs (preferred)
+
+Use the canonical term **batch run** (not "battery" or ad-hoc multi-shell loops).
+
+When `rundock` is on the machine, house every multi-step verify/build/benchmark series in a single transient card:
+
+[source,bash]
+----
+rundock run --name verify --transient --archive-on-exit --wait \
+  --step "Build::pnpm run build" \
+  --step "Test::pnpm test"
+----
+
+Or pass `--steps-json` / `--steps-file`. From MCP, call `rundock_run` with `steps`, `transient: true`, `archiveOnExit: true`, and `wait: true`.
+
+Rundock runs each step under `CREATE_NO_WINDOW` and a Windows Job Object (whole-tree teardown), captures per-step timing and exit codes, and archives the transient card when finished.
+
+== Fallback: one headless shell
+
+When `rundock` is unavailable, combine sequential commands into **one** shell script or chained invocation. Do not fire three to twenty separate tool `run_command` calls for the same verification series.
+
+== Windows: CREATE_NO_WINDOW vs DETACHED_PROCESS
+
+For tests, builds, and benchmarks on Windows:
+
+* Do not spawn visible `cmd.exe`, `powershell.exe`, `pwsh.exe`, or Windows Terminal windows.
+* Prefer `CREATE_NO_WINDOW` (`0x08000000`) over `DETACHED_PROCESS` (`0x00000008`) for long-lived headless daemons and helpers. A detached process has no console; any child spawned without `CREATE_NO_WINDOW` or `Config.suppressConsole` can force Windows to allocate a new visible `conhost.exe` window (for example when a daemon shells out to `git`).
+
+Language-specific flags (see portable rule for the full table):
+
+* **D:** `execute(..., null, Config.suppressConsole)` / `spawnProcess(..., Config.suppressConsole)`
+* **Rust:** `.creation_flags(0x0800_0000)` on Windows
+* **Python:** `creationflags=subprocess.CREATE_NO_WINDOW`
+* **Node:** `{ windowsHide: true, stdio: "pipe" }`
+* **PowerShell:** `-NoProfile -NonInteractive`; child processes via `Start-Process -WindowStyle Hidden` or `CreateNoWindow = $true`
+
+Set `CI=true` (or equivalent) so runners stay non-interactive while preserving failure output.
+
+== Anti-patterns
+
+* Many sequential agent shell tool calls for one logical verify pass when a Rundock batch run or one script would do.
+* Spawning test helpers from a `DETACHED_PROCESS` daemon without `CREATE_NO_WINDOW` / `Config.suppressConsole`.
+* `CREATE_NEW_CONSOLE` in test or benchmark drivers.
+
+Portable source: link:https://github.com/dev-centr/agent-rules/blob/main/general/silent-test-shells.md[`general/silent-test-shells.md`].
+Skill: `silent-test-shells`.
+
+== Related
+
+* xref:agent-harness.adoc[Agent harness] — parallel workers and commit-only close-out pair with batched verification
+* xref:end-of-run-commit-push.adoc[End-of-run commit (local-first)] — verification often precedes local commits
+* `general/windows.md` — broader Windows agent environment notes
