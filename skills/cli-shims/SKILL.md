@@ -25,13 +25,13 @@ Do not copy those pages into the product repository. Cite `SH-n` in the change n
 
 ## Default
 
-- Register each public command in the canonical shim directory for the install scope (user: `%USERPROFILE%\.local\bin` or `~/.local/bin`; machine: `%ProgramData%\osh\bin` or `/usr/local/bin`) and ensure that directory is on `PATH` at most once (`SH-1`, `SH-2`).
+- Register each public command in the canonical shim directory for the install scope (user: `%USERPROFILE%\.local\bin` or `~/.local/bin`; machine: `%ProgramData%\osh\bin` or `/usr/local/bin`) and ensure BOTH the base shim directory and its `auto` subfolder (`<shim-dir>\auto` / `<shim-dir>/auto`) are placed at the **highest priority** (indices 0 and 1, base dir first) on `PATH` (`SH-1`, `SH-2`, `SH-17`).
 - Do not invent a per-app, per-vendor, or per-package-manager shim directory, and do not append the application's private install folder to `PATH`.
 - Raw `PATH` mutation is a legacy escape hatch only, never the default in Ibex, NSIS, Inno Setup, WiX, MSI, or ad-hoc install scripts (`SH-15`).
 - Expose the canonical human command name. Version, architecture, and platform tags belong in the private target path (`SH-7`).
 
 Windows Strict uses the signed `osh-shim.exe` dispatcher plus `<command>.shim.kdl` — not `.cmd` / `.bat` wrappers. Unix uses a symlink (or an `exec` wrapper) plus `.osh-shims/<command>.shim.kdl`. Check ownership before replacing a shim; uninstall only what you own.
 
-When Ibex is available: `ibex shim add|remove|list|verify` and `ibex shim emit-template` for installer snippets. Run `ibex shim verify --strict` in CI before a release. For `PATH` health and legacy cleanup on Windows, use `pathman` — never `setx`.
+When Ibex is available: `ibex shim add|remove|list|verify` and `ibex shim emit-template` for installer snippets. Run `ibex shim verify --strict` in CI before a release. For `PATH` health, overflow auto-shimming (`pathman extend sync|watch`), shim-aware command resolution (`pathman which`), and legacy cleanup on Windows, use `pathman` — never `setx`.
 
 Shipping a product: also load skills `ship-app` and `package-formats`. Authoring the command itself: skill `openshell-cli`.

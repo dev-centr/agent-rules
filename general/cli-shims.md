@@ -10,15 +10,15 @@ The standard is canonical. Do not copy it here. Read it when writing an installe
 ## Default
 
 - Do **not** append an application's private install folder to `PATH` solely to expose public CLI executables (`SH-1`).
-- Register each public command in the **canonical shim directory** for the install scope, and ensure that single directory is on `PATH` at most once.
+- Register each public command in the **canonical shim directory** for the install scope, and ensure BOTH the canonical shim directory and its `auto` subfolder (`<shim-dir>\auto` / `<shim-dir>/auto`) are present at the **highest priority** (positions 0 and 1, base dir before `auto`, each at most once) on that scope's `PATH` so they never get truncated or omitted (`SH-1`, `SH-17`).
 - Do **not** invent a per-vendor or per-package-manager shim directory (`SH-2`).
 - Raw `PATH` mutation (appending a private `bin\` or install directory) is an explicit **legacy escape hatch** only — never the default in installers or package scripts we write (`SH-15`).
 - Expose the canonical human command name (for example `rundock`, never `rundock-v1.2.3-windows-amd64`) (`SH-7`).
 
-| Scope | Windows | Unix (Linux / macOS) |
+| Scope | Windows (top of `PATH`) | Unix (Linux / macOS, top of `PATH`) |
 | --- | --- | --- |
-| User (default, no elevation) | `%USERPROFILE%\.local\bin` | `$XDG_BIN_HOME` if set, otherwise `~/.local/bin` |
-| Machine (elevated / system-wide) | `%ProgramData%\osh\bin` | `/usr/local/bin` |
+| User (default, no elevation) | `%USERPROFILE%\.local\bin`, then `%USERPROFILE%\.local\bin\auto` | `$XDG_BIN_HOME` (or `~/.local/bin`), then `<base>/auto` |
+| Machine (elevated / system-wide) | `%ProgramData%\osh\bin`, then `%ProgramData%\osh\bin\auto` | `/usr/local/bin`, then `/usr/local/bin/auto` |
 
 These are the standard's documented locations, not workstation-specific paths. If a machine differs, record that fact in `$CODE_ROOT/machine.md`.
 
@@ -34,7 +34,7 @@ Cite requirement ids (`SH-n`) in reviews and issues.
 ## Tools
 
 - Installer builders (DevCentr **Ibex**, `msi-generator`, Inno Setup templates, NSIS headers, WiX, and ad-hoc install scripts) default to shim registration. Ibex: `ibex shim add`, `remove`, `list`, `verify`, and `emit-template`. Run `ibex shim verify --strict` in CI before a release (`SH-16`).
-- **pathman** (`dev-centr/pathman`) is the Windows `PATH` editor and health tool. A reconciler may move legacy per-app `PATH` entries into conforming shims (`SH-13`–`SH-14`). Do not use `setx` to edit `PATH`.
+- **pathman** (`dev-centr/pathman`) is the Windows `PATH` editor, health tool, and overflow shim extender (`pathman extend sync|watch|add|remove|list|conflicts`, `pathman which|where`). It auto-imports binaries from overflowed `PATH` directories (or explicitly extended directories) into `<shim-dir>\auto` with precedence-preserving deduplication (`SH-13`, `SH-14`, `SH-17`). Do not use `setx` to edit `PATH`.
 
 ## Related
 
