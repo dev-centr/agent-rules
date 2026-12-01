@@ -25,19 +25,27 @@ House release matrix for owned apps and CLIs. Expand **named patterns** from ski
 9. After the first push, open the run and confirm there is no "Node.js 20 is deprecated" annotation.
 10. **pnpm:** put `pnpm/action-setup` before `actions/setup-node`. Omit `with.version` whenever `package.json` has `packageManager: "pnpm@…"`. Prefer reading `packageManager` only; a hard-coded `version` that disagrees fails the job. Pass `package_json_file` only when package.json is not at the repo root.
 
-## Matrix (hosted) — pattern `desktop` / `common` (2026)
+## Matrix (hosted + VM/cross) — pattern `desktop` / `common` (2026)
 
-| Triplet | `runs-on` | In `common` | In `desktop` |
-| --- | --- | --- | --- |
-| `windows-x64` | `windows-latest` | yes | yes |
-| `windows-arm64` | `windows-11-arm` (omit job only if the org cannot use it; still document the triplet) | yes | yes |
-| `linux-x64` | `ubuntu-latest` | yes | yes |
-| `linux-arm64` | `ubuntu-24.04-arm` | yes | yes |
-| `macos-arm64` | `macos-14` (or `macos-15`) | no | yes |
+| Triplet | `runs-on` | In `common` | In `desktop` | Desktop installers / packages |
+| --- | --- | --- | --- | --- |
+| `windows-x64` | `windows-latest` | yes | yes | Inno Setup / MSI / MSIX + portable zip |
+| `windows-arm64` | `windows-11-arm` (omit if org cannot use it or deps lack ARM64; document why) | yes | yes | Inno Setup / MSI / MSIX + portable zip |
+| `windows-x86` | `windows-latest` (legacy/optional when toolchain & deps support 32-bit x86) | no | yes | Inno Setup / MSI + portable zip |
+| `macos-arm64` | `macos-15` (or `macos-14`) | no | yes | `.dmg` / `.pkg` |
+| `macos-x64` | `macos-15-intel` (include only while a hosted Intel runner still works; never schedule retired/broken runners like `macos-13`) | no | yes | `.dmg` / `.pkg` |
+| `linux-x64` | `ubuntu-latest` | yes | yes | `.deb`, `.rpm`, AppImage / tar.gz |
+| `linux-arm64` | `ubuntu-24.04-arm` | yes | yes | `.deb`, `.rpm`, AppImage / tar.gz |
+| `linux-x86` | `ubuntu-latest` (cross/multilib or container when toolchain & deps support 32-bit x86) | no | yes | `.deb`, `.rpm`, tar.gz |
+| `freebsd-x64` | Cirrus / `vmactions/freebsd-vm` / self-hosted / cross | no | yes | `.pkg` / tar.xz |
+| `freebsd-arm64` | Cirrus / FreeBSD VM / self-hosted / cross | no | yes | `.pkg` / tar.xz |
+| `freebsd-x86` | Cirrus / FreeBSD VM / self-hosted / cross (where valid) | no | yes | `.pkg` / tar.xz |
 
-**Never** add `macos-13` / Intel Mac GitHub-hosted runners. They are not a supported path. macOS = arm64 only.
+**macOS runners:** build for all major macOS architectures whose hosted runners currently work, and drop/skip any retired or broken runner (`macos-13`, etc.) rather than shipping broken CI.
 
-**BSD / lab ISAs:** no GitHub-hosted images for FreeBSD, ppc64le, riscv64, s390x. Add Cirrus or self-hosted; or cross-compile **and** document that the slice is untested on that kernel. See pattern `lab` / `omnibus` in `patterns.sdl`.
+**Platform restrictions:** if an app only applies to a subset of OSes/architectures (e.g., a companion app for Windows/macOS-only software), restrict the matrix to the valid platforms and document the exclusion reason in the README/changelog.
+
+**BSD / lab ISAs:** no GitHub-hosted native images for FreeBSD, ppc64le, riscv64, s390x. Use Cirrus, `vmactions/freebsd-vm`, or self-hosted; or cross-compile **and** document that the slice is untested on that kernel. See pattern `desktop` / `lab` / `omnibus` in `patterns.sdl`.
 
 ## Delivery
 

@@ -1,8 +1,9 @@
 # Runner notes
 
-- GitHub-hosted macOS is Apple Silicon (`macos-14`, `macos-15`). Do not schedule `macos-13` for x64.
-- `windows-11-arm` and `ubuntu-24.04-arm` are GitHub-hosted ARM. If a job is skipped in the org, still **name** the triplet in docs so self-hosted can fill it.
-- FreeBSD: Cirrus `freebsd-14-2` (x64). ARM BSD is usually a self-hosted VM.
+- GitHub-hosted macOS runners: use active Apple Silicon runners (`macos-15`, `macos-14`) and include `macos-x64` (`macos-15-intel`) only while a hosted Intel macOS runner still works. Never schedule retired/broken runners like `macos-13`.
+- `windows-11-arm` and `ubuntu-24.04-arm` are GitHub-hosted ARM. If a job is skipped in the org (or dependencies lack ARM64 support), still **name** the triplet and reason in docs so self-hosted or future updates can fill it.
+- 32-bit `windows-x86` and `linux-x86` can run on `windows-latest` / `ubuntu-latest` (multilib/cross/container) when the toolchain and dependencies still support 32-bit x86 cleanly.
+- FreeBSD (`freebsd-x64`, `freebsd-arm64`, `freebsd-x86`): Cirrus (`freebsd-14-2`), `vmactions/freebsd-vm` on `ubuntu-latest`, self-hosted VM, or cross-compile (document if untested on kernel).
 - Cache compilers (`dlang-community/setup-dlang`, `dtolnay/rust-toolchain`, `actions/setup-node`) per job, not a mega-image.
 - Action versions: latest major on the current runner Node runtime, verified against the release and `action.yml` (never from memory). Table and commands: `general/github-actions-versions.md`. Pin by SHA only when the repo already pins (Dependabot updates SHA pins too).
 - `pnpm/action-setup`: omit `version` when `package.json` has `packageManager`; prefer reading that field only. A hard-coded `version` that disagrees fails the job.
