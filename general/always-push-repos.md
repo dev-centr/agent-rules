@@ -51,8 +51,8 @@ When adding a new owned `agent-rules` overlay or the canonical `dev-centr/agent-
 
 If the repo is always-push (marker or catalog, including the name heuristic):
 
-1. Commit locally as usual (`git-commit` / `push-code` commit steps).
-2. **Push** unless the user said not to push, the tree has secrets, or `github-repo-access` routes around a direct push (then follow that route: feature branch + PR, or fork PR). Report the remote result.
+1. Commit locally as usual (`git-commit` / `push-code` commit steps). If the working tree is dirty, commit those edits even when this run did not create them. Do not leave the tree uncommitted.
+2. **Push** unless the user said not to push, the tree has secrets, or `github-repo-access` routes around a direct push (then follow that route: feature branch + PR, or fork PR). Report the remote result. Do not leave the branch unpushed.
 3. In a parallel wave, workers still commit only; the **coordinator** pushes always-push repos after the wave (`general/parallel-git-closeout.md`).
 
 ## Related

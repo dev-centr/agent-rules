@@ -1,19 +1,19 @@
 # End of agent run — local-first commit
 
 <!---
-Standing authorization for agents: close out dirty trees with local commits before finishing a turn that changed owned code. Do not push unless the user asked to push or deploy.
+Standing authorization for agents: close out dirty trees with local commits before finishing a turn that changed owned code. Do not push unless the user asked to push or deploy, or the repo is always-push.
 Detail for user.md one-liner + skills `git-commit` / `push-code`.
 --->
 
 ## Rule
 
-When an agent run **changes files** in one or more git repos, **before ending the run** (final user-facing reply):
+When an agent run **changes files** in one or more git repos, **or** finds a dirty **always-push** repo it touched (including edits already in the working tree), **before ending the run** (final user-facing reply):
 
 1. In each affected repo, run local tests/builds that fit the change, then split the dirty tree into **logical commits** on a feature branch (skill `git-commit` / `push-code` commit steps).
 2. **Stop without pushing** unless the user explicitly asked to push, deploy, open a PR, or otherwise publish the work — or the repo is **always-push** (marker `.agent-push-policy.json5`, catalog `$CODE_ROOT/always-push-repos.json5`, or an owned clone named `agent-rules`; skill `always-push-repos`). Always-push repos are committed **and** pushed at end of run so every machine stays in sync.
 3. In the final reply, report the repo, branch, and commit hash (and any worktree path) so the user can review and ask for a push later.
 
-This is **standing user authorization to commit locally**. It is **not** authorization to push. Do not wait for a separate “commit” message at the end of a productive run — but do wait for an explicit push or deploy request before `git push`.
+This is **standing user authorization to commit locally**. It is **not** authorization to push, except for always-push repos, which are committed and pushed in the same close-out. Do not wait for a separate “commit” message at the end of a productive run — but do wait for an explicit push or deploy request before `git push` on every other repo. Do not leave an always-push working tree dirty.
 
 ## Do not auto-push on a timer
 
@@ -44,7 +44,7 @@ Published explanation: docs hub page *End-of-run commit (local-first)* (`docs/mo
 When the session is **multitask**, **multi-subagent**, or a harness swarm with concurrent workers:
 
 1. **Workers** commit locally only (`git-commit`). **Do not push** unless that worker needs the remote *now* to validate something the user asked for, or skill `issues-repo-record` requires it.
-2. **Coordinator / parent** finishes any remaining logical commits after the wave. **Do not push** the batch unless the user asked to push or deploy.
+2. **Coordinator / parent** finishes any remaining logical commits after the wave. **Do not push** the batch unless the user asked to push or deploy, or the repo is always-push (then push that repo).
 
 Detail: `general/parallel-git-closeout.md`. Parents must still omit push authorization from worker briefs and set `GIT_CLOSEOUT=commit-only` (or harness `coordinator-batch`).
 

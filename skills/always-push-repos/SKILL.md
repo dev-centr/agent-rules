@@ -46,7 +46,7 @@ If the catalog is missing, scan `$CODE_ROOT/<host>/*/agent-rules` as above, insp
 
 ## End-of-run
 
-For an always-push repo: logical commits, then skill `push-code` (route-aware). Report the remote branch and hash. In a parallel wave, workers commit only; the coordinator pushes always-push repos after the wave (`general/parallel-git-closeout.md`).
+For an always-push repo: logical commits, then skill `push-code` (route-aware). Commit a dirty working tree even when this run did not create the edits, then push. Do not leave the repo uncommitted or unpushed. Report the remote branch and hash. In a parallel wave, workers commit only; the coordinator pushes always-push repos after the wave (`general/parallel-git-closeout.md`).
 
 ## Related
 

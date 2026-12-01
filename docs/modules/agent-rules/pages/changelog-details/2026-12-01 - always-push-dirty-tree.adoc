@@ -1,0 +1,12 @@
+= 2026-12-01
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Always-push trees are committed and pushed
+
+Owned `agent-rules` clones and any other repo with an always-push marker stay in sync across machines only if close-out publishes them.
+
+* `general/always-push-repos.md` and skill `always-push-repos` now say to commit a dirty working tree even when this run did not create the edits, then push. Do not leave the repo uncommitted or unpushed.
+* `general/end-of-run.md` states the same exception next to the local-first default, and the swarm parent pushes always-push repos after the wave.
+* `user.md` no longer tells the parent to stay commit-only.

@@ -28,6 +28,12 @@ endif::[]
 * Advisory auth, phone-header, and footer patterns are `advisory` checks (`--advisory`); they do not fail a run. `color-scheme-dual` and `theme-toggle` stay `standard` and fail CI. Markup uses `data-ui-check-*`; older `data-view-check-*` names still work in the Playwright adapter.
 * Detail: xref:changelog-details/2026-12-01 - ui-check-advisory-tiers.adoc[View checks use ui-check].
 
+=== Always-push trees are committed and pushed
+
+* Always-push repos, including owned `agent-rules` clones, are committed and pushed at close-out even when the dirty edits were already in the working tree. The tree is not left uncommitted or unpushed.
+* Swarm workers still commit only. The parent pushes always-push repos after the wave. `user.md` no longer says the parent stays commit-only.
+* Detail: xref:changelog-details/2026-12-01 - always-push-dirty-tree.adoc[Always-push trees are committed and pushed].
+
 === WebMCP mandatory across all web designs (Web Band A)
 
 * Upgraded `general/agent-operable-web-ui.md`, skill `agent-operable-web-ui`, `skills/ship-app/`, `skills/web-crawlability/`, `skills/CATALOG.md`, and `user.md` so feature-detected WebMCP (`document.modelContext`) is a mandatory **Web Band A** baseline across **all** web designs—including marketing, landing, and documentation sites (entry-point/navigation and declarative form tools) as well as interactive apps.
