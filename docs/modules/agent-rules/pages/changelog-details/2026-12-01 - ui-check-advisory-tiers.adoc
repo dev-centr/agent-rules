@@ -1,0 +1,13 @@
+= 2026-12-01
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== View checks use ui-check
+
+The layout checker in the rules is `dev-centr/ui-check` (binary `ui-check` / `ui-check.exe`). A local checkout may still live at `view-check` until the GitHub rename lands.
+
+* `general/view-conformance.md` and skill `view-conformance` name `ui-check`, `data-ui-check-page`, `data-ui-check-ignore`, `data-ui-check-reason`, `data-ui-check-hint`, and `data-ui-check-card-group`. Older `data-view-check-*` attributes still work in the Playwright adapter.
+* `link-not-distinct` and `near-identical-colors` are `quality` tier and fail only with `--strict`. `--advisory` (alias `--include-advisory`) reports advisory findings and never fails the run.
+* `general/ux-defaults.md` and skill `ux-defaults` keep light and dark themes required. The tabbed auth switcher, single-row phone header, and footer nav hierarchy are `advisory` ledger rules (`auth-tabbed-switcher`, `phone-header-single-row`, `footer-nav-hierarchy`).
+* Skill `web-ui-design-references` tells a design pass to run `ui-check` and treats those advisory defaults as non-blocking.

@@ -2,9 +2,9 @@
 
 Load skill **`ux-defaults`** when designing or reviewing a web or UI surface, including color themes, auth pages, phone headers, or footers.
 
-**Light and dark themes** (below) are required. The auth, phone-header, and footer patterns that follow are **advisory product defaults**, not hard layout rules and not `view-check` checks. A product may set those advisory defaults aside when it has a reason. The automated view rules stay in [`general/view-conformance.md`](./view-conformance.md) and HCI Nerdz **View conformance**; the human write-up for the advisory defaults is HCI Nerdz **UX defaults** (`$CODE_ROOT/github.com/HCI-Nerdz/docs/docs/modules/ROOT/pages/ux-defaults.adoc`).
+**Light and dark themes** (below) are required. The auth, phone-header, and footer patterns that follow are **advisory product defaults**, not hard layout rules. They are `advisory`-tier `ui-check` checks (shown only with `--advisory`; they never fail). A product may set those advisory defaults aside when it has a reason. The automated view rules stay in [`general/view-conformance.md`](./view-conformance.md) and HCI Nerdz **View conformance**; the human write-up for the advisory defaults is HCI Nerdz **UX defaults** (`$CODE_ROOT/github.com/HCI-Nerdz/docs/docs/modules/ROOT/pages/ux-defaults.adoc`).
 
-Do not add the advisory patterns to `dev-centr/view-check`. A missing tabbed auth switcher, a two-row phone header, or a resting underline on footer nav links is not a checker failure.
+Those patterns are already `advisory` rules in `dev-centr/ui-check` (`auth-tabbed-switcher`, `phone-header-single-row`, `footer-nav-hierarchy`). A missing tabbed auth switcher, a two-row phone header, or a resting underline on footer nav links is not a checker failure.
 
 ## Light and dark themes (required)
 
@@ -14,7 +14,7 @@ Every web or UI design includes both a light mode and a dark mode.
 - Provide a UI control to switch themes. Prefer an iconified light/dark state-change button in the top-right of the header, not a dropdown, when a button will do.
 - Do not add an explicit "System" setting. When the OS theme changes, clear any manual override so the UI follows the new system theme.
 
-After designing a page, load skill **`view-conformance`** and run `dev-centr/view-check` in light and dark until it passes. See that rule for the intentional-exception carve-out and the suppressions file.
+After designing a page, load skill **`view-conformance`** and run `dev-centr/ui-check` in light and dark until it passes. See that rule for the intentional-exception carve-out and the suppressions file.
 
 ## Auth pages use a tabbed switcher
 
@@ -39,11 +39,11 @@ A two-row phone header can work on a left-aligned bar when you refuse to shrink 
 
 On phones 480px and below, the top bar holds at most three or four items. The usual set is Brand, one primary action or search, an optional second utility, and a menu button. Everything else goes in the drawer.
 
-Never clip a control off the screen, and never hide a desktop link without a visible menu trigger. Those two remain hard `view-check` rules. A second-row phone header still **passes** those checks when every control stays in view. This default prefers the menu instead.
+Never clip a control off the screen, and never hide a desktop link without a visible menu trigger. Those two remain hard `ui-check` rules. A second-row phone header still **passes** those checks when every control stays in view. This default prefers the menu instead.
 
 ### What earns a visible slot
 
-Use the same page classes as [`general/view-conformance.md`](./view-conformance.md) (`data-view-check-page`) to decide which one or two items sit next to Brand and Menu.
+Use the same page classes as [`general/view-conformance.md`](./view-conformance.md) (`data-ui-check-page`) to decide which one or two items sit next to Brand and Menu.
 
 | Page class | Visible slots besides Brand and Menu |
 | --- | --- |

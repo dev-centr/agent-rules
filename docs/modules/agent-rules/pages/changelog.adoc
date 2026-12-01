@@ -3,7 +3,7 @@
 :page-audience: Maintainers and readers tracking functional history of this component
 :page-usage-context: Timeline index on the docs hub; detail pages under `changelog-details/` inherit this audience unless scoped narrower
 :page-orig-author: Ryan Johnson
-:page-last-author: name=Ryan Johnson; harness=Antigravity; model=Gemini 4 Neon
+:page-last-author: name=Ryan Johnson; harness=Cursor; model=Grok 4.7
 :page-last-edited: 2026-12-01
 
 ifndef::page-context-active[]
@@ -21,6 +21,12 @@ Last updated:: {page-last-edited}
 endif::[]
 
 == 2026-12-01
+
+=== View checks use ui-check
+
+* Pointed `general/view-conformance.md`, `general/ux-defaults.md`, and skills `view-conformance`, `ux-defaults`, and `web-ui-design-references` at `dev-centr/ui-check` (binary `ui-check`). The local checkout may still be `view-check` until the GitHub rename lands.
+* Advisory auth, phone-header, and footer patterns are `advisory` checks (`--advisory`); they do not fail a run. `color-scheme-dual` and `theme-toggle` stay `standard` and fail CI. Markup uses `data-ui-check-*`; older `data-view-check-*` names still work in the Playwright adapter.
+* Detail: xref:changelog-details/2026-12-01 - ui-check-advisory-tiers.adoc[View checks use ui-check].
 
 === WebMCP mandatory across all web designs (Web Band A)
 
