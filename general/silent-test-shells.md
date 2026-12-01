@@ -36,4 +36,5 @@ When running tests, smoke scripts, builds, benchmarks, or verification suites ac
 ## Related
 
 - Skill: `silent-test-shells` (`skills/silent-test-shells/SKILL.md`)
+- Docs hub: [Silent test and benchmark shells](https://docs.devcentr.org/tools/agent-rules/silent-test-shells/)
 - Windows environment: `general/windows.md`
