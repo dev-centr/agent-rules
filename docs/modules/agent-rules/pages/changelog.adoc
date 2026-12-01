@@ -28,6 +28,12 @@ endif::[]
 * Structured Vercel UI SDK (also known as shadcn UI SDK, `vercel-labs/ui`, beta) naming cleanly alongside `shadcn/ui`, and enforced **SolidJS v2.0+** (`solid-js >=2.0.0 <3`, `@solidjs/web >=2.0.0 <3`) across `general/agent-operable-web-ui.md`, `skills/agent-operable-web-ui/`, `skills/bootstrap-org/`, `skills/ship-app/`, `skills/antora-solidstart/`, and `user.md` for `@ui-sdk/solid` compatibility.
 * Detail: xref:changelog-details/2026-12-01 - mandatory-webmcp.adoc[WebMCP mandatory across all web designs].
 
+=== GitHub Free org-level Actions secrets
+
+* Documented that on GitHub Free org plans, organization-level Actions secrets (`WINGET_TOKEN`, `DOCS_DISPATCH_TOKEN`, `DOCS_HUB_DISPATCH_TOKEN`, and similar) are only available to **public** repos; private repos need repository-level secrets.
+* Wired through `general/github-actions-versions.md` (new section + agent checklist step), skills `polyglot-ci` and `subscribe-docs-hub-rebuild`, and `user.md`.
+* Detail: xref:changelog-details/2026-12-01 - github-free-org-secrets.adoc[GitHub Free org-level Actions secrets].
+
 == 2026-11-29
 
 Local-first close-out, short-lived GitHub Actions artifacts, always-push repos, a pre-pull supply-chain guard, and UX defaults including required light and dark themes and footer nav links.

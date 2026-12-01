@@ -122,7 +122,7 @@ Syntax reference: <https://docs.github.com/en/code-security/dependabot/working-w
 
 ## Org-level Actions secrets & private repos (GitHub Free)
 
-On **GitHub Free** organization plans, **organization-level Actions secrets (`gh secret list --org <org>`) are only accessible to public repositories** — private repositories cannot read them (they evaluate to empty `""` at runtime, even when visibility is set to `ALL`).
+On **GitHub Free** organization plans, **organization-level Actions secrets (`gh secret list --org <org>`) are only accessible to public repositories** — private repositories cannot read them (they evaluate to empty `""` at runtime, even when visibility is set to `ALL`). Official docs: <https://docs.github.com/en/actions/how-tos/write-wflows/choose-what-workflows-do/use-secrets> (organization secrets note).
 
 - **Never assume** an org-level secret (such as `WINGET_TOKEN`, `DOCS_DISPATCH_TOKEN`, `DOCS_HUB_DISPATCH_TOKEN`, or registry tokens) is available to a private repo.
 - Check repository visibility first (`gh api repos/<owner>/<repo> --jq .private`).
