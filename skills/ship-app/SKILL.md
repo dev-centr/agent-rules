@@ -57,6 +57,6 @@ Functional shipping notes: skill `owned-changelog`. Version tags: skill `tag-rel
 
 Public web apps and sites: load skill `web-crawlability`. Content-first routes need meaningful raw HTML, generated sitemap/robots artifacts, and Schema.org JSON-LD that matches the visible page. Hydration and transitions remain client enhancements.
 
-Interactive web apps (Web Band B): load skill `agent-operable-web-ui` to plan a progressive structured state/action surface (feature-detected WebMCP `document.modelContext` or a behavior-driven bridge such as Vercel UI SDK) with safety gates and server authz intact; mark N/A for static/brochure sites.
+All web sites and apps (Web Band A): load skill `agent-operable-web-ui` to ship mandatory feature-detected WebMCP (`document.modelContext`)—entry-point/navigation and declarative form tools on marketing, landing, and docs sites, plus domain tools or a structured UI bridge (e.g. Vercel UI SDK / shadcn UI SDK, beta reference) on interactive apps, with `allow` safety gates and server authz intact.
 
 **Product SVG logo / app glyph:** when the app needs an icon or mark family, load skill **`logo-svg-marks` on the first brand pass** (Opus design subagent; glyph + tile + mono) — do not ship a parent-authored placeholder SVG and wait for rejection.

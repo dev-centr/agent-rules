@@ -25,3 +25,5 @@ Apply [`general/web-crawlability.md`](../../general/web-crawlability.md).
 7. Update sitemap, feed, and JSON-LD generation whenever routes, slugs, canonical URLs, or indexability change.
 
 Do not treat a sitemap as a content API. It discovers URLs; crawlers still need readable HTML or another content-bearing representation.
+
+Pair with skill `agent-operable-web-ui` on all public/marketing sites so agents landing on content pages also get mandatory WebMCP (`document.modelContext`) entry-point, navigation, and form tools.

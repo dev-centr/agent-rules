@@ -3,8 +3,8 @@
 :page-audience: Maintainers and readers tracking functional history of this component
 :page-usage-context: Timeline index on the docs hub; detail pages under `changelog-details/` inherit this audience unless scoped narrower
 :page-orig-author: Ryan Johnson
-:page-last-author: name=Ryan Johnson; harness=Grok Bot; model=unknown
-:page-last-edited: 2026-11-29
+:page-last-author: name=Ryan Johnson; harness=Antigravity; model=Gemini 4 Neon
+:page-last-edited: 2026-12-01
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -19,6 +19,14 @@ Latest contributor:: {page-last-author}
 Last updated:: {page-last-edited}
 ****
 endif::[]
+
+== 2026-12-01
+
+=== WebMCP mandatory across all web designs (Web Band A)
+
+* Upgraded `general/agent-operable-web-ui.md`, skill `agent-operable-web-ui`, `skills/ship-app/`, `skills/web-crawlability/`, `skills/CATALOG.md`, and `user.md` so feature-detected WebMCP (`document.modelContext`) is a mandatory **Web Band A** baseline across **all** web designs—including marketing, landing, and documentation sites (entry-point/navigation and declarative form tools) as well as interactive apps.
+* Structured Vercel UI SDK (also known as shadcn UI SDK, `vercel-labs/ui`, beta) naming cleanly alongside `shadcn/ui`.
+* Detail: xref:changelog-details/2026-12-01 - mandatory-webmcp.adoc[WebMCP mandatory across all web designs].
 
 == 2026-11-29
 

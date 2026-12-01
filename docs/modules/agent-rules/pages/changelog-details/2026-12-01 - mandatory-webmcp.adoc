@@ -1,0 +1,12 @@
+= 2026-12-01
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== WebMCP mandatory across all web designs
+
+Promoted `agent-operable-web-ui` (WebMCP `document.modelContext`) from an interactive-only Band B recommendation to a mandatory **Web Band A** baseline across all new web designs, including marketing, landing, and documentation sites:
+
+* Updated `general/agent-operable-web-ui.md`, `skills/agent-operable-web-ui/SKILL.md`, `skills/CATALOG.md`, `skills/ship-app/SKILL.md`, `skills/ship-app/reference.md`, `skills/web-crawlability/SKILL.md`, and `user.md`.
+* Removed the marketing/static N/A exemption so landing pages expose entry-point/navigation tools (`get_site_entrypoints`, login/app/docs/pricing) and declarative HTML form attributes (`toolname`, `tooldescription`).
+* Kept Vercel UI SDK (shadcn UI SDK, `vercel-labs/ui`) clearly structured as an optional beta reference implementation of the component-bridge tier while WebMCP itself is mandatory.

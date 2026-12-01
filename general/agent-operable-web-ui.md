@@ -1,24 +1,21 @@
-# Agent-operable web UI
+# Agent-operable web UI (WebMCP)
 
-Interactive web applications should expose a structured, safe state and action surface alongside the visual DOM and ARIA tree so runtime AI agents and semantic automation do not rely on whole-DOM traversal or screenshot clicking.
+**WebMCP** (`document.modelContext`) is a mandatory **Web Band A** baseline across **all** new web designs—including marketing, landing, brochure, and documentation sites as well as interactive web apps. Even marketing pages act as entry points where agents look for sign-in, app launch, docs search, pricing, or contact forms.
 
-## Where it fits
+## Tiers by web surface
 
-- **Static / content-first routes** (marketing, docs, blogs, changelogs): covered by `general/web-crawlability.md` (meaningful HTML, `/sitemap.xml`, `/robots.txt`, Schema.org JSON-LD). Mark the Web Band B agent-UI item **N/A** with a written reason.
-- **Interactive web applications** (SPAs, dashboards, forms, SaaS frontends): treat an **agent-operable UI surface** as a **Band B** web auxiliary feature in `general-knowledge` (`explanation/architecture/classes/web.adoc`, `reference/auxiliary-features-checklist.adoc`, `examples/product-essentials/auxiliary-web.cmk`).
+1. **Marketing, landing, and docs sites (mandatory baseline):** pair `general/web-crawlability.md` with lightweight feature-detected `document.modelContext` entry-point/navigation tools (`get_site_entrypoints`, `navigate_to_login`, `open_app`, docs search) plus declarative `<form toolname="..." tooldescription="...">` on any HTML forms.
+2. **Existing interactive SPAs:** register typed domain queries and gated actions via feature-detected `document.modelContext.registerTool(...)`. Always target `document.modelContext` (not the deprecated early-2026 `navigator.modelContext` alias) and no-op cleanly when absent.
+3. **New or cross-framework UI primitives:** optionally evaluate **Vercel UI SDK** (also known as **shadcn UI SDK**; `vercel-labs/ui` / `ui-sdk.dev`, Apache-2.0, public beta `0.1.0-beta.x`, `@ui-sdk/core` + framework adapters + `createAgent` / `registerTools`). WebMCP is mandatory; UI SDK stays an optional beta reference implementation rather than a forced dependency.
 
-## Adoption rules
+## Safety and provenance rules
 
-1. **Adopt the abstraction layer, not a single beta dependency.** Prefer progressive enhancement over library lock-in:
-   - **Simple forms:** declarative **WebMCP** (`<form toolname="..." tooldescription="...">`).
-   - **Existing SPAs:** imperative **WebMCP** via feature-detected `document.modelContext.registerTool(...)`. Always target `document.modelContext` (not the deprecated early-2026 `navigator.modelContext` alias) and degrade cleanly when absent.
-   - **New or cross-framework UI primitives:** evaluate a behavior-first library with a native agent bridge — for example **Vercel UI SDK** (`vercel-labs/ui` / `ui-sdk.dev`, Apache-2.0, public beta `0.1.0-beta.x`, `@ui-sdk/core` + framework adapters + `createAgent` / `registerTools`). Pin beta dependencies deliberately; do not force UI SDK onto apps that already have a healthy UI stack.
-2. **Gate destructive and external-effect mutations.** Intercept delete, billing, permission, account, and external-send actions with explicit human confirmation (`allow` hook or confirmation flow).
-3. **Keep server authorization authoritative.** Client-side agent gates never replace server authentication, RBAC, CSRF/origin checks, or tenant isolation.
-4. **Preserve provenance and privacy.** Distinguish agent-initiated transitions (`details.source === "agent"` or equivalent audit metadata) and never leak tokens or secrets into component labels, `snapshot()` outputs, or tool descriptions.
+- **Gate destructive and external-effect mutations:** intercept delete, billing, permission, account, and external-send actions behind explicit human confirmation (`allow` hook or confirmation flow).
+- **Keep server authorization authoritative:** client-side agent gates never replace server authentication, RBAC, CSRF/origin checks, or tenant isolation.
+- **Record provenance and protect secrets:** tag agent-initiated changes (`details.source === "agent"` or equivalent) and never expose tokens or secrets in labels, `snapshot()` output, or tool payloads.
 
 ## Canonical docs
 
 - Reference: `$CODE_ROOT/github.com/dev-centr/general-knowledge/docs/modules/ROOT/pages/reference/agent-operable-web-ui.adoc` (`https://docs.devcentr.org/general-knowledge/reference/agent-operable-web-ui/`)
 - How-to: `$CODE_ROOT/github.com/dev-centr/general-knowledge/docs/modules/ROOT/pages/how-to/add-agent-operable-web-ui.adoc` (`https://docs.devcentr.org/general-knowledge/how-to/add-agent-operable-web-ui/`)
-- Web essentials matrix: `$CODE_ROOT/github.com/dev-centr/general-knowledge/docs/modules/ROOT/pages/explanation/architecture/classes/web.adoc`
+- Web Band A matrix: `$CODE_ROOT/github.com/dev-centr/general-knowledge/docs/modules/ROOT/pages/explanation/architecture/classes/web.adoc`
