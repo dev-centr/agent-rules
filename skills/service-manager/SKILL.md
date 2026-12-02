@@ -1,10 +1,13 @@
 ---
 name: service-manager
 description: >-
-  Use when a service, daemon, or server can run more than once, serve command,
-  detach, background server, -listen, --listen, server 1, stop an instance,
-  manager process, which terminal spawned a server, listen mode, singleton
-  server, multiple instances, pid to kill, SM-1, service manager standard.
+  Use when start server, dev server, app server, preview, vinxi, vite, next,
+  pnpm dev, npm start, rundock, rundock ensure, registry.json, meta file,
+  port, Live Output, or when a service, daemon, or server can run more than
+  once, serve command, detach, background server, -listen, --listen, server 1,
+  stop an instance, manager process, which terminal spawned a server, listen
+  mode, singleton server, multiple instances, pid to kill, SM-1, service
+  manager standard.
 ---
 
 # Service manager
@@ -17,11 +20,68 @@ Source: https://github.com/openshellorg/docs/blob/main/docs/modules/ROOT/pages/s
 
 House pointer: `general/service-manager.md`.
 
+## Project dev servers, app servers, and previews
+
+An agent that starts a dev server, app server, or preview (vinxi, vite, next, `pnpm dev`, `npm start`, and the same kind of command) starts it through Rundock when `rundock` is on `PATH`. The launcher is `rundock`. `rundock ensure` reuses, wakes, or starts the card. `rundock serve` is that same engine's detach, status, and stop surface. `rundock folder` serves a built preview folder. The MCP tool `rundock_ensure` and HTTP `POST /v1/cards/ensure` are clients of that engine.
+
+Run the CLI with its working directory set to the project. The CLI records that directory as `cwd`.
+
+```
+rundock ensure [--project P] [--variant V] [--name N] [--branch B | --worktree PATH] [--create-branch] [--port auto|N] [--icon PATH] --as harness:chatId [-json] [-- <command>]
+```
+
+`{port}` in the command is replaced with the card's port, and the child gets `PORT`. Pass `--as harness:chatId` (or set `RUNDOCK_AS`). `-json` prints `{action, card}`. `action` is `spawned`, `reused`, `restarted`, or `thawed`. Read `card.url`, `card.port`, `card.cwd`, `card.command`, and `card.logPath`. A `reused` card is the server to test. Leave it running.
+
+`rundock_ensure` takes the same fields. `cwd` is required. `command` is an argv array, for example `["pnpm", "dev", "--port", "{port}"]`. The HTTP route needs `Content-Type: application/json` and a non-empty `X-Rundock-Client` header.
+
+### Meta file: `<stateDir>/registry.json`
+
+Rundock's meta file is `<stateDir>/registry.json`. The engine reads and writes that file. Calling `ensure` or `serve` is what fills it. Leave the file to the engine.
+
+State directory (`stateDir()`):
+
+- `RUNDOCK_STATE_DIR` when set
+- Windows: `%LOCALAPPDATA%\DevCentr\Rundock`
+- otherwise `$XDG_STATE_HOME/rundock`, or `~/.local/state/rundock`
+
+Top-level object:
+
+| Field | Meaning |
+| --- | --- |
+| `schema` | `"rundock/1"` |
+| `seq` | event sequence |
+| `nextIds` | next numeric id per id space (`server`, `app`, `run`) |
+| `cards` | card array |
+
+Each card is the v1 card. The fields that tie the server to its project, port, command, and log are:
+
+| Field | Meaning |
+| --- | --- |
+| `cwd` | directory the command was started in |
+| `worktree.path` | checkout path (`worktree` also has `label`, `branch`, `head`, `dirtyHash`, `repoCommonDir`, `linked`) |
+| `command` | argv; `{port}` stays in the stored command |
+| `port` | listening port |
+| `portAuto` | true when Rundock chose the port |
+| `url` | page URL when the port is up |
+| `logPath` | `<stateDir>/logs/<idSpace>-<num>.log` (`server 1` uses `logs/server-1.log`) |
+| `logOffset` | byte offset where the current run starts |
+| `observed` | false when Rundock started the process |
+
+The engine also writes the rest of the v1 card (`id`, `num`, `idSpace`, `key`, `project`, `variant`, `name`, `kind`, `status`, `pid`, `initiator`, `subscribers`, `provenance`, and the other card fields). The same directory holds `events.jsonl` and, while the engine is up, `engine.json` (pid, pipe, HTTP port).
+
+A listener Rundock did not start can appear with `observed: true`, no Rundock log, and a port taken from the OS probe. Live Output then has no log for that process. `ensure` is what records `command`, `port`, and `logPath` on a managed card.
+
+### Rundock missing
+
+When `rundock` is not on `PATH`, say that Rundock is missing. A process started with a bare dev command is an unmanaged process: no card, no `logPath`, and no tracked port in `registry.json`.
+
 ## Decide first
+
+Starting a project's dev server, app server, or preview on this machine is the Rundock section above.
 
 A singleton has at most one process for that role on the machine. A second start finds that process and reports it. Stop takes no id. Do not assign `server 1`.
 
-Every other service is this skill. Read the standard before writing the start command.
+Every other service you are writing follows the standard below. Read it before writing that service's start command. `rundock serve` is the standard for a server already docked.
 
 ## What the command does
 
@@ -35,5 +95,7 @@ One manager holds the set. It starts with the first instance and exits when the 
 The first screen of that command follows skill `new-user-text`, and the words live in `help.sdl` rendered by prohelp (skill `openshell-cli`). The sentence says the instance is in the background, or that this window is showing it. The id and the stop command come next.
 
 ## Do not
+
+Do not start a project dev server, app server, or preview with a bare shell when `rundock` is available. Do not write `registry.json` by hand. Do not add a second start script beside `rundock`.
 
 Do not make the process id the way a person stops an instance. Do not leave a detached instance's output only in a terminal that has already returned. Do not invent a second id scheme beside `1` and `server 1`. Do not keep the manager running after the last instance is gone.

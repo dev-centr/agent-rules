@@ -22,6 +22,12 @@ endif::[]
 
 == 2026-12-01
 
+=== Dock dev servers through Rundock
+
+* An agent that starts a dev server, app server, or preview uses `rundock ensure` when `rundock` is available. The engine writes `<stateDir>/registry.json` (`schema` `rundock/1`) with `cwd`, `command`, `port`, and `logPath`.
+* A bare dev process is unmanaged. Say so when Rundock is missing.
+* Detail: xref:changelog-details/2026-12-01 - rundock-dev-servers.adoc[Dock dev servers through Rundock].
+
 === Winget updates use the organization token
 
 * Dev-Centr stores `WINGET_TOKEN` as an organization Actions secret. Public repos read it as `secrets.WINGET_TOKEN`. Do not create a repository token.

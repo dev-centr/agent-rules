@@ -1,0 +1,12 @@
+= 2026-12-01
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Dock dev servers through Rundock
+
+Live Output and port tracking need the card Rundock itself started. A dev server launched from a bare shell can be discovered with no log and a probed port.
+
+* Skill `service-manager` and `general/service-manager.md` now say to start a dev server, app server, or preview with `rundock ensure` when `rundock` is on `PATH`. `rundock serve`, `rundock folder`, `rundock_ensure`, and `POST /v1/cards/ensure` are that same engine.
+* The meta file is `<stateDir>/registry.json` (`schema` `rundock/1`). The engine writes `cwd`, `worktree.path`, `command`, `port`, `portAuto`, `url`, `logPath`, and `logOffset`. Agents leave the file to the engine.
+* When `rundock` is missing, say so. A bare process is unmanaged.
