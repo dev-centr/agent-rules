@@ -22,6 +22,11 @@ endif::[]
 
 == 2026-12-03
 
+=== HCI Nerdz demo theme pointer
+
+* Skill `demo-site-wiring` points at the HCI Nerdz demo theme file for the DEMO band. The CSS stays in that site repo.
+* Detail: xref:changelog-details/2026-12-03 - demo-theme.adoc[HCI Nerdz demo theme pointer].
+
 === Story and explanation for blogs and demo prologues
 
 * Blog openings and demo prologues mix a scene with the explanation, about half and half. Detail: `general/story-and-explanation.md`. Skill `writing-blog` points at it.

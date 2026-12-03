@@ -1,0 +1,10 @@
+= 2026-12-03
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== HCI Nerdz demo theme pointer
+
+* Skill `demo-site-wiring` tells an HCI Nerdz live demo to use `HCI-Nerdz.github.io` `src/styles/demo-theme.css`.
+* The page chrome is the demo theme. The live desk sits in the DEMO band. The product window inside the band keeps the product palette.
+* The skill points at the file. It does not paste the CSS.

@@ -15,7 +15,8 @@ description: >-
   window, variant selector scoped, non-interactive mockup, fixed aspect mockup,
   demo harness, product facsimile, facsimile bezel, demo controls strip,
   Edge Bar, Antora extension demo site, facto-stack demo, demo-data,
-  demo-pages content source, stack demo playbook.
+  demo-pages content source, stack demo playbook, DEMO band, demo-band,
+  demo theme, demo-theme.css, HCI Nerdz demo theme.
 ---
 
 # Demo site wiring
@@ -130,6 +131,18 @@ Explainer controls (parameters that exist **only for the demo**, not the shipped
 
 **Do not** put explainer-only controls inside faux OS title bars or product toolbars unless the control is explicitly simulating a real product setting.
 
+## HCI Nerdz demo theme and DEMO band
+
+HCI Nerdz live demos do not wear the marketing page. They use the demo theme, and the live surface sits in the DEMO band. Other orgs are not required to adopt this palette.
+
+Canonical style file: `HCI-Nerdz/HCI-Nerdz.github.io` `src/styles/demo-theme.css`. Read and apply that file. Do not paste it into a skill, and do not invent a second demo chrome.
+
+- Put `class="demo-theme"` on the root of a standalone demo site.
+- Wrap only the live surface in `.demo-band`, with `.demo-band-top` reading `Demo` and an empty `.demo-band-bottom`. The explainer stays outside the band. A selector hub has no live desk, so it has no band.
+- The product facsimile stays inside the band, in the product's own palette. The band is the boundary. A clean window mockup does not replace the band.
+- A standalone demo repo vendors that file and refreshes the vendor copy from the canonical file. Do not edit the vendor copy in place.
+- The org site injects the two bars when a `.demo-band` has none. Standalone pages include the bars in the HTML.
+
 ## Identity strip + VCS logo (detail)
 
 | Control | Links to |
@@ -169,6 +182,7 @@ When concurrent edits or competing design philosophies collide on demos/docs: pr
 - [ ] In-page tabs only as a narrow exception; variant selector scoped separately from mockup; pick tabs+swapping mockup, aligned chooser grid, or mockups-in-tab-faces
 - [ ] New/substantive suites: anchoring mockups are static raster (PNG/WebP), window-chrome captures with padding, fixed aspect, non-interactive — unless grandfathered HTML/CSS tiles remain untouched
 - [ ] Demo harness (explainer controls) outside product facsimile bezel; labeled; not styled as in-product chrome
+- [ ] HCI Nerdz live surface uses `demo-theme.css`: demo-theme page chrome, DEMO band around the live desk, product palette only inside the facsimile. A hub with no desk has no band
 - [ ] Tab label === section heading (human-readable); code names only in blurbs / in-product chrome
 - [ ] Active variant: title + blurb **outside** the facsimile + interactive UI inside
 - [ ] Skipped retrofit of unrelated historical demos
@@ -188,6 +202,7 @@ When concurrent edits or competing design philosophies collide on demos/docs: pr
 - Show every variant mockup in a static row above an in-page tabpanel when those mockups do not swap on select (use aligned chooser grid, swapping mockup, or separate pages)
 - Visually fuse the variant selector tab bar with the anchoring mockup frame (selector alters preview **and** desk — scope them separately)
 - Put explainer-only controls inside the product facsimile without harness labeling/bezel separation (on new/substantive desks)
+- Skip the DEMO band on an HCI Nerdz live surface because the window mockup already looks finished
 - Mount live HTML/CSS facsimiles in the anchoring band on **new** multi-variant suites when static captures are practical (HTML belongs in `tools/` for capture)
 - Mass-convert grandfathered demos from CSS/SVG hub tiles to raster mockups without an explicit ask
 - Use engineer/code names as the visible section heading when a human-readable tab label exists
