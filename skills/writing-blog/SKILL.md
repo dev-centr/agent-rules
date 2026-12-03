@@ -10,7 +10,7 @@ description: >-
 
 **Channel:** inward — ideas, ideals, philosophy, craft, working theories.
 
-Read `body.md` in this folder for the full checklist. Titles + ledes: **`agents/editorial/titles.md`**. Audience role gate (post-draft): **`general/documentation.md`**. Case study: docs hub `case-study-agent-voice-vs-reader-voice.adoc`. Ignore fat per-site `STYLE.adoc` rulebooks; pointers only.
+Read `body.md` in this folder for the full checklist. Titles + ledes: **`agents/editorial/titles.md`**. Half scene, half explanation: **`general/story-and-explanation.md`**. Audience role gate (post-draft): **`general/documentation.md`**. Case study: docs hub `case-study-agent-voice-vs-reader-voice.adoc`. Ignore fat per-site `STYLE.adoc` rulebooks; pointers only.
 
 ## Quick stance
 

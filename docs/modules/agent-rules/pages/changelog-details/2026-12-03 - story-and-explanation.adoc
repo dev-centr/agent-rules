@@ -1,0 +1,10 @@
+= 2026-12-03
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Story and explanation
+
+* `general/story-and-explanation.md` says a blog opening and a demo prologue are about half a recognizable moment and half the explanation.
+* `user.md` carries the one-line pointer. Skill `writing-blog` loads the detail with the rest of the essay checklist.
+* Demo pages put that mixture in a Prologue before the interactive surface. Blog posts leave the word Prologue off and use the mixture as the opening.

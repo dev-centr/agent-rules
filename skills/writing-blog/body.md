@@ -20,6 +20,7 @@ Titles + ledes: `agents/editorial/titles.md`. Audience / channel split: `general
 ## Blog-specific voice
 
 - **Inward:** ideas, philosophy, craft, tutorials as thinking-in-public
+- **Half scene, half explanation:** the opening mixes a moment a reader recognizes with the claim that moment is for. Detail: `general/story-and-explanation.md`. A demo page uses that mixture as a Prologue before the live surface; a blog post uses it as the opening, without a Prologue label.
 - **Thesis early:** claim or orientation up front — not buried lede
 - **Cold reader:** title + first paragraph orient via **concrete shared knowledge** before the case-study scene
 - **Enthymeme:** prefer implication-dense titles that pack a second title the reader invents; do not "fix" them into fully scoped thesis titles unless asked
