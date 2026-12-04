@@ -22,6 +22,11 @@ endif::[]
 
 == 2026-12-04
 
+=== Top inset ignores the DEMO label
+
+* The 50px at the top of an HCI Nerdz demo zone is measured from the top boundary to the live surface. The DEMO label sits inside that 50px.
+* Detail: xref:changelog-details/2026-12-04 - demo-top-inset.adoc[Top inset ignores the DEMO label].
+
 === Space around a demo zone
 
 * Skill `demo-site-wiring` says an HCI Nerdz demo zone keeps 50px above and below the live surface, outside the DEMO label and the window frame. The measurement stays in the site stylesheet.

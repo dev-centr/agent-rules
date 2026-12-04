@@ -1,0 +1,9 @@
+= 2026-12-04
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Top inset ignores the DEMO label
+
+* Skill `demo-site-wiring` measures the top 50px from the zone’s top boundary to the live surface. The DEMO label sits inside that distance.
+* The measurement stays in `HCI-Nerdz.github.io` `src/styles/demo-theme.css`.
