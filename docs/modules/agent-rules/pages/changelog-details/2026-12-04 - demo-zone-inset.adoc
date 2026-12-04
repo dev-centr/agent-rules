@@ -1,0 +1,9 @@
+= 2026-12-04
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Space around a demo zone
+
+* Skill `demo-site-wiring` names the inset and points at the stylesheet. The description also matches demo spacing and padding, so that work loads the skill.
+* The measurement stays in `HCI-Nerdz.github.io` `src/styles/demo-theme.css`. The org overlay points at that file by a relative path. This repo does not paste the CSS.

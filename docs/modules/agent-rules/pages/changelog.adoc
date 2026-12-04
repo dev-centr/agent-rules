@@ -22,6 +22,11 @@ endif::[]
 
 == 2026-12-04
 
+=== Space around a demo zone
+
+* Skill `demo-site-wiring` says an HCI Nerdz demo zone keeps 50px above and below the live surface, outside the DEMO label and the window frame. The measurement stays in the site stylesheet.
+* Detail: xref:changelog-details/2026-12-04 - demo-zone-inset.adoc[Space around a demo zone].
+
 === Match every server start
 
 * Skill `service-manager` stays that name. Its description lists the phrases for starting any server, including `astro dev`, so the skill list matches that work.

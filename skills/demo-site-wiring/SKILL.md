@@ -3,20 +3,13 @@ name: demo-site-wiring
 description: >-
   Use when making demos, interactive explainers, product-idea demos, demo pages,
   demos browser, demos index, org-site demo catalog, demo breadcrumb, VCS logo
-  on a demo, GitHub mark on demo chrome, lay-person demo copy, variant tabs on
-  a demo,   variant mockup grid, mockup-as-nav, selector hub, separate variant
-  pages, tabs above swapping mockup, aligned chooser grid, tab label matches
-  heading, placeholder until chosen, multi-variant desk, wiring a demo into the
-  parent org site, demo-site-wiring, publishing a demo to
-  hci-nerdz.github.io/demos (or another org demos index), inventing or shipping
-  a new UI concept, layout mode, chrome idea, spatial or windowing concept,
-  product-idea desk, or interactive explainer for an owned org; demo intro
-  screenshot mockup, static PNG mockup, window chrome mockup, traffic light
-  window, variant selector scoped, non-interactive mockup, fixed aspect mockup,
-  demo harness, product facsimile, facsimile bezel, demo controls strip,
-  Edge Bar, Antora extension demo site, facto-stack demo, demo-data,
-  demo-pages content source, stack demo playbook, DEMO band, demo-band,
-  demo theme, demo-theme.css, HCI Nerdz demo theme.
+  on demo chrome, lay-person demo copy, variant tabs, mockup-as-nav, selector
+  hub, separate variant pages, multi-variant desk, wiring a demo into the parent
+  org site, demo-site-wiring, hci-nerdz.github.io/demos, new UI concept, layout
+  mode, chrome idea, windowing concept, product-idea desk, window chrome mockup,
+  facsimile bezel, demo controls strip, demo harness, product facsimile, DEMO
+  band, demo-band, demo theme, demo-theme.css, HCI Nerdz demo theme, demo zone
+  padding, demo spacing, space around a demo, breathing room inside a demo band.
 ---
 
 # Demo site wiring
@@ -140,6 +133,7 @@ Canonical style file: `HCI-Nerdz/HCI-Nerdz.github.io` `src/styles/demo-theme.css
 - Put `class="demo-theme"` on the root of a standalone demo site.
 - Wrap only the live surface in `.demo-band`, with `.demo-band-top` reading `Demo` and an empty `.demo-band-bottom`. The explainer stays outside the band. A selector hub has no live desk, so it has no band.
 - The product facsimile stays inside the band, in the product's own palette. The band is the boundary. A clean window mockup does not replace the band.
+- The band keeps at least 50px above and below the live surface. That space is outside the DEMO label and outside the window frame. The measurement is in `demo-theme.css`. Do not invent a second inset.
 - Inside the zone, site color and type tokens resolve to a neutral control palette (zinc surface, near-black primary, system type). A literal color in the demo is that control's own style and stays. Do not restyle those declarations to match the zone.
 - A standalone demo repo vendors that file and refreshes the vendor copy from the canonical file. Do not edit the vendor copy in place.
 - The org site injects the two bars when a `.demo-band` has none. Standalone pages include the bars in the HTML.
@@ -183,7 +177,7 @@ When concurrent edits or competing design philosophies collide on demos/docs: pr
 - [ ] In-page tabs only as a narrow exception; variant selector scoped separately from mockup; pick tabs+swapping mockup, aligned chooser grid, or mockups-in-tab-faces
 - [ ] New/substantive suites: anchoring mockups are static raster (PNG/WebP), window-chrome captures with padding, fixed aspect, non-interactive — unless grandfathered HTML/CSS tiles remain untouched
 - [ ] Demo harness (explainer controls) outside product facsimile bezel; labeled; not styled as in-product chrome
-- [ ] HCI Nerdz live surface uses `demo-theme.css`: demo-theme page chrome, DEMO band around the live desk, product palette only inside the facsimile. A hub with no desk has no band
+- [ ] HCI Nerdz live surface uses `demo-theme.css`: demo-theme page chrome, DEMO band around the live desk, product palette only inside the facsimile, at least 50px above and below the live surface (outside the DEMO label and the window frame). A hub with no desk has no band
 - [ ] Tab label === section heading (human-readable); code names only in blurbs / in-product chrome
 - [ ] Active variant: title + blurb **outside** the facsimile + interactive UI inside
 - [ ] Skipped retrofit of unrelated historical demos
