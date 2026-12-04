@@ -4,7 +4,7 @@
 :page-usage-context: Timeline index on the docs hub; detail pages under `changelog-details/` inherit this audience unless scoped narrower
 :page-orig-author: Ryan Johnson
 :page-last-author: name=Ryan Johnson; harness=Cursor; model=Grok 4.7
-:page-last-edited: 2026-12-03
+:page-last-edited: 2026-12-04
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -19,6 +19,14 @@ Latest contributor:: {page-last-author}
 Last updated:: {page-last-edited}
 ****
 endif::[]
+
+== 2026-12-04
+
+=== Match every server start
+
+* Skill `service-manager` stays that name. Its description lists the phrases for starting any server, including `astro dev`, so the skill list matches that work.
+* The always-on line says every server starts with `rundock ensure` and stays detached.
+* Detail: xref:changelog-details/2026-12-04 - server-match.adoc[Match every server start].
 
 == 2026-12-03
 

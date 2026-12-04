@@ -17,7 +17,7 @@ Cite requirement ids (`SM-n`) in reviews and issues.
 
 ## Project servers go through Rundock
 
-An agent that starts a dev server, app server, or preview starts it with `rundock` when that command is on `PATH`. The start command is `rundock ensure`. `rundock serve` is the same engine's detach, status, and stop surface. `rundock folder` serves a built preview. `rundock_ensure` and `POST /v1/cards/ensure` are clients of that engine. Skill `service-manager` has the flag list.
+Every server an agent starts (dev server, app server, preview, or other listener) starts with `rundock` when that command is on `PATH`. The start command is `rundock ensure`, and the process stays detached. Do not run it in the agent terminal. `rundock serve` is the same engine's detach, status, and stop surface. `rundock folder` serves a built preview. `rundock_ensure` and `POST /v1/cards/ensure` are clients of that engine. Skill `service-manager` has the flag list.
 
 Run `ensure` in the project directory (the CLI stores that directory as `cwd`):
 

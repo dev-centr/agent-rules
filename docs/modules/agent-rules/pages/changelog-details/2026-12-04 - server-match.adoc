@@ -1,0 +1,12 @@
+= 2026-12-04
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Match every server start
+
+The skill name is only the folder. The description is the text in the skill list. An agent matches that text, then reads the skill.
+
+* The description now leads with starting any server, and it names `astro dev`, `pnpm dev`, vite, next, and `rundock ensure`.
+* The always-on line says to start that server with `rundock ensure` and leave it detached. Do not run the dev command in the agent terminal.
+* The skill name is still `service-manager`.
