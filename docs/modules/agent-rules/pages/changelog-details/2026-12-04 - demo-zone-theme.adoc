@@ -1,0 +1,10 @@
+= 2026-12-04
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Neutral controls inside an HCI Nerdz demo zone
+
+* The canonical stylesheet is still `HCI-Nerdz.github.io` `src/styles/demo-theme.css`.
+* Inside the zone, site color and type tokens resolve to a neutral control palette. A literal color in the demo is that control's own style.
+* The DEMO bars stay the boundary around the live surface.

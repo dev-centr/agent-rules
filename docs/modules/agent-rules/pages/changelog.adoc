@@ -28,6 +28,13 @@ endif::[]
 * The always-on line says every server starts with `rundock ensure` and stays detached.
 * Detail: xref:changelog-details/2026-12-04 - server-match.adoc[Match every server start].
 
+== 2026-12-04
+
+=== Neutral controls inside an HCI Nerdz demo zone
+
+* Skill `demo-site-wiring` says an HCI Nerdz demo zone remaps site color and type tokens to a neutral palette. A literal color in the demo stays.
+* Detail: xref:changelog-details/2026-12-04 - demo-zone-theme.adoc[Neutral controls inside an HCI Nerdz demo zone].
+
 == 2026-12-03
 
 === HCI Nerdz demo theme pointer

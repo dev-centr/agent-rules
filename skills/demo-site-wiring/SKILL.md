@@ -140,6 +140,7 @@ Canonical style file: `HCI-Nerdz/HCI-Nerdz.github.io` `src/styles/demo-theme.css
 - Put `class="demo-theme"` on the root of a standalone demo site.
 - Wrap only the live surface in `.demo-band`, with `.demo-band-top` reading `Demo` and an empty `.demo-band-bottom`. The explainer stays outside the band. A selector hub has no live desk, so it has no band.
 - The product facsimile stays inside the band, in the product's own palette. The band is the boundary. A clean window mockup does not replace the band.
+- Inside the zone, site color and type tokens resolve to a neutral control palette (zinc surface, near-black primary, system type). A literal color in the demo is that control's own style and stays. Do not restyle those declarations to match the zone.
 - A standalone demo repo vendors that file and refreshes the vendor copy from the canonical file. Do not edit the vendor copy in place.
 - The org site injects the two bars when a `.demo-band` has none. Standalone pages include the bars in the HTML.
 
