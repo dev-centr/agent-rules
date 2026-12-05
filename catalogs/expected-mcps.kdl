@@ -1,0 +1,28 @@
+// MCP servers every agent of this user expects its harness to have, by NAME only.
+// User layer (portable). An org adds names in agents/expected-mcps.kdl; a project adds
+// names in <repo>/.devcentr/expected-mcps.kdl. Hints for each name are in
+// catalogs/mcp-servers.kdl. This file never holds a config, a token, or a secret.
+//
+// status: required (set it up when missing), recommended (set it up when the route needs
+// no secret, else say so once), optional (only when the task needs it), planned (ignore
+// a gap). A narrower layer may change a name's status.
+// Skill: expected-mcps. Detail: general/expected-mcps.md.
+
+expected-mcps layer="user" version="2026.12.05" {
+  mcp "envsafe" {
+    status "required"
+    reason "Secret references so secrets stay off disk."
+  }
+  mcp "context7" {
+    status "recommended"
+    reason "Current library docs; the stale-API rule uses it when available."
+  }
+  mcp "cloudflare" {
+    status "recommended"
+    reason "Owner's Workers, DNS, and email routing."
+  }
+  mcp "composio" {
+    status "optional"
+    reason "Third-party app connections bound to the owner's account."
+  }
+}

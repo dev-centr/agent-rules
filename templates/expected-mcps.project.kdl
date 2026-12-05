@@ -1,0 +1,21 @@
+// Copy to <repo>/.devcentr/expected-mcps.kdl and keep only the servers this repo uses.
+// Project layer: adds to the org and user layers, by NAME only. Hints for each name are in
+// agent-rules catalogs/mcp-servers.kdl. No config, token, or secret belongs here.
+// Claim the copy in the repo's .devcentr/file-ownership.sdl (skill config-file-ownership).
+// Skill: expected-mcps. Detail: general/expected-mcps.md.
+
+expected-mcps layer="project" version="2026.12.05" {
+  // Delete what does not apply.
+  mcp "convex" {
+    status "required"
+    reason "This repo's backend is Convex."
+  }
+  mcp "vercel" {
+    status "recommended"
+    reason "This repo deploys on Vercel."
+  }
+  mcp "stripe" {
+    status "optional"
+    reason "This repo bills through Stripe."
+  }
+}

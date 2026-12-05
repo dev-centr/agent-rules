@@ -1,0 +1,12 @@
+// MCP servers the dev-centr org expects, by NAME only. Org layer: adds to the user layer
+// (catalogs/expected-mcps.kdl) for work in dev-centr repos. Hints are in
+// catalogs/mcp-servers.kdl. No config, token, or secret belongs here.
+// Another org copies this shape into its own {org}/agent-rules/agents/expected-mcps.kdl.
+// Skill: expected-mcps. Detail: general/expected-mcps.md.
+
+expected-mcps layer="org" org="dev-centr" version="2026.12.05" {
+  mcp "linear" {
+    status "planned"
+    reason "dev-centr tracks work on GitHub Projects and Issues until Linear is integrated (AGENTS.md PROJECT_MANAGEMENT). Change to recommended when it is."
+  }
+}

@@ -1,0 +1,88 @@
+// Known MCP servers, by name. Hints only.
+// A hint is not a config. Never paste an endpoint or command into a harness
+// without checking it against the vendor's current docs. Never put a secret
+// value here. Which servers a person or org expects is in catalogs/expected-mcps.kdl
+// (user layer), agents/expected-mcps.kdl (org layer), and <repo>/.devcentr/expected-mcps.kdl
+// (project layer). Skill: expected-mcps. Detail: general/expected-mcps.md.
+//
+// auth values: local (no sign-in), oauth (browser sign-in bound to a person's account),
+// project (bound to the project's own login), unverified (not read from a doc yet; treat
+// as human-bound until verified).
+// cursor-route: the Cursor app installs all of these as app plugins. A plugin server is
+// not in mcp.json, and the headless CLI does not see it.
+
+mcp-servers version="2026.12.05" {
+  source "dev-centr/agent-rules/catalogs/mcp-servers.kdl"
+
+  server "envsafe" {
+    default-layer "user"
+    transport "stdio"
+    command "envsafe mcp"
+    auth "local"
+    cursor-route "mcp.json"
+    note "Seen in ~/.cursor/mcp.json as command envsafe with argument mcp. Repo dev-centr/envsafe. It is the route for secret references, so secrets stay off disk. TODO: list its tools here once read."
+  }
+
+  server "context7" {
+    default-layer "user"
+    transport "http"
+    url-hint "https://mcp.context7.com/mcp"
+    auth "unverified"
+    cursor-route "plugin"
+    note "Current library docs. The stale-API rule in AGENTS.md uses it when available (skill outdated-code-protocol is the fallback)."
+  }
+
+  server "cloudflare" {
+    default-layer "user"
+    transport "http"
+    url-hint "https://mcp.cloudflare.com/mcp"
+    auth "oauth"
+    cursor-route "plugin"
+    note "Workers, DNS, Email Routing, and Email Sending across the owner's accounts. The sign-in can end and has to be redone by the person."
+  }
+
+  server "composio" {
+    default-layer "user"
+    transport "http"
+    url-hint "https://connect.composio.dev/mcp"
+    auth "unverified"
+    cursor-route "plugin"
+    note "Aggregator of third-party app connections. Credentials are bound to the person's Composio account."
+  }
+
+  server "linear" {
+    default-layer "org"
+    transport "http"
+    url-hint "https://mcp.linear.app/mcp"
+    auth "oauth"
+    cursor-route "plugin"
+    note "Planned. FTN and dev-centr track work on GitHub Projects and Issues until Linear is integrated, so a missing Linear server is not a gap yet."
+  }
+
+  server "stripe" {
+    default-layer "project"
+    transport "http"
+    url-hint "https://mcp.stripe.com"
+    auth "unverified"
+    cursor-route "plugin"
+    note "Only for a repo that bills through Stripe. Account and key scope are the project's. Prefer a restricted, test-mode credential until a person says otherwise."
+  }
+
+  server "vercel" {
+    default-layer "project"
+    transport "http"
+    url-hint "https://mcp.vercel.com"
+    auth "unverified"
+    cursor-route "plugin"
+    note "Only for a repo deployed on Vercel. Team and project scope belong to that repo."
+  }
+
+  server "convex" {
+    default-layer "project"
+    transport "stdio"
+    command-hint "npx -y convex@latest mcp start"
+    auth "project"
+    cursor-route "plugin"
+    note "Run from the Convex project's own folder. It uses that project's login and deployment, so it is a per-repo server."
+  }
+}
