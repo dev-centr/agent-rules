@@ -1,0 +1,13 @@
+= 2026-12-05
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Cursor CLI sign-in boundaries
+
+* Run `cursor-session-sync` to sign the Cursor CLI in on Windows from the desktop login.
+* The command prints the account email and does not print the API key.
+* `policy.sdl` in `dev-centr/cursor-session-sync` records a boundary when a CLI build changes the secret-store assumption. Later builds keep the earlier rule.
+* Exit 10 means stop. Commit the policy file if it changed. Do not invent a new recovery.
+* Do not use the CLI to list, resume, or read IDE chats.
+* Skill `cursor-session-sync`.
