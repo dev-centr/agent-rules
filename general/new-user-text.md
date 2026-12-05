@@ -27,4 +27,4 @@ A command that starts a service which can run more than once uses the start card
 
 ## Documents
 
-Open on the task. Then the vocabulary. Then the reference. The first commands in a README are the ones a new person runs.
+Open on the task. Then the vocabulary. Then the reference. The first commands in a README are the ones a new person runs. After that start path, a help manual orders topics by conceptual dependency (skill `conceptual-order-help`).

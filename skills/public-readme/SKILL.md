@@ -16,7 +16,7 @@ Repo **face** layout for owned / org repositories. Not product docs (those stay 
 
 **Audience:** the forge visitor / downstream user — never the chat commissioner. Apply **Audience / point of view** in `general/documentation.md` before drafting. Lead with who the README is for. Wrong voice = maintainer notes, session TODOs, or agent briefing paste.
 
-**Entry point.** The README is the entry point. Readers often never see the docs site first. Write it so it stands alone: what this is, who it is for, and the first action.
+**Entry point.** The README is the entry point. Readers often never see the docs site first. Write it so it stands alone: what this is, who it is for, and the first action. A usage or getting-started section follows conceptual order (skill `conceptual-order-help`): simpler first commands before dependent ones.
 
 When the real entry is a longer doc, the top of the README says so in one or two sentences and links both:
 

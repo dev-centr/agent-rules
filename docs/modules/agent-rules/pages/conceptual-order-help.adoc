@@ -1,0 +1,49 @@
+= Conceptual order in help manuals
+:navtitle: Conceptual order in help manuals
+:description: Help manuals, CLI help, and guides introduce simpler concepts with fewer dependencies first, then build up.
+:page-audience: Maintainers and AI coding agents writing CLI help, user guides, or manuals
+:page-usage-context: Explanation on the docs hub; portable rule in `general/conceptual-order-help.md`
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Grok Bot; model=unknown
+:page-last-edited: 2026-12-05
+
+ifndef::page-context-active[]
+[.page-context.page-context-lead]
+****
+Audience:: {page-audience}
+****
+
+[.page-context.page-context-footer]
+****
+Original author:: {page-orig-author}
+Latest contributor:: {page-last-author}
+Last updated:: {page-last-edited}
+****
+endif::[]
+
+A help manual is written in **conceptual order**. Simpler concepts with fewer dependencies first. Later sections build on earlier ones.
+
+This applies to any commonplace help system: CLI help (`--help`, `help.sdl`), a local man page or git-style help document, a user guide, and a docs-site manual. It is not limited to a docs-site page.
+
+== What conceptual order means
+
+* Order topics by dependency. A concept appears only after the ideas it needs have been introduced.
+* Put the simpler idea first: fewer prerequisites, closer to what the reader already knows.
+* Build up. Each section may assume earlier sections, and must not require later ones for its meaning.
+* A later advanced topic may point back. The first pass should be readable top to bottom without a forward jump for required meaning.
+
+== Exception
+
+If the help uses a more advanced structure than a commonplace linear manual (layered or nested interactive help, a task picker that is not a linear document, or a reference that is deliberately an alphabetized lookup), do not flatten that structure into a linear conceptual sequence. Linear teaching parts inside it still introduce a concept before they depend on it.
+
+A pure reference table may stay alphabetical or grouped by flag. The pages or sections that teach those flags still follow conceptual order.
+
+== Related writing rules
+
+* Skill `new-user-text` still owns the first screen: what the thing does, the actions to try, then the rest. Conceptual order applies after that start path.
+* Published pages still follow `general/documentation.md` (audience, Diátaxis).
+* CLI help in `help.sdl` uses the same order inside `section` blocks (skill `openshell-cli`).
+* A public README is an entry point, not a full manual. Its usage section still starts with the simplest first commands (skill `public-readme`).
+
+Portable source: link:https://github.com/dev-centr/agent-rules/blob/main/general/conceptual-order-help.md[`general/conceptual-order-help.md`].
+Skill: `conceptual-order-help`.

@@ -1,0 +1,10 @@
+= 2026-12-05
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Conceptual order in help manuals
+
+* A help manual (CLI help, a local man page, a user guide, or a docs-site manual) introduces simpler concepts with fewer dependencies first, then builds up.
+* This is not limited to a docs-site page. A more advanced help structure than a commonplace linear manual is not flattened into that sequence.
+* Skill `conceptual-order-help`. Detail: `general/conceptual-order-help.md`. Docs: xref:conceptual-order-help.adoc[Conceptual order in help manuals].

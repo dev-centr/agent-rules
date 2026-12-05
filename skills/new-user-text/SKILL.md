@@ -31,4 +31,4 @@ When the screen starts a service that can run more than once, that screen is the
 
 ## Documents
 
-A guide opens on the task the reader is trying to do, then the vocabulary, then the reference tables. A README's first commands are the ones a new person runs, with the result of each.
+A guide opens on the task the reader is trying to do, then the vocabulary, then the reference tables. A README's first commands are the ones a new person runs, with the result of each. After that start path, sequence remaining help topics by conceptual dependency (skill `conceptual-order-help`).

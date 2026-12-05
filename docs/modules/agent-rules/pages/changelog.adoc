@@ -22,6 +22,11 @@ endif::[]
 
 == 2026-12-05
 
+=== Conceptual order in help manuals
+
+* A help manual (CLI help, a local man page, a user guide, or a docs-site manual) introduces simpler concepts with fewer dependencies first, then builds up.
+* Skill `conceptual-order-help`. Detail: xref:changelog-details/2026-12-05 - conceptual-order-help.adoc[Conceptual order in help manuals].
+
 === @nogc versus tgc
 
 * A D function stays `@nogc` when every call it makes is `@nogc`. A call with no `@nogc` implementation uses `tgc` on that thread.
