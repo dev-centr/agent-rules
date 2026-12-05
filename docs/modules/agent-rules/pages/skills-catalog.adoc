@@ -122,7 +122,13 @@ xref:harness-neutral.adoc[Harness-neutral architecture]
 | Named release sets (`common` / `desktop` / `lab` / `omnibus`); `patterns.sdl`; dated `common/2026`
 
 | `quota-aware-delegation`
-| Quota-aware delegation; consult a stronger model for diagnosis and evaluation; headless Cursor CLI; `CURSOR_CLI`
+| Quota-aware delegation; consult a stronger model for diagnosis and evaluation; headless Cursor CLI; `CURSOR_CLI`; a stronger headless model may implement and report back
+
+| `headless-harness-sync`
+| Desktop app versus headless CLI config (Cursor `cli-config.json`, `mcp.json`); sync procedure; read-only versus write runs; prompt from a file; harmless probe
+
+| `expected-mcps`
+| Expected MCP server names by user, org, and project layer; self-check against the harness's live list; set up a missing server; secrets off disk
 |===
 
 == Install

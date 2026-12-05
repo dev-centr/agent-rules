@@ -43,6 +43,27 @@ catalog "file-ownership" version "1" {
     }
   }
 
+  owner "dev-centr/expected-mcps" {
+    repository "https://github.com/dev-centr/agent-rules"
+    glyph agents
+    file "catalogs/expected-mcps.kdl" {
+      scope sole
+      role "User-layer list of MCP server names an agent expects. Names only; no config or secret."
+    }
+    file "agents/expected-mcps.kdl" {
+      scope sole
+      role "Org-layer list of MCP server names for dev-centr work. Another org keeps its own in its agent-rules overlay."
+    }
+    file "catalogs/mcp-servers.kdl" {
+      scope sole
+      role "Directory of known MCP servers with default layer, transport, and endpoint or command hints. Hints only."
+    }
+    file "templates/expected-mcps.project.kdl" {
+      scope sole
+      role "Template for a repo's .devcentr/expected-mcps.kdl. Each repo claims its own copy."
+    }
+  }
+
   owner "dev-centr/model-style-profiles" {
     repository "https://github.com/dev-centr/agent-rules"
     glyph agents

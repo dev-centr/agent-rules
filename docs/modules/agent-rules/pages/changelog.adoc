@@ -22,6 +22,15 @@ endif::[]
 
 == 2026-12-05
 
+=== Headless harness sync
+
+* The headless CLI of a harness does not inherit its desktop app's permissions. New skill `headless-harness-sync` and `general/headless-harness-sync.md` hold the per-harness config map with doc URLs (Cursor in detail; Claude Code, Codex, and Antigravity `agy` only as far as docs or `--help` were read; the rest is TODO), the sync procedure, a harmless probe, and how to pick read-only or write mode for a delegated run.
+* The user prefers delegating implementation to a stronger headless model that reports back. `quota-aware-delegation` records that as a preference and keeps the delegating agent responsible for building, testing, and reading the diff.
+* `cursor-agent.ps1` takes `-PromptFile` and `-Mode ask|plan`.
+* New skill `expected-mcps` and `general/expected-mcps.md`. MCP configs are not copied across harnesses. Server names are listed by layer (`catalogs/expected-mcps.kdl`, `agents/expected-mcps.kdl`, `<repo>/.devcentr/expected-mcps.kdl`) with hints in `catalogs/mcp-servers.kdl`. An agent compares its harness's live list by name and sets up what is missing the harness's native way. Secrets stay off disk, and account-bound sign-ins go to the person's task list.
+* `harness.md` gains `CURSOR_CLI_CONFIG` and `HEADLESS_SYNC_STAMP`. Skills `agent-bus`, `harness-setup`, `cursor-session-sync`, and `model-style-profiles` point at the new skill.
+* Detail: xref:changelog-details/2026-12-05 - headless-harness-sync.adoc[Headless harness sync].
+
 === Quota-aware delegation
 
 * Implementation goes to the agent or model with the most available quota or the lowest cost. A stronger model diagnoses hard or repeatedly failed problems and evaluates the result before the work is called done.

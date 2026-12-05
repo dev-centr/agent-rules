@@ -106,6 +106,10 @@ GIT_CLOSEOUT = coordinator-batch | per-node | off
 # cut a multi-line prompt at the first line break).
 # CURSOR_CLI = %LOCALAPPDATA%\cursor-agent\versions\<build>\node.exe
 # CURSOR_CLI_INDEX = %LOCALAPPDATA%\cursor-agent\versions\<build>\index.js
+# Headless twin sync (skill headless-harness-sync). cli-config.json holds the
+# signed-in account block: never commit or print it.
+# CURSOR_CLI_CONFIG = %USERPROFILE%\.cursor\cli-config.json
+# HEADLESS_SYNC_STAMP = YYYY-MM-DD cursor app=<build> cli=<build> permissions,mcp,rules
 
 # Optional — Bitwarden CLI session persist for agents (not default; see docs bitwarden-cli-agents)
 # BITWARDEN_SESSION_PERSIST = enabled

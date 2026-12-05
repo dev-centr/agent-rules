@@ -5,6 +5,8 @@ param(
     [string]$Style = "",
     [string]$Workspace = "",
     [string]$Prompt = "",
+    [string]$PromptFile = "",
+    [ValidateSet("", "ask", "plan")][string]$Mode = "",
     [string[]]$Subagent = @(),
     [switch]$DryRun,
     [switch]$PrintBrief,
@@ -18,6 +20,18 @@ $ErrorActionPreference = "Stop"
 if (-not $Model) {
     Write-Error "Pass -Model with a slug from agent --list-models."
     exit 2
+}
+
+if ($PromptFile) {
+    if ($Prompt) {
+        Write-Error "Pass -Prompt or -PromptFile, not both."
+        exit 2
+    }
+    if (-not (Test-Path -LiteralPath $PromptFile -PathType Leaf)) {
+        Write-Error "The prompt file was not found: $PromptFile"
+        exit 2
+    }
+    $Prompt = [IO.File]::ReadAllText((Resolve-Path -LiteralPath $PromptFile).Path)
 }
 
 $catalog = Read-StyleCatalog
@@ -85,6 +99,7 @@ if (-not $cli) {
 
 $agentArgs = @("-p", "--output-format", "text", "--model", $Model, "--workspace", $Workspace)
 if (-not $NoTrust) { $agentArgs += "--trust" }
+if ($Mode) { $agentArgs += @("--mode", $Mode) }
 if ($Force) { $agentArgs += "--force" }
 
 if ($DryRun -or -not $Prompt) {

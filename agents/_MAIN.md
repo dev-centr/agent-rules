@@ -31,6 +31,8 @@ Load from `$AGENT_RULES_PATH/skills/<name>/` (discovery per `$CODE_ROOT/harness.
 | Changelog (owned project) | `owned-changelog` |
 | Bug/blocker/external issue (when filing warranted) | `issue-reports` |
 | Record issue/PR in `ISSUES_REPO` / `.issues` | `issues-repo-record` |
+| Desktop app versus headless CLI config, `cli-config.json`, read-only versus write headless run | `headless-harness-sync` |
+| Missing MCP server or connector, expected MCPs, set up an MCP by name | `expected-mcps` |
 | Git commit | `git-commit` |
 | Push code / git push | `push-code` |
 | GitHub repo permission / can't push / push vs PR | `github-repo-access` |

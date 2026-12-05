@@ -78,6 +78,10 @@ When `SKILLS_DISCOVERY_ROOT` is set and `SKILLS_INSTALL` supports linking:
 
 Ongoing drift (missing links, behind origin, stale `AGENT_RULES_SYNCED_SHA`): skill **`sync-agent-rules`**. Routine git remote awareness: **`hive-watch`** + `machine.md` stamp — not per-chat fetch.
 
+## Step 4 (headless twins) - desktop app versus CLI
+
+When the harness has a desktop app and a headless CLI (Cursor and `agent`, Antigravity and `agy`, Codex app and `codex`), do not assume the CLI shares the app's permissions. Record the CLI paths (`CURSOR_CLI`, `CURSOR_CLI_INDEX`, `CURSOR_CLI_CONFIG`) and the last sync (`HEADLESS_SYNC_STAMP`) in `harness.md`. Run skill `headless-harness-sync` to diff and align them. Do not commit `cli-config.json` or its backups: they hold the signed-in account block.
+
 ## Step 4a - Git AI stays a maintainer decision
 
 Load skill `code-provenance`. Do not install `git-ai` during bootstrap. Do not

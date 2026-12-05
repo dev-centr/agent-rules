@@ -5,14 +5,15 @@ description: >-
   cost, consult a superior agent, stronger model for testing or evaluation,
   defer to Gemini, repeatedly failed bug, prior fix still bugged, headless
   Cursor CLI, agent --list-models, agent models, agent -p --model, CURSOR_CLI,
-  cursor-agent.ps1, or Mixr versus manual model choice.
+  cursor-agent.ps1, Mixr versus manual model choice, or let the stronger
+  headless model implement and report back.
 ---
 
 # Quota-aware delegation
 
 Detail: `general/quota-aware-delegation.md`.
 
-Route **implementation** to the agent or model with the most available quota or the lowest cost. Consult a **stronger** model for diagnosis of hard or repeatedly failed problems, and again for testing and evaluation before calling the work done. Let the stronger model implement only when its explanation cannot be handed off.
+Route **implementation** to the agent or model with the most available quota or the lowest cost. Consult a **stronger** model for diagnosis of hard or repeatedly failed problems, and again for testing and evaluation before calling the work done. Let the stronger model implement only when its explanation cannot be handed off. The user prefers delegating implementation to a stronger headless model that reports back, so when the user asks for that, let it implement.
 
 This is not Mixr. Mixr is the optional automatic router in `dev-centr/harness` (`MIXR_*` in `$CODE_ROOT/harness.md`). This skill is the decision pattern for any agent, including a Grok session that drives the Cursor CLI. When Mixr already picked a model for a `dev-centr/harness` spawn, do not fight that pick for routine work. Still consult a stronger model for hard diagnosis and for evaluation when Mixr's pick is the cheaper implementer.
 
@@ -22,7 +23,7 @@ This is not skill `catchup-takeover`. That protocol is for after a quota outage,
 
 - **Implementer:** the option with more remaining quota, or the lower-cost option that can do the work. Conserve a scarce, expensive, or stronger model for diagnosis and evaluation. If remaining quota is unknown, prefer lower cost among capable options. Do not exhaust the model you still need for evaluation.
 - **Diagnoser and evaluator:** a stronger model than the implementer. Use one when the problem is hard, when earlier fixes failed or were doubted, or when implementation is about to be called done. The same stronger model should evaluate even if it also implemented.
-- **Escalate implementation** to that stronger model only when the diagnosis cannot be explained clearly enough for the cheaper implementer to apply, or when a hand-off would likely repeat a failed fix.
+- **Escalate implementation** to that stronger model only when the diagnosis cannot be explained clearly enough for the cheaper implementer to apply, or when a hand-off would likely repeat a failed fix, or when the user asks for it (see Preference).
 
 Do not hard-code model ids. Names such as Gemini 4 Neon or a fast Grok model are examples. List the slugs this session can actually run (below), then pick from that list.
 
@@ -55,9 +56,18 @@ powershell -NoProfile -File $AGENT_RULES_PATH/skills/model-style-profiles/cursor
   -Prompt "<task>"
 ```
 
-Drop `-DryRun` to run. The script adds `--trust` so the CLI does not wait on a prompt. Leave `--force` off unless you passed `-Force`. Skill `model-style-profiles` documents `-Subagent`, `-PrintBrief`, and `-NoTrust`.
+Drop `-DryRun` to run. The script adds `--trust` so the CLI does not wait on a prompt. Leave `--force` off unless you passed `-Force`. Skill `model-style-profiles` documents `-Subagent`, `-PrintBrief`, `-NoTrust`, `-PromptFile`, and `-Mode`.
 
-A headless run is `-p` / `--print` plus `--trust`, `--workspace`, and `--model`. Do not pass `--api-key` in a command you will log or paste. Do not use `agent ls` or `agent --resume` to read IDE chats (skill `cursor-session-sync`).
+A headless run is `-p` / `--print` plus `--trust`, `--workspace`, and `--model`. Pass a long or multi-line task with `-PromptFile <file>`. Add `-Mode ask` (or `plan`) for a read-only run. Whether a default-mode run can write depends on `~/.cursor/cli-config.json`, which does not follow the desktop app: skill `headless-harness-sync`. Do not pass `--api-key` in a command you will log or paste. Do not use `agent ls` or `agent --resume` to read IDE chats (skill `cursor-session-sync`).
+
+## Preference
+
+The user prefers delegating implementation to a stronger headless model (for example Gemini 4 Neon through the Cursor CLI) and having it report back. That is fine and often preferred. Its tokens bill to that harness's plan.
+
+- Implementation: default mode, prompt file, local branch, logical commits, no push, no tags.
+- Review, diagnosis, evaluation: read-only (`-Mode ask`). `ask` has no Shell, so put the diff in the prompt file.
+- Afterward, build, test, and read the diff yourself. The model's report is not the evidence.
+- Push, publish, release, and secret handling stay with you and the user's go-ahead.
 
 ## After implementation
 
@@ -69,3 +79,4 @@ Brief the stronger model to reproduce, test, and evaluate the result. Give it th
 - Skill `cursor-session-sync` — CLI sign-in
 - Skill `catchup-takeover` — routing after an outage or handoff
 - Skill `agent-bus` — doors into another harness
+- Skill `headless-harness-sync` — desktop versus headless config, modes, and the sync procedure

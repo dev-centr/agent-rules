@@ -23,4 +23,17 @@ if ($over.mode -ne "grok-summary") { throw "mode override" }
 if ($over.polarity -ne "negative-ok") { throw "override keeps profile polarity" }
 $composed = & (Join-Path $PSScriptRoot "cursor-agent.ps1") -Model grok-4.7-low -Prompt "say ""hi"" twice" -Subagent "gemini-4-neon-low::child task" -PrintBrief
 if (($composed -join "`n") -notmatch "Subagent model: gemini-4-neon-low") { throw "composed subagent block" }
+$promptPath = Join-Path ([IO.Path]::GetTempPath()) ("style-test-" + [guid]::NewGuid().ToString("N") + ".txt")
+try {
+    [IO.File]::WriteAllText($promptPath, "first line`nsecond line", (New-Object Text.UTF8Encoding($false)))
+    $fromFile = & (Join-Path $PSScriptRoot "cursor-agent.ps1") -Model grok-4.7-low -PromptFile $promptPath -PrintBrief
+    if (($fromFile -join "`n") -notmatch "second line") { throw "prompt file body" }
+    $cursorRoot = if ($env:LOCALAPPDATA) { Join-Path $env:LOCALAPPDATA "cursor-agent\versions" } else { "" }
+    if ($cursorRoot -and (Test-Path -LiteralPath $cursorRoot)) {
+        $dry = & (Join-Path $PSScriptRoot "cursor-agent.ps1") -Model grok-4.7-low -Mode ask -PromptFile $promptPath -DryRun
+        if (($dry -join "`n") -notmatch "--mode ask") { throw "mode ask flag" }
+    }
+} finally {
+    Remove-Item -LiteralPath $promptPath -ErrorAction SilentlyContinue
+}
 Write-Output "ok"

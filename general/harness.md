@@ -63,6 +63,8 @@ On Windows (`ENVIRONMENT = windows`), also run the mandatory **Windows `PATH` tr
 | `AGENT_WORKSPACE_LINK` | Optional home discoverability path (junction/symlink to `AGENT_WORKSPACE_ROOT`) |
 | `CURSOR_CLI` | Path to this machine's Cursor CLI `node.exe` for headless runs (skill `quota-aware-delegation`). Prefer the CLI build, not the `agent` / `cursor-agent` shims. |
 | `CURSOR_CLI_INDEX` | Path to the matching `index.js`. Defaults to a sibling of `CURSOR_CLI` when omitted. |
+| `CURSOR_CLI_CONFIG` | Path to the Cursor CLI's `cli-config.json`. Defaults to `~/.cursor/cli-config.json` (`CURSOR_CONFIG_DIR` overrides the folder). Secret-bearing; never commit or print (skill `headless-harness-sync`). |
+| `HEADLESS_SYNC_STAMP` | Date, app and CLI builds, and axes last synced between a desktop harness and its headless CLI, for example `2026-12-05 cursor app=3.33.23 cli=2026.12.04 permissions,mcp`. Skill `headless-harness-sync`. |
 | `PROJECT_INBOX` | *Deprecated alias* for `ACTOR_AGENTIC_UI` (`grid-forks` → `graph-grid`) |
 
 ## Token provenance

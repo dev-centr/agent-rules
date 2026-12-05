@@ -64,6 +64,8 @@ Run it by dropping `-DryRun`. The script adds `--trust` so the CLI does not wait
 
 `-NoTrust` omits `--trust`.
 
+`-PromptFile <path>` reads the task from a file (UTF-8) instead of `-Prompt`. Use it for any task longer than a line. `-Mode ask` or `-Mode plan` adds `--mode`, which makes the run read-only (`ask` also has no Shell). Omit `-Mode` for an implementation run. Whether a default-mode run can write depends on `cli-config.json` (skill `headless-harness-sync`).
+
 On Windows the script calls the newest `%LOCALAPPDATA%\cursor-agent\versions\<build>\node.exe index.js` directly. The `agent` and `cursor-agent` shims pass through `cmd.exe`, which cuts the prompt at its first line break, so a multi-line brief sent through them arrives as one line. It escapes embedded double quotes for Windows PowerShell 5.1. `-PrintBrief` with `-Prompt` prints the full composed prompt.
 
 ## agent-bus (the DevCentr harness interconnect)

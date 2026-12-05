@@ -31,6 +31,10 @@ A boundary is the CLI build where a rule starts. Later builds keep that rule unt
 
 `cursor-session-sync install` copies the program into the utilities folder and registers an OpenShell shim. It does not append an install folder to PATH.
 
+## Permissions are separate
+
+This command signs the CLI in. It does not copy the desktop app's permissions, MCP servers, or approval settings. `~/.cursor/cli-config.json` sets what a headless run may do without asking. To bring the two in line, use skill `headless-harness-sync`. That file holds the signed-in account block, so treat it as a secret.
+
 ## Chats
 
 Do not call `agent ls` or `agent --resume` to read IDE chats. Those are a different store. This command does not open, list, or resume chats.

@@ -1,0 +1,18 @@
+= 2026-12-05
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Headless harness sync
+
+* A harness's headless CLI is a separate install with its own permissions. For Cursor, `~/.cursor/cli-config.json` (`permissions.allow` and `deny` tokens, `approvalMode`, `sandbox.*`) sets what `-p` may do. The app's allowlists do not carry over.
+* Shared by the app and the CLI: `mcp.json`, `.cursor/rules`, skills, project `AGENTS.md`. Not shared: servers installed as app plugins, mode profiles, chat stores.
+* Sync procedure: name the pair and builds, read the app side without writing it (a database is read from a copy), diff, decide mirror or widen with the user's accepted risk, back up, change the fewest keys, pass secrets by reference (`${env:NAME}`, `secret-pipe`), verify with a harmless probe, record `HEADLESS_SYNC_STAMP` in `harness.md`.
+* Delegated runs: review, diagnosis, and evaluation are read-only (`--mode ask` or `plan`); implementation uses the default mode with a prompt file, on a local branch with no push; the delegating agent builds, tests, and reads the diff.
+* The user prefers delegating implementation to a stronger headless model that reports back.
+* `cursor-agent.ps1` gains `-PromptFile` and `-Mode ask|plan`.
+* As of this date the live `cursor.com/docs/cli/*` pages describe the Grok Build CLI. The `cli-config.json` schema was taken from an archived copy and the installed CLI's own file. Cells for other harnesses without a read doc page or `--help` output stay TODO.
+* Expected MCP servers are listed by name, not config, because configs do not copy across harnesses. Layers: user `catalogs/expected-mcps.kdl` (`envsafe` required; `context7`, `cloudflare`, `composio`), org `agents/expected-mcps.kdl` (`linear`, planned), project `.devcentr/expected-mcps.kdl` from `templates/expected-mcps.project.kdl` (`convex`, `vercel`, `stripe`). `catalogs/mcp-servers.kdl` keeps endpoint and command hints only.
+* Self-check: at session start, or when a needed tool is missing, compare the harness's live MCP list with the manifest by name. Set a missing server up the harness's native way. In the Cursor app prefer the plugin route, because a server added to `mcp.json` can appear twice. Secrets are not stored on disk: environment references, the envsafe MCP, and `secret-pipe`. Sign-ins bound to an account or web console become a `human-task-list` item.
+* Skill `headless-harness-sync`. Detail: `general/headless-harness-sync.md`.
+* Skill `expected-mcps`. Detail: `general/expected-mcps.md`.
