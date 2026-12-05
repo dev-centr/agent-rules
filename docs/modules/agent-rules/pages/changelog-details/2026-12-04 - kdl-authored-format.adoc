@@ -1,0 +1,10 @@
+= 2026-12-04
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== KDL is the authored node format
+
+* `general/creator.md`, `user.md`, and `AGENTS.md` endorse KDL for rules, contracts, catalogs, and settings whose reader we control.
+* SDL stays for `dub.sdl`, prohelp `help.sdl`, bootstrap profiles, file ownership, and font lock, and for a date, duration, binary value, or anonymous node.
+* Skills that own those SDL files say why they stay. A reader that gains a KDL loader is the moment to move its documents.

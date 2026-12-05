@@ -22,7 +22,7 @@ Policy: `general/font-project-lock.md`. Catalog: `catalogs/project-typefaces.sdl
 
 1. **Ask preference** — `oss`, `retail`, or `mixed` (default `mixed`). OSS: suggest catalog faces with `recommend` tags. Retail: show `foundry_url` / retail provider from catalog; **never** download or scrape retail files.
 2. **Pick roles** — ui sans, code mono, text serif, display; map to catalog `face` ids.
-3. **Write lock** — `.devcentr/fonts.sdl` at repo root (create `.devcentr/` if needed). Creating or later changing that file loads skill `config-file-ownership` and updates `.devcentr/file-ownership.sdl` in the same change.
+3. **Write lock** — `.devcentr/fonts.sdl` at repo root (create `.devcentr/` if needed). The lock stays SDL until its reader accepts KDL (`general/creator.md`). Creating or later changing that file loads skill `config-file-ownership` and updates `.devcentr/file-ownership.sdl` in the same change.
 4. **Apply per stack** (only stacks present in the repo):
 
    | Stack | OSS action |

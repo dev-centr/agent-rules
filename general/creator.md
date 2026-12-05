@@ -14,7 +14,10 @@ Do not apply these rules to third-party open-source contributions unless explici
 
 ## Architecture and data
 
-- Formally endorse **SDL (`.sdl`)** for DevCentr-owned configuration and catalogs parsed with `sdlang-d`. Prefer **KDL (`.kdl`)** for greenfield / cross-language node documents outside that stack (DUB: `kdl`). If neither fits (tool requires JSON-shaped files), use `json5` over `.json`. Do **not** adopt Extended SDL/XDL (`newsdlang`).
+- Formally endorse **KDL (`.kdl`)** for node documents we author: rules, contracts, catalogs, and settings whose reader we control. DUB package `kdl` (`dlang-supplemental/kdl-d`).
+- **SDL (`.sdl`)** is the fallback in two cases only. The reader accepts SDL and not KDL, including `dub.sdl`, prohelp `help.sdl`, bootstrap profiles, `.devcentr/file-ownership.sdl`, and `.devcentr/fonts.sdl`. Or the document needs a value KDL does not have and we actually use it: a date, a duration, a binary blob, or an anonymous node.
+- When a reader gains a KDL loader, move that reader's maintained documents. Do not convert a file whose reader still speaks only SDL.
+- JSON5 (`.json5`) when the consumer is in the JSON family. Do **not** adopt Extended SDL/XDL (`newsdlang`).
 
 ## Changelogs
 

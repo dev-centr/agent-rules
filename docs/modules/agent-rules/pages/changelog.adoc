@@ -22,6 +22,11 @@ endif::[]
 
 == 2026-12-04
 
+=== KDL is the authored node format
+
+* Node documents we author are KDL. SDL remains when the reader cannot accept KDL, or when the document needs a date, a duration, a binary value, or an anonymous node.
+* Detail: xref:changelog-details/2026-12-04 - kdl-authored-format.adoc[KDL is the authored node format].
+
 === Top inset ignores the DEMO label
 
 * The 50px at the top of an HCI Nerdz demo zone is measured from the top boundary to the live surface. The DEMO label sits inside that 50px.

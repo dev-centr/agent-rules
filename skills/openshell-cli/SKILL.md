@@ -33,6 +33,6 @@ Creating or changing `help.sdl` loads skill `config-file-ownership` and updates 
 
 ## Help file
 
-The file is SDL. The root is `command "<name>"` with `summary`, `description`, and `section` blocks for the jobs a new person does first (`start`, then the other groups). The first section is the start path from skill `new-user-text`. A service start section matches the Service Manager card: background by default, the id, the stop command, and `-listen`.
+The file is SDL because prohelp reads SDL. KDL is the default for a document whose reader accepts it (`general/creator.md`). The root is `command "<name>"` with `summary`, `description`, and `section` blocks for the jobs a new person does first (`start`, then the other groups). The first section is the start path from skill `new-user-text`. A service start section matches the Service Manager card: background by default, the id, the stop command, and `-listen`.
 
 Cite `CO-n`, `CH-n`, `CD-n`, `SM-n`, and `SH-n` in the change notes. Do not paste those standards into the tool's repository.
