@@ -5,7 +5,8 @@ description: >-
   model-style-profiles.sdl, Gemini 4 Neon prohibition, Grok summary voice,
   replace host writing-style guidelines, stock Cursor prose, spawn a subagent
   on a model, cursor-agent --model, agent -p, drive the Cursor CLI, or a
-  harness spawn should carry a per-model writing style.
+  harness spawn should carry a per-model writing style, or agent-bus submit
+  --model / --style / style-brief.
 ---
 
 # Model style profiles
@@ -62,6 +63,21 @@ powershell -NoProfile -File skills/model-style-profiles/cursor-agent.ps1 `
 Run it by dropping `-DryRun`. The script adds `--trust` so the CLI does not wait on a prompt. `--force` stays off unless `-Force` is set. Each `-Subagent` value is `slug::task`. The composed prompt tells the parent to launch those Task subagents with that slug and that child's brief.
 
 `-NoTrust` omits `--trust`.
+
+On Windows the script calls the newest `%LOCALAPPDATA%\cursor-agent\versions\<build>\node.exe index.js` directly. The `agent` and `cursor-agent` shims pass through `cmd.exe`, which cuts the prompt at its first line break, so a multi-line brief sent through them arrives as one line. It escapes embedded double quotes for Windows PowerShell 5.1. `-PrintBrief` with `-Prompt` prints the full composed prompt.
+
+## agent-bus (the DevCentr harness interconnect)
+
+`agent-bus submit` takes `--model SLUG` and `--style MODE` (`--style none` sends no brief). It reads the same catalog (lookup `AGENT_RULES_PATH`, then `CODE_ROOT` or `code`, then an embedded copy) and puts the brief ahead of `--text` on every door.
+
+- ACP doors: after `session/new` or `session/load`, agent-bus picks the matching id from the session's `models.availableModels` and calls `session/set_model`. Cursor accepts only those exact ids (for example `gemini-4-neon[context=300k,reasoning_effort=high]`), so a CLI slug such as `gemini-4-neon-high` maps to its family entry and the agent keeps that entry's effort setting.
+- CLI doors: the profile's `model_args` (Cursor: `--model {model}`) go right after the command.
+- `agent-bus style-brief --model SLUG [--style MODE]` prints the brief alone.
+
+```powershell
+agent-bus --profiles Z:\code\github.com\dev-centr\agent-bus\profiles submit --app cursor --version 3.33.23 `
+  --operation acp-session-new --model gemini-4-neon-high --cwd . --text "Write the launch post."
+```
 
 ## dev-centr/harness
 

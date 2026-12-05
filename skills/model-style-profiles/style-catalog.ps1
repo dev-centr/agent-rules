@@ -14,7 +14,7 @@ function Read-StyleCatalog {
     $profiles = @()
     $kind = ""
     $cur = $null
-    foreach ($raw in Get-Content -LiteralPath $Path) {
+    foreach ($raw in Get-Content -LiteralPath $Path -Encoding UTF8) {
         $t = $raw.Trim()
         if (-not $t -or $t.StartsWith("//")) { continue }
         if ($t.StartsWith("mode """) -and $t.Contains("{")) {

@@ -47,15 +47,39 @@ if ($Subagent.Count -gt 0) {
 }
 $composed = ($chunks -join "`n").Trim()
 
-if ($PrintBrief -and -not $DryRun -and -not $Prompt) {
+if ($PrintBrief -and -not $DryRun) {
     Write-Output $composed
     exit 0
 }
 
 if (-not $Workspace) { $Workspace = (Get-Location).Path }
-$agent = Get-Command agent -ErrorAction SilentlyContinue
-if (-not $agent) {
-    Write-Error "agent is not on PATH. Install the Cursor CLI, then run this script again."
+
+# The agent and cursor-agent commands on Windows are shims that pass through
+# cmd.exe, and cmd.exe cuts an argument at the first line break. The composed
+# prompt is several lines, so call the CLI's own node.exe and index.js.
+function Resolve-CursorCli {
+    $root = Join-Path $env:LOCALAPPDATA "cursor-agent\versions"
+    if ($env:LOCALAPPDATA -and (Test-Path -LiteralPath $root)) {
+        $dirs = Get-ChildItem -LiteralPath $root -Directory |
+            Where-Object { $_.Name -match '^\d{4}\.\d{1,2}\.\d{1,2}(-\d{2}-\d{2}-\d{2})?-[a-f0-9]+$' } |
+            Sort-Object { $p = $_.Name.Split('-')[0].Split('.'); [int]($p[0] + $p[1].PadLeft(2, '0') + $p[2].PadLeft(2, '0')) } -Descending
+        foreach ($d in $dirs) {
+            $node = Join-Path $d.FullName "node.exe"
+            $index = Join-Path $d.FullName "index.js"
+            if ((Test-Path -LiteralPath $node) -and (Test-Path -LiteralPath $index)) {
+                return @{ exe = $node; lead = @($index) }
+            }
+        }
+    }
+    $cmd = Get-Command agent -ErrorAction SilentlyContinue
+    if (-not $cmd) { $cmd = Get-Command cursor-agent -ErrorAction SilentlyContinue }
+    if ($cmd) { return @{ exe = $cmd.Source; lead = @() } }
+    return $null
+}
+
+$cli = Resolve-CursorCli
+if (-not $cli) {
+    Write-Error "The Cursor CLI was not found. Install it, then run this script again."
     exit 2
 }
 
@@ -64,11 +88,20 @@ if (-not $NoTrust) { $agentArgs += "--trust" }
 if ($Force) { $agentArgs += "--force" }
 
 if ($DryRun -or -not $Prompt) {
-    Write-Output ($agent.Source + " " + ($agentArgs -join " "))
+    Write-Output ((@($cli.exe) + $cli.lead + $agentArgs) -join " ")
     Write-Output ""
     Write-Output $composed
     exit 0
 }
 
-& $agent.Source @agentArgs $composed
+# Windows PowerShell 5.1 (and 7 in Legacy mode) does not escape embedded
+# double quotes for native commands. Escape them the way the C runtime reads them.
+$promptArg = $composed
+$legacy = $PSVersionTable.PSVersion.Major -lt 7 -or ((Get-Variable PSNativeCommandArgumentPassing -ErrorAction SilentlyContinue) -and $PSNativeCommandArgumentPassing -eq "Legacy")
+if ($legacy) {
+    $promptArg = [regex]::Replace($composed, '(\\*)"', { param($m) ($m.Groups[1].Value * 2) + '\"' })
+    if ($promptArg -match '(\\+)$') { $promptArg = $promptArg + $Matches[1] }
+}
+
+& $cli.exe @($cli.lead) @agentArgs $promptArg
 exit $LASTEXITCODE

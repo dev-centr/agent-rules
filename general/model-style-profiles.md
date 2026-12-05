@@ -40,6 +40,7 @@ This catalog does not choose the model. Routing rules choose the slug. The catal
 | Cursor desktop | An always-apply rule projected from the catalog, installed into `$LOCAL_RULES_DIR`. |
 | Cursor CLI | `skills/model-style-profiles/cursor-agent.ps1` prepends the brief. A Grok session uses that script to drive `agent`. |
 | `dev-centr/harness` | After Mixr, or after an explicit model, spawn stores the profile on the node and writes the brief into the child transcript. |
+| `dev-centr/agent-bus` | `submit --model --style` sets the model on another harness (ACP `session/set_model`, or the profile's `model_args` on a CLI door) and puts the brief ahead of the prompt. |
 
 A parent passes the child its own brief. The child does not inherit the parent's prose.
 

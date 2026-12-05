@@ -12,6 +12,8 @@ if ($grok.mode -ne "grok-summary") { throw "grok mode" }
 if ($grok.polarity -ne "positive") { throw "grok polarity" }
 $old = Resolve-StyleChoice $cat "grok-4" ""
 if ($old.profile -ne "grok") { throw "older grok profile" }
+$cg = Resolve-StyleChoice $cat "cursor-grok-4.6-high" ""
+if ($cg.profile -ne "grok") { throw "cursor-grok profile" }
 $glm = Resolve-StyleChoice $cat "z-ai/glm-5.3" ""
 if ($glm.profile -ne "glm") { throw "glm profile" }
 $other = Resolve-StyleChoice $cat "mystery-model" ""
@@ -19,4 +21,6 @@ if ($other.profile -ne "default") { throw "default profile" }
 $over = Resolve-StyleChoice $cat "gemini-4-neon-high" "grok-summary"
 if ($over.mode -ne "grok-summary") { throw "mode override" }
 if ($over.polarity -ne "negative-ok") { throw "override keeps profile polarity" }
+$composed = & (Join-Path $PSScriptRoot "cursor-agent.ps1") -Model grok-4.7-low -Prompt "say ""hi"" twice" -Subagent "gemini-4-neon-low::child task" -PrintBrief
+if (($composed -join "`n") -notmatch "Subagent model: gemini-4-neon-low") { throw "composed subagent block" }
 Write-Output "ok"

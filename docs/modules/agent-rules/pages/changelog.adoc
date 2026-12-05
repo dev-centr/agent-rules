@@ -3,7 +3,7 @@
 :page-audience: Maintainers and readers tracking functional history of this component
 :page-usage-context: Timeline index on the docs hub; detail pages under `changelog-details/` inherit this audience unless scoped narrower
 :page-orig-author: Ryan Johnson
-:page-last-author: name=Ryan Johnson; harness=Cursor; model=Grok 4.7
+:page-last-author: name=Ryan Johnson; harness=grok-bot; model=unknown
 :page-last-edited: 2026-12-05
 
 ifndef::page-context-active[]
@@ -21,6 +21,12 @@ Last updated:: {page-last-edited}
 endif::[]
 
 == 2026-12-05
+
+=== Cursor CLI driver fixes and agent-bus styling
+
+* `cursor-agent.ps1` now calls the Cursor CLI's own `node.exe` and `index.js`. Through the `agent` shim, `cmd.exe` cut the composed prompt at its first line break, so the model saw the brief's first line and no task.
+* The catalog's `grok` profile also matches the CLI's `cursor-grok-4.5` and `cursor-grok-4.6` ids, which had fallen to the default profile.
+* `agent-bus submit --model --style` and `dev-centr/harness` 0.7.1 use the same catalog. Detail: xref:changelog-details/2026-12-05 - model-style-profiles.adoc[Per-model prose profiles].
 
 === Per-model prose profiles
 

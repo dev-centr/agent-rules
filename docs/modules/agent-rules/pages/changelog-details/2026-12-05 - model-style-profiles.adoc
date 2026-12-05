@@ -11,3 +11,9 @@
 * Gemini 4 Neon is the profile that follows a prohibition. Other families get the behavior stated directly.
 * `cursor-agent.ps1` builds a Cursor CLI prompt for one model and for Task subagents on other models.
 * `dev-centr/harness` writes the same brief onto a spawned node.
+
+== Fixes after the first run
+
+* The first live run of `cursor-agent.ps1` sent only the brief's first line. The `agent` shim runs `cmd.exe /c agent.cmd`, and `cmd.exe` ends an argument at a line break. The script now starts the newest `cursor-agent\versions\<build>\node.exe index.js` itself and escapes double quotes for Windows PowerShell 5.1.
+* `cursor-grok-4.5-*` and `cursor-grok-4.6-*` start with `cursor-`, so the prefix match sent them to the default profile. The `grok` profile now has a second `match "cursor-grok"`.
+* `dev-centr/agent-bus` 0.3.0 reads this catalog for `submit --model --style`. Cursor's ACP server lists exact model ids in `session/new`; agent-bus maps a CLI slug to one of those and calls `session/set_model`.

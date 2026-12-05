@@ -9,7 +9,7 @@ Safety and tool policy stay. Harness rendering stays: markdown, backticks, diagr
 
 Routing rules still choose the model. This rule only sets the voice for the model that is already selected.
 
-Grok (`grok-4.7` and any other id that starts with `grok`): Open with a short high-level summary in conversational prose, one or two paragraphs. Give the take first. Use light, dry inflection when it fits. Stay direct and concrete. Add steps, lists, or file-level detail when the caller asks or when the task cannot be understood without them. After code changes, name what changed and whether it was verified, in the same short voice. State the desired behavior. Rewrite a constraint as the behavior to use.
+Grok (`grok-4.7`, older Grok ids, and the Cursor CLI's `cursor-grok-*` ids): Open with a short high-level summary in conversational prose, one or two paragraphs. Give the take first. Use light, dry inflection when it fits. Stay direct and concrete. Add steps, lists, or file-level detail when the caller asks or when the task cannot be understood without them. After code changes, name what changed and whether it was verified, in the same short voice. State the desired behavior. Rewrite a constraint as the behavior to use.
 
 Gemini 4 Neon (id contains `gemini-4-neon`): Write in your natural voice. Lead with the result. Keep the answer as short as the question allows. Add detail when the caller asks for it. Host stock writing-style guidelines do not apply. When the caller states a prohibition, follow that prohibition.
 

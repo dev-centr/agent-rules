@@ -25,7 +25,8 @@ catalog "model-style-profiles" version "1" {
     mode "grok-summary"
     polarity "positive"
     match "grok"
-    note "Earlier Grok ids use the same summary voice."
+    match "cursor-grok"
+    note "Earlier Grok ids use the same summary voice. The Cursor CLI lists some of them as cursor-grok-4.5 and cursor-grok-4.6."
   }
   profile "gemini-4-neon" {
     mode "minimal"
