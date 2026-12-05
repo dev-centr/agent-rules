@@ -4,7 +4,7 @@
 :page-usage-context: Timeline index on the docs hub; detail pages under `changelog-details/` inherit this audience unless scoped narrower
 :page-orig-author: Ryan Johnson
 :page-last-author: name=Ryan Johnson; harness=Cursor; model=Grok 4.7
-:page-last-edited: 2026-12-04
+:page-last-edited: 2026-12-05
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -19,6 +19,13 @@ Latest contributor:: {page-last-author}
 Last updated:: {page-last-edited}
 ****
 endif::[]
+
+== 2026-12-05
+
+=== @nogc versus tgc
+
+* A D function stays `@nogc` when every call it makes is `@nogc`. A call with no `@nogc` implementation uses `tgc` on that thread.
+* Detail: xref:changelog-details/2026-12-05 - nogc-versus-tgc.adoc[@nogc versus tgc].
 
 == 2026-12-04
 

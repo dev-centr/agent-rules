@@ -16,3 +16,7 @@ Official `dub` has **no** `publish` command. When the user asks to **publish to 
 Always **set registry categories** (1–4 taxonomy ids) as part of that skill — infer, `dubx categories`, verify JSON. Do not leave them empty for the web UI.
 
 For GitHub Actions DUB publishing, prefer organization-level `DUB_REGISTRY_USER` / `DUB_REGISTRY_PASSWORD` secrets over per-repo copies (skill `publish-to-dub` §2).
+
+## @nogc versus tgc
+
+Mark a function `@nogc` when every call it makes is `@nogc`. When Phobos or another library has no `@nogc` implementation, call it on a thread that uses `tgc`. Skill `d-nogc-tgc`. Do not paste that skill here.

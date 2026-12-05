@@ -1,0 +1,11 @@
+= 2026-12-05
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== @nogc versus tgc
+
+* A D function stays `@nogc` when every call it makes is `@nogc`.
+* A call with no `@nogc` implementation uses `tgc` on that thread. The decision function stays `@nogc`.
+* Link `import tgc.gcobj` from the root module and set `versions "Tgc_default"`.
+* Skill `d-nogc-tgc`. Detail: `general/d-nogc-tgc.md`.
