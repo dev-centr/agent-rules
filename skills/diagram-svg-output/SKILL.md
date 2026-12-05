@@ -74,7 +74,7 @@ Mermaid, PlantUML, Kroki, and Graphviz fixed renderer output is not sufficient b
 Use runtime-inline delivery by default on a site that supports JavaScript:
 
 - Generate `host` output.
-- Load it through `@dev-centr/themed-svg/runtime` with `mountThemedSvg()` or `<themed-svg>`.
+- Load it through `@devcentr/themed-svg/runtime` with `mountThemedSvg()` or `<themed-svg>`.
 - Let the runtime fetch, sanitize, and insert the SVG so host CSS variables and manual theme state can cross the former document boundary.
 - Keep same-origin fetching as the default. Cross-origin SVGs require CORS and an explicit JavaScript `trustedOrigins` allowlist; HTML alone must not widen it.
 - Sanitize every fetched SVG regardless of origin. Do not permit scripts, event handlers, external resources, unsafe CSS URLs, SMIL mutation, or nested active content.
@@ -90,7 +90,7 @@ If an existing SVG already has the required variables and only needs runtime DOM
 
 ## Standard tooling
 
-Use `@dev-centr/themed-svg` (https://github.com/dev-centr/themed-svg) for versioned manifests, structural bindings, palette injection, diagnostics, serialization, and the sanitized browser runtime. Generator-specific packages such as `@dev-centr/mermaid-svg-css-vars` are consumers/adapters; they do not define the cross-generator contract.
+Use `@devcentr/themed-svg` (https://github.com/dev-centr/themed-svg) for versioned manifests, structural bindings, palette injection, diagnostics, serialization, and the sanitized browser runtime. Generator-specific packages such as `@devcentr/mermaid-svg-css-vars` are consumers/adapters; they do not define the cross-generator contract.
 
 
 ## Mermaid CLI 12 renderer settings
@@ -120,7 +120,7 @@ Dark-mode presets may **borrow** selected light-mode colors when a region must s
 Authoring (Themed SVG `theme.json`):
 
 1. Set the dark preset value to the **same concrete color** as light for that token (schema-valid; adapters keep working).
-2. Optionally list those token ids in `borrowFromLight` (authoring hint). Component `diagrams:generate` strips this key before calling `@dev-centr/themed-svg`.
+2. Optionally list those token ids in `borrowFromLight` (authoring hint). Component `diagrams:generate` strips this key before calling `@devcentr/themed-svg`.
 
 Parent -> child dependency:
 

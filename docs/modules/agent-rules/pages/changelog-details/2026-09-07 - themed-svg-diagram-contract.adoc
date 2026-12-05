@@ -18,4 +18,4 @@ The contract requires:
 * accessible responsive SVG with preserved editable source
 * verification for contrast, clipping, overlap, and both color schemes
 
-The skill identifies https://github.com/dev-centr/themed-svg[`@dev-centr/themed-svg`] as the standard and transformer. Mermaid, PlantUML, Kroki, Graphviz, and hand-authored SVG workflows consume the contract through adapters or explicit bindings.
+The skill identifies https://github.com/dev-centr/themed-svg[`@devcentr/themed-svg`] as the standard and transformer. Mermaid, PlantUML, Kroki, Graphviz, and hand-authored SVG workflows consume the contract through adapters or explicit bindings.

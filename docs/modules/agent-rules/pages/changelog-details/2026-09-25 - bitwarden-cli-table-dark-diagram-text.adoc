@@ -30,7 +30,7 @@ Surfaces and borders already followed `color.*` tokens, but Mermaid still emitte
 
 Prior manifest bindings targeted `fill` on selectors that only declare `color`, so those rewrites never applied.
 
-Added stylesheet (and root `svg` presentation `color`) bindings for the real Mermaid properties on both manifests; regenerated adaptive/host SVGs with `@dev-centr/themed-svg` 0.2.2 + `@dev-centr/mermaid-svg-css-vars` 0.1.3. Refreshed `fixedSha256` pins to match committed `.fixed.svg` bytes.
+Added stylesheet (and root `svg` presentation `color`) bindings for the real Mermaid properties on both manifests; regenerated adaptive/host SVGs with `@devcentr/themed-svg` 0.2.2 + `@devcentr/mermaid-svg-css-vars` 0.1.3. Refreshed `fixedSha256` pins to match committed `.fixed.svg` bytes.
 
 == Generate-time WARN
 
