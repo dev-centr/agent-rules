@@ -22,6 +22,11 @@ endif::[]
 
 == 2026-12-05
 
+=== Catchup and takeover protocol
+
+* A harness taking over after a quota outage, downtime, user absence, or a handoff follows a catchup protocol: refresh rules first, inventory local state, verify sibling transcripts against repos, and hold decisions for the user.
+* Skill `catchup-takeover`. Detail: xref:changelog-details/2026-12-05 - catchup-takeover.adoc[Catchup and takeover protocol].
+
 === Conceptual order in help manuals
 
 * A help manual (CLI help, a local man page, a user guide, or a docs-site manual) introduces simpler concepts with fewer dependencies first, then builds up.

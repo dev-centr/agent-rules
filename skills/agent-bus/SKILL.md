@@ -31,3 +31,7 @@ An agent drives a harness, including the one it is in. `layer=mcp` stays on the 
 ## Self-update
 
 The pull request is the self-update. After it merges, the next resolve reads the new profile. Do not record the patched hack only in the chat.
+
+## Related
+
+After a quota outage, downtime, or handoff, skill `catchup-takeover` drives other harnesses through a supported door. Do not type into an existing desktop chat or a live state database without a yes.
