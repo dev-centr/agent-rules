@@ -15,7 +15,7 @@ Merge order: catalog `defaults` → file or inline `profile` → user sentences 
 - `site { if_auth { host "netlify" } }` applies only when they confirm login/dynamic this session.
 - Unknown tags: keep them, do not fail. Do not invent a new built-in name mid-session; extra files live beside the catalog if they asked to save one.
 
-These profiles stay classic SDL because the catalog reader and the site compiler read SDL. KDL is the default for a document whose reader accepts it (`general/creator.md`). No Extended SDL/XDL. Strings are quoted; nested blocks as in the catalog.
+These profiles stay classic SDL because the catalog reader and the site compiler read SDL. No Extended SDL/XDL. Strings are quoted; nested blocks as in the catalog.
 
 ## Skip unless
 

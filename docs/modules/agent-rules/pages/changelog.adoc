@@ -22,6 +22,12 @@ endif::[]
 
 == 2026-12-04
 
+=== Format default is house-scoped
+
+* The KDL default is no longer in portable `user.md`. It applies when an org this hive initialized adopts `general/creator.md`. Dev-Centr's `AGENTS.md` adopts it. A date or a binary value is a string.
+* The layer table names House as a missing file, not as a personal fork and not as the portable paste.
+* Detail: xref:changelog-details/2026-12-04 - house-format-gate.adoc[Format default is house-scoped].
+
 === KDL is the authored node format
 
 * Node documents we author are KDL. SDL remains when the reader cannot accept KDL, or when the document needs a date, a duration, a binary value, or an anonymous node.

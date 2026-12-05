@@ -1,0 +1,11 @@
+= 2026-12-04
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Format default is house-scoped
+
+* Portable `user.md` no longer tells every template consumer to author KDL.
+* `general/creator.md` keeps the format section behind a gate: the current repository belongs to an org this hive initialized, and that org's overlay adopts the section.
+* Dev-Centr adopts it in `AGENTS.md`. Another org adopts it by copying that line into its own overlay.
+* A date, a duration, or a binary value is a string. `(date)` and `(base64)` are type annotations, not new syntax.

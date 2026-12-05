@@ -159,8 +159,13 @@ Our filenames describe **layers** (who owns the file, what lifecycle it has). Ha
 
 | **Org**
 | `AGENTS.md` + `agents/*`
-| Org policy overriding user layer on org repos
-| Same payload as user layer; stacked **after** `user.md` in always-on slot; sometimes repo `AGENTS.md` only
+| One org. Policy for that org's repos. A satellite org has its own thin `AGENTS.md`
+| Stacked **after** `user.md` in the always-on slot; sometimes repo `AGENTS.md` only
+
+| **House**
+| No file yet. A conditional section in `general/creator.md`, adopted by an org overlay
+| Defaults for every org this hive initialized. Not the personal fork, and not the portable paste
+| Not a harness slot. The gate is in the section text. A settings view would show it only when the current repo's owner has adopted it
 
 | **Project**
 | `<repo>/AGENTS.md`

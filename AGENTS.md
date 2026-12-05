@@ -16,8 +16,9 @@
 
 | Layer | Files in this repo | When it applies |
 | --- | --- | --- |
-| Portable | `user.md` + `general/*` + your `profiles/*.md` | All coding work |
-| **Org** | **`AGENTS.md`** + `agents/*` + org `skills/*` | Any `dev-centr` org repo |
+| Portable | `user.md` + `general/*` + your `profiles/*.md` | All coding work, including someone who uses this repo as their own template |
+| **Org** | **`AGENTS.md`** + `agents/*` + org `skills/*` | Any `dev-centr` org repo. One org. A satellite org has its own thin `AGENTS.md` |
+| House | No file yet. Conditional section in `general/creator.md`, adopted per org | Orgs this hive initialized, and only where that org's overlay says so. Not the personal fork, and not the portable paste |
 | Product | `devcentr-agent-rules` (separate repo) | Dev-Centr app acting **for** the user |
 | Project | `<repo>/AGENTS.md` | That repository only |
 
@@ -64,7 +65,7 @@ Repo-local `AGENTS.md` in the active project is **additive** — read it when yo
 - **Repo About homepage:** on new project repos, set GitHub About URL to the org docs hub component page unless the repo is the org main/marketing site or a product with its own domain/subdomain (skill `bootstrap-org`).
 - **Imported homepage:** during org or project init, do not generate `{org}.github.io` or another static marketing site when a homepage on any host is being imported (Netlify, Cloudflare Pages, Vercel, a custom domain, or another Pages site). Skill `bootstrap-org`.
 - **Changelogs:** every owned project, functional changes — skill `owned-changelog`.
-- **Config:** KDL (`.kdl`) for node documents we author. SDL (`.sdl`) when the reader cannot accept KDL, or when the document needs a date, duration, binary, or anonymous node. JSON5 in the JSON family. No Extended SDL/XDL. Detail: `general/creator.md`.
+- **Config:** This org adopts the house format default in `general/creator.md`. KDL for node documents whose reader accepts it. SDL when the reader cannot accept KDL. A date, duration, or binary value is a string, optionally marked with a type annotation. JSON5 in the JSON family. No Extended SDL/XDL. Other orgs adopt the same default by copying this line into their own `{org}/agent-rules/AGENTS.md`. Portable `user.md` does not include it.
 - **Issues:** file for bugs, blockers, and external coordination — not routine owned-repo work (`owned-changelog`). When filing: skills `issue-reports` + `issues-repo-record` (when `ISSUES_REPO` set; always push; prefer `gh --attach` for media, keep `images/` as backup); never chat-only.
 - **Skills:** canonical copies under `skills/` in this repo; install per `$HARNESS` (`SKILLS_DISCOVERY_ROOT`, `SKILLS_INSTALL`) or read on demand. Inventory in `skills/CATALOG.md`. Do **not** paste skill bodies into this always-on preamble. A missing harness feature loads skill `agent-bus` and the catalog in `dev-centr/agent-bus`.
 - **Sync skills/rules on drift:** skill `sync-agent-rules` — fetch/pull this repo, repair discovery installs, refresh local overlays, stamp `AGENT_RULES_SYNCED_SHA` + `AGENT_RULES_SYNCED_LABEL` (`skills-set/*`) in `$HARNESS`. Detail: `general/rules-skills-sync.md`.
