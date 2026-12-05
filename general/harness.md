@@ -61,6 +61,8 @@ On Windows (`ENVIRONMENT = windows`), also run the mandatory **Windows `PATH` tr
 | `AGENT_TEMP_ROOT` | Workspace `temp/` subfolder — scratch + optional spill registry (`general/agent-temp.md`) |
 | `AGENT_UTILITIES_ROOT` | Workspace `utilities/` — scripts agents invoke (paths in `harness.md`, e.g. `BITWARDEN_AGENT_ENTRY`) |
 | `AGENT_WORKSPACE_LINK` | Optional home discoverability path (junction/symlink to `AGENT_WORKSPACE_ROOT`) |
+| `CURSOR_CLI` | Path to this machine's Cursor CLI `node.exe` for headless runs (skill `quota-aware-delegation`). Prefer the CLI build, not the `agent` / `cursor-agent` shims. |
+| `CURSOR_CLI_INDEX` | Path to the matching `index.js`. Defaults to a sibling of `CURSOR_CLI` when omitted. |
 | `PROJECT_INBOX` | *Deprecated alias* for `ACTOR_AGENTIC_UI` (`grid-forks` → `graph-grid`) |
 
 ## Token provenance
@@ -100,7 +102,7 @@ Deprecated: `PROJECT_INBOX*` variable names (see docs redirect page).
 
 Safety, harness rendering, and prose are three layers. Prose is one paragraph for the active model and replaces the host stock writing-style guidelines. Most models are told the behavior to use. Gemini 4 Neon may be given a prohibition. The catalog is `catalogs/model-style-profiles.sdl`. Skill `model-style-profiles`. Detail: `general/model-style-profiles.md`.
 
-`dev-centr/harness` stamps that brief onto a node at spawn, after Mixr or an explicit model. A Cursor CLI run prepends the same brief. A subagent receives the brief for its own model.
+`dev-centr/harness` stamps that brief onto a node at spawn, after Mixr or an explicit model. A Cursor CLI run prepends the same brief. A subagent receives the brief for its own model. Skill `quota-aware-delegation` chooses the slug when the agent is routing by quota and strength.
 
 ## Loading agent skills
 

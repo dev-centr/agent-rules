@@ -4,8 +4,8 @@
 :page-audience: Maintainers and adopters choosing or reviewing which skills exist
 :page-usage-context: Docs-hub reference / inventory (may be used as a lookup page). Living source of truth remains `skills/CATALOG.md` in the repo
 :page-orig-author: Ryan Johnson
-:page-last-author: name=Ryan Johnson; harness=Cursor; model=grok-4.7
-:page-last-edited: 2026-12-01
+:page-last-author: name=Ryan Johnson; harness=grok-bot; model=unknown
+:page-last-edited: 2026-12-05
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -120,6 +120,9 @@ xref:harness-neutral.adoc[Harness-neutral architecture]
 
 | `release-targets`
 | Named release sets (`common` / `desktop` / `lab` / `omnibus`); `patterns.sdl`; dated `common/2026`
+
+| `quota-aware-delegation`
+| Quota-aware delegation; consult a stronger model for diagnosis and evaluation; headless Cursor CLI; `CURSOR_CLI`
 |===
 
 == Install

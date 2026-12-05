@@ -1,0 +1,13 @@
+= 2026-12-05
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Quota-aware delegation
+
+* Implementation goes to the agent or model with the most available quota or the lowest cost.
+* A stronger model is consulted for diagnosis of hard or repeatedly failed problems, and again to test and evaluate the result before the work is called done.
+* The stronger model implements only when its explanation cannot be handed off.
+* Model ids are listed from the door in use (for the Cursor CLI, `--list-models` or `models`). They are not hard-coded in the rule.
+* On Windows, the Cursor CLI path is read from `$CODE_ROOT/harness.md` (`CURSOR_CLI`, optional `CURSOR_CLI_INDEX`) and invoked past the `cmd.exe` shims.
+* Skill `quota-aware-delegation`. Detail: `general/quota-aware-delegation.md`.

@@ -22,6 +22,11 @@ endif::[]
 
 == 2026-12-05
 
+=== Quota-aware delegation
+
+* Implementation goes to the agent or model with the most available quota or the lowest cost. A stronger model diagnoses hard or repeatedly failed problems and evaluates the result before the work is called done.
+* Skill `quota-aware-delegation`. Detail: xref:changelog-details/2026-12-05 - quota-aware-delegation.adoc[Quota-aware delegation].
+
 === Cursor CLI driver fixes and agent-bus styling
 
 * `cursor-agent.ps1` now calls the Cursor CLI's own `node.exe` and `index.js`. Through the `agent` shim, `cmd.exe` cut the composed prompt at its first line break, so the model saw the brief's first line and no task.

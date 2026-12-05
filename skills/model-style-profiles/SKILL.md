@@ -13,7 +13,7 @@ description: >-
 
 Detail: `general/model-style-profiles.md`. Catalog: `catalogs/model-style-profiles.sdl`.
 
-The catalog does not choose the model. Existing routing rules choose the slug. This skill styles that slug.
+The catalog does not choose the model. Skill `quota-aware-delegation` (or Mixr, when that harness is on) chooses the slug. This skill styles that slug.
 
 ## Layers
 

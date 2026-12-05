@@ -29,7 +29,7 @@ Match the model id in lower case. A token matches when the id starts with it, or
 
 Grok 4.7 is the live model family (`grok-4.7`, including effort suffixes such as `grok-4.7-high`). Files named `grok4` and `grok4p1` in the public xAI prompt repository are template revisions, not model ids. Older Grok ids still use the summary voice through the `grok` prefix.
 
-This catalog does not choose the model. Routing rules choose the slug. The catalog styles the slug that was chosen.
+This catalog does not choose the model. Skill `quota-aware-delegation` (or Mixr, when that harness is on) chooses the slug. The catalog styles the slug that was chosen.
 
 ## Where each layer is applied
 

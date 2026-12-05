@@ -101,6 +101,12 @@ GIT_CLOSEOUT = coordinator-batch | per-node | off
 # MIXR_SUPPRESS_MODELS =
 # MIXR_ALLOW_SUPPRESSED = explicit-only
 
+# Headless Cursor CLI (skill quota-aware-delegation). Record the CLI build's
+# node.exe and index.js, not the agent / cursor-agent cmd.exe shims (those
+# cut a multi-line prompt at the first line break).
+# CURSOR_CLI = %LOCALAPPDATA%\cursor-agent\versions\<build>\node.exe
+# CURSOR_CLI_INDEX = %LOCALAPPDATA%\cursor-agent\versions\<build>\index.js
+
 # Optional — Bitwarden CLI session persist for agents (not default; see docs bitwarden-cli-agents)
 # BITWARDEN_SESSION_PERSIST = enabled
 # BITWARDEN_AGENT_ENTRY = ensure_bw_unlocked.ps1
