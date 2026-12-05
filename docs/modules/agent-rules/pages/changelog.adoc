@@ -22,6 +22,12 @@ endif::[]
 
 == 2026-12-05
 
+=== Per-model prose profiles
+
+* Safety, harness rendering, and prose are separate layers. The prose paragraph for the active model replaces the host stock writing-style guidelines.
+* Most models are told the behavior to use. Gemini 4 Neon may be given a prohibition. Grok 4.7 uses the short summary voice.
+* Skill `model-style-profiles`. Detail: xref:changelog-details/2026-12-05 - model-style-profiles.adoc[Per-model prose profiles].
+
 === Cursor CLI sign-in boundaries
 
 * `cursor-session-sync` signs the Cursor CLI in on Windows. A boundary changes only when a CLI build changes the secret-store assumption.

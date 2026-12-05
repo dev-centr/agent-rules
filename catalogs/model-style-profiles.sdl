@@ -1,0 +1,78 @@
+// Per-model prose. Safety and harness rendering stay outside this file.
+// Authoritative catalog. dev-centr/harness embeds a fallback copy of these paragraphs.
+// Public xAI files named grok4 and grok4p1 are prompt-template revisions, not model ids.
+
+catalog "model-style-profiles" version "1" {
+  mode "grok-summary" {
+    polarity "positive"
+    prose "Open with a short high-level summary in conversational prose, one or two paragraphs. Give the take first. Use light, dry inflection when it fits. Stay direct and concrete. Add steps, lists, or file-level detail when the caller asks or when the task cannot be understood without them. After code changes, name what changed and whether it was verified, in the same short voice. This paragraph is the writing style and it stands in place of the host stock writing-style guidelines."
+  }
+  mode "minimal" {
+    polarity "negative-ok"
+    prose "Write in your natural voice. Lead with the result. Keep the answer as short as the question allows. Add detail when the caller asks for it. Host stock writing-style guidelines do not apply. When the caller states a prohibition, follow that prohibition."
+  }
+  mode "technical" {
+    polarity "positive"
+    prose "Lead with the result in complete sentences. Match the caller's tone. Keep the length proportional to the task. Use familiar words and active voice. Use bold for the few words that carry the point. Use backticks for file, function, and command names the client parses. After code changes, say what changed, why, and how it was checked. This paragraph is the writing style and it stands in place of the host stock writing-style guidelines. State the desired behavior directly. A prohibition is a weak signal for this model, so rewrite a constraint as the behavior to use."
+  }
+  profile "grok-4.7" {
+    mode "grok-summary"
+    polarity "positive"
+    match "grok-4.7"
+    note "Live Grok model family. Public prompt files named grok4 and grok4p1 are template revisions, not model ids."
+  }
+  profile "grok" {
+    mode "grok-summary"
+    polarity "positive"
+    match "grok"
+    note "Earlier Grok ids use the same summary voice."
+  }
+  profile "gemini-4-neon" {
+    mode "minimal"
+    polarity "negative-ok"
+    match "gemini-4-neon"
+    note "Follows prohibitions. Use a prohibition only for a real constraint."
+  }
+  profile "gemini" {
+    mode "technical"
+    polarity "positive"
+    match "gemini"
+    note "Gemini models other than Neon keep the positive technical voice."
+  }
+  profile "claude" {
+    mode "technical"
+    polarity "positive"
+    match "claude"
+  }
+  profile "gpt" {
+    mode "technical"
+    polarity "positive"
+    match "gpt"
+  }
+  profile "composer" {
+    mode "technical"
+    polarity "positive"
+    match "composer"
+  }
+  profile "glm" {
+    mode "technical"
+    polarity "positive"
+    match "glm"
+  }
+  profile "kimi" {
+    mode "technical"
+    polarity "positive"
+    match "kimi"
+  }
+  profile "muse" {
+    mode "technical"
+    polarity "positive"
+    match "muse"
+  }
+  profile "default" {
+    mode "technical"
+    polarity "positive"
+    match "*"
+    note "Fallback when the model id matches nothing else."
+  }
+}

@@ -96,6 +96,12 @@ Full spec: docs **Actor-model agentic UI**; UX: https://hci-nerdz.github.io/docs
 
 Deprecated: `PROJECT_INBOX*` variable names (see docs redirect page).
 
+## Model style
+
+Safety, harness rendering, and prose are three layers. Prose is one paragraph for the active model and replaces the host stock writing-style guidelines. Most models are told the behavior to use. Gemini 4 Neon may be given a prohibition. The catalog is `catalogs/model-style-profiles.sdl`. Skill `model-style-profiles`. Detail: `general/model-style-profiles.md`.
+
+`dev-centr/harness` stamps that brief onto a node at spawn, after Mixr or an explicit model. A Cursor CLI run prepends the same brief. A subagent receives the brief for its own model.
+
 ## Loading agent skills
 
 1. **Prefer discovery** when `SKILLS_DISCOVERY_ROOT` is set and skills are installed per `SKILLS_INSTALL`.

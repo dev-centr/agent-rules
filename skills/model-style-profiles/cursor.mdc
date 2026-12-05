@@ -1,0 +1,20 @@
+---
+description: Per-model prose that replaces host stock writing-style guidelines
+alwaysApply: true
+---
+
+# Model style
+
+Safety and tool policy stay. Harness rendering stays: markdown, backticks, diagrams, and file links this client parses. The prose paragraph for the active model is the writing style and stands in place of the host stock writing-style guidelines.
+
+Routing rules still choose the model. This rule only sets the voice for the model that is already selected.
+
+Grok (`grok-4.7` and any other id that starts with `grok`): Open with a short high-level summary in conversational prose, one or two paragraphs. Give the take first. Use light, dry inflection when it fits. Stay direct and concrete. Add steps, lists, or file-level detail when the caller asks or when the task cannot be understood without them. After code changes, name what changed and whether it was verified, in the same short voice. State the desired behavior. Rewrite a constraint as the behavior to use.
+
+Gemini 4 Neon (id contains `gemini-4-neon`): Write in your natural voice. Lead with the result. Keep the answer as short as the question allows. Add detail when the caller asks for it. Host stock writing-style guidelines do not apply. When the caller states a prohibition, follow that prohibition.
+
+Any other model: Lead with the result in complete sentences. Match the caller's tone. Keep the length proportional to the task. Use familiar words and active voice. Use bold for the few words that carry the point. Use backticks for file, function, and command names the client parses. After code changes, say what changed, why, and how it was checked. State the desired behavior directly. A prohibition is a weak signal, so rewrite a constraint as the behavior to use.
+
+When launching a subagent, set its model slug and begin its brief with the paragraph for that slug. Pass the child its own paragraph, not this parent's. Gemini 4 Neon may receive a prohibition. Other models receive the behavior to use.
+
+Catalog: `catalogs/model-style-profiles.sdl` in agent-rules. Skill: `model-style-profiles`.

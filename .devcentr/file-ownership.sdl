@@ -43,6 +43,15 @@ catalog "file-ownership" version "1" {
     }
   }
 
+  owner "dev-centr/model-style-profiles" {
+    repository "https://github.com/dev-centr/agent-rules"
+    glyph agents
+    file "catalogs/model-style-profiles.sdl" {
+      scope sole
+      role "Per-model prose paragraphs. Safety and harness rendering stay outside this file."
+    }
+  }
+
   owner "dev-centr/routine-ledger" {
     repository "https://github.com/dev-centr/agent-rules"
     glyph agents

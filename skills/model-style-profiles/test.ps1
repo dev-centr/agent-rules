@@ -1,0 +1,22 @@
+$ErrorActionPreference = "Stop"
+. (Join-Path $PSScriptRoot "style-catalog.ps1")
+$cat = Read-StyleCatalog
+$neon = Resolve-StyleChoice $cat "gemini-4-neon-xhigh" ""
+if ($neon.polarity -ne "negative-ok") { throw "neon polarity" }
+if ($neon.mode -ne "minimal") { throw "neon mode" }
+if ($neon.profile -ne "gemini-4-neon") { throw "neon profile" }
+if ($neon.brief -notmatch "do not apply") { throw "neon brief" }
+$grok = Resolve-StyleChoice $cat "grok-4.7-high" ""
+if ($grok.profile -ne "grok-4.7") { throw "grok 4.7 profile" }
+if ($grok.mode -ne "grok-summary") { throw "grok mode" }
+if ($grok.polarity -ne "positive") { throw "grok polarity" }
+$old = Resolve-StyleChoice $cat "grok-4" ""
+if ($old.profile -ne "grok") { throw "older grok profile" }
+$glm = Resolve-StyleChoice $cat "z-ai/glm-5.3" ""
+if ($glm.profile -ne "glm") { throw "glm profile" }
+$other = Resolve-StyleChoice $cat "mystery-model" ""
+if ($other.profile -ne "default") { throw "default profile" }
+$over = Resolve-StyleChoice $cat "gemini-4-neon-high" "grok-summary"
+if ($over.mode -ne "grok-summary") { throw "mode override" }
+if ($over.polarity -ne "negative-ok") { throw "override keeps profile polarity" }
+Write-Output "ok"

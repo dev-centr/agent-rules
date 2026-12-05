@@ -1,0 +1,13 @@
+= 2026-12-05
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Per-model prose profiles
+
+* The catalog `catalogs/model-style-profiles.sdl` holds one prose paragraph per style mode and a match table per model family.
+* Safety and tool policy stay. Harness rendering stays. The prose paragraph replaces the host stock writing-style guidelines.
+* Grok 4.7, including effort suffixes, uses the summary voice. Older Grok ids use that same voice. Public prompt files named grok4 and grok4p1 are template revisions, not model ids.
+* Gemini 4 Neon is the profile that follows a prohibition. Other families get the behavior stated directly.
+* `cursor-agent.ps1` builds a Cursor CLI prompt for one model and for Task subagents on other models.
+* `dev-centr/harness` writes the same brief onto a spawned node.
