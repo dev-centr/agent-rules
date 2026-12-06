@@ -77,5 +77,6 @@ Local path is fine for same-repo workspaces, active co-development across two ch
 
 - DUB submit/register: skill `publish-to-dub`
 - Version tags / registry refresh: skill `tag-release` (`registries.md` there)
+- Product version source: skill `version-source`
 - Org/library scaffold: skill `bootstrap-org` (load this skill when `library` / registry is in scope)
 - Product scaffold: skill `ship-app`

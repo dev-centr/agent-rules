@@ -16,7 +16,7 @@ House release matrix for owned apps and CLIs. Expand **named patterns** from ski
 
 1. Resolve the release-target pattern (`common`, `desktop`, `lab`, dated `common/2026`, …) via skill `release-targets`.
 2. Copy [workflow.yml](workflow.yml) to `.github/workflows/release.yml` (or merge the `matrix.include` into an existing workflow) so it matches that pattern’s triplets. Trigger release packaging on `v*` tags and `workflow_dispatch` only — not on routine `push` / `pull_request`. Keep a separate artifact-free `ci.yml` (lint, typecheck, unit tests, encoding guard) on pushes and PRs, with `concurrency` / `cancel-in-progress: true`.
-3. Replace the `Build` step with the compiler of the project's own language (from the org design docs; never assume pnpm/TypeScript for a library, runtime, framework or CLI) (`dub build`, `cargo build --release`, `pnpm build`, …). Stamp version from the git tag.
+3. Replace the `Build` step with the compiler of the project's own language (from the org design docs; never assume pnpm/TypeScript for a library, runtime, framework or CLI) (`dub build`, `cargo build --release`, `pnpm build`, …). On a `v*` tag, fail the job if the tag (without the leading `v`) does not equal the primary version source (skill `version-source`). After that check, stamp derived artifacts from that same value — `${GITHUB_REF_NAME#v}` is a valid shorthand only once the check has passed.
 4. Upload **per-triplet** artifacts named `app-${{ matrix.triplet }}` with **`retention-days: 1`** (release handoff). Never omit `retention-days`.
 5. On tags, a `pack` job runs `binary-tailor pack` and attaches **one** `app.bin` to the GitHub Release.
 6. Optional job: `cosmocc` APE **in addition to** native slices — never instead of native GUI/GPU builds.

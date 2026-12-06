@@ -26,7 +26,7 @@ House example of dual-axis labels + moving GitHub line tags: Valentus Theme (`2.
 - [ ] User asked to ship/tag (not implied)
 - [ ] Surfaces: git, GitHub Releases/Actions, npm, DUB, PyPI, Cargo, other
 - [ ] Schema: immutable SemVer + (+label? GitHub rolling aliases? registry ranges?)
-- [ ] VERSION / changelog / About --version agree
+- [ ] Primary version source / changelog / About `--version` agree (skill `version-source`)
 - [ ] Immutable tag vX.Y.Z pushed
 - [ ] Public label X.Y.Z+dep.N where a dep axis exists
 - [ ] GitHub rolling vX / vX.Y moved if that platform is a pin path
@@ -81,9 +81,9 @@ Prerelease (`v1.2.3-rc.1`): only when they asked for a pre. Do not use GitHub's 
 
 ## Procedure
 
-1. Read repo `AGENTS.md`, existing tags (`git tag -l "v*"`), changelog, `package.json` / `dub.sdl` / Cargo version.
+1. Read repo `AGENTS.md`, existing tags (`git tag -l "v*"`), changelog, and the primary version source (skill `version-source`): `package.json` / `Cargo.toml` / `pyproject.toml` / `VERSION` / `dub.sdl` as that skill directs.
 2. Pick the next `X.Y.Z` and, if a peer axis exists, the public label `X.Y.Z+name.N`.
-3. Stamp version files + changelog **before** the tag (match repo style). About / `--version` / CI `RELEASE_TAG` stay one truth (skill `ship-app`).
+3. Bump only the primary version source and the changelog **before** the tag (skill `version-source`). Run the repo's stamp script for derived manifests; do not hand-edit copies. About / `--version` / CI must match that source (skill `ship-app`). Release CI fails when the tag and the primary source disagree.
 4. Commit if they asked to ship (do not tag dirty trees).
 5. Annotated tag; push **that tag**:
 

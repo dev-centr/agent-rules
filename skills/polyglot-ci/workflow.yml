@@ -3,6 +3,8 @@
 # Artifact policy: general/ci-artifact-retention.md
 #   - packaging only on v* tags and workflow_dispatch (keep a separate artifact-free ci.yml on push/PR)
 #   - retention-days: 1 on release-handoff uploads
+# Version: fail the job if a v* tag does not equal the primary version source (skill version-source).
+# After that check, ${GITHUB_REF_NAME#v} may name artifacts; do not treat the tag as a second source of truth.
 # Also copy dependabot.yml (this folder) to .github/dependabot.yml.
 name: Release matrix
 

@@ -120,7 +120,9 @@ Then go straight to **§5 Categories** — do not stop at `status`.
 
 ## 4. Versions
 
-New versions appear when **SemVer tags** (`v1.2.3`) are pushed. The registry polls ~twice an hour. Queue an immediate refresh:
+The DUB registry versions a package from **SemVer tags** (`v1.2.3`), not from a `version` field in `dub.json` / `dub.sdl`. The product version still follows skill `version-source`: keep a root `VERSION` file as the source of truth, have D code string-import it, and make the release tag match it. Do not hard-code the version in D source.
+
+New versions appear when those tags are pushed. The registry polls ~twice an hour. Queue an immediate refresh:
 
 ```powershell
 dubx update -n <pkg>

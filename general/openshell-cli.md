@@ -10,7 +10,7 @@ A CLI we build uses the OpenShellOrg standards and the prohelp library. Do not h
 | More than one process | [Service Manager](https://docs.opensh.org/open-shell-org/standard-service-manager/) (`SM-n`). Pointer: `general/service-manager.md`. |
 | How the command gets on `PATH` | [CLI Shims](https://docs.opensh.org/open-shell-org/standard-cli-shims/) (`SH-n`). Pointer: `general/cli-shims.md`. |
 
-Skill: `openshell-cli`. Order the topics in `help.sdl` in conceptual order (skill `conceptual-order-help`): simpler concepts with fewer dependencies first.
+Skill: `openshell-cli`. Order the topics in `help.sdl` in conceptual order (skill `conceptual-order-help`): simpler concepts with fewer dependencies first. The command's `--version` output comes from the project's version source (skill `version-source`; detail `general/version-source.md`), not a handwritten string.
 
 Libraries:
 

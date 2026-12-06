@@ -29,6 +29,8 @@ Read the page that matches the change:
 
 `help.sdl` is the only copy of the help. A string in `main` that repeats it is a bug.
 
+The command's `--version` / `-V` output is read from the project's version source at build time. Do not hard-code a version string in the CLI. Skill `version-source`.
+
 Creating or changing `help.sdl` loads skill `config-file-ownership` and updates `.devcentr/file-ownership.sdl` in the same change.
 
 ## Help file
