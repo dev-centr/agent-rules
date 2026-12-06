@@ -1,0 +1,10 @@
+= 2026-12-06
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Org-umbrella names the owned-orgs set
+
+* **Org-umbrella** is the set of GitHub organizations this hive owns. It is not the personal overlay `AMDphreak/agent-rules`.
+* Added `general/org-umbrella.md` with the current roster, sourced from `{org}/agent-rules` wrappers on the desktop and from organizations this repository already names. The roster is marked as changing.
+* The term is a trigger on skill `bootstrap-org` (`skills/CATALOG.md` and the Antora skills catalog). One-liners were added to `user.md`, `general/creator.md`, and `AGENTS.md`.

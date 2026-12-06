@@ -22,6 +22,11 @@ endif::[]
 
 == 2026-12-06
 
+=== Org-umbrella
+
+* **Org-umbrella** means the set of GitHub organizations this hive owns, not the personal overlay `AMDphreak/agent-rules`. The roster lives in `general/org-umbrella.md`. Skill `bootstrap-org` lists the term as a trigger.
+* Detail: xref:changelog-details/2026-12-06 - org-umbrella.adoc[Org-umbrella names the owned-orgs set].
+
 === agent-rules is always pushed
 
 * Owned `agent-rules` repos are committed and pushed in the same run, without asking. A dirty tree or unpushed commits found at session start or end of run get the same close-out, after the supply-chain guard if origin has moved.

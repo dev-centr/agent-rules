@@ -64,6 +64,7 @@ Repo-local `AGENTS.md` in the active project is **additive** — read it when yo
 - **Public web crawlability:** skill `web-crawlability` — content routes return meaningful no-JavaScript HTML; generate and maintain `/sitemap.xml` + `/robots.txt`; state each page with Schema.org JSON-LD; feeds supplement rather than replace HTML. Detail: `general/web-crawlability.md`.
 - **Internet Architecture / Reliability:** systems content in `general-knowledge`; portal peer nav in `dev-centr/docs`. HCI *Labels versus wires* / *Host-held history* are symptom ↔ diagnosis faces; connectome-fs is substrate. Provider search + mirror backups: encyclopedia page under Internet Architecture.
 - **Public README chrome:** skill `public-readme`; hub link **Explore the docs »** → org docs.
+- **Org-umbrella:** the set of all GitHub orgs this hive owns, not the personal `AMDphreak/agent-rules` overlay. Roster: `general/org-umbrella.md`. Skill `bootstrap-org`.
 - **Repo About homepage:** on new project repos, set GitHub About URL to the org docs hub component page unless the repo is the org main/marketing site or a product with its own domain/subdomain (skill `bootstrap-org`).
 - **Imported homepage:** during org or project init, do not generate `{org}.github.io` or another static marketing site when a homepage on any host is being imported (Netlify, Cloudflare Pages, Vercel, a custom domain, or another Pages site). Skill `bootstrap-org`.
 - **Changelogs:** every owned project, functional changes — skill `owned-changelog`.

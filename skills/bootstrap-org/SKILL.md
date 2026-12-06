@@ -15,9 +15,14 @@ description: >-
   product-org, nonprofit, web-app, library, cli, desktop, docs-hub, forks-org.
   Also when initting org secrets for a D org, DUB_REGISTRY_USER,
   DUB_REGISTRY_PASSWORD, or organization-level Actions secrets for DUB.
+  Also when the user says org-umbrella, owned orgs list, or orgs this hive owns.
 ---
 
 # Bootstrap a new organization
+
+## Org-umbrella
+
+**Org-umbrella** is the set of GitHub organizations this hive owns, not the personal overlay `AMDphreak/agent-rules`. The roster lives in `general/org-umbrella.md`. Use that list when a task is scoped to the org-umbrella.
 
 **Fast path** for GitHub (or peer forge) **identity + public surface**. It is not a substitute for Business Bootstrap literature (email, vault, chat, funding, IaC). Hand those areas off when this session reaches them.
 
