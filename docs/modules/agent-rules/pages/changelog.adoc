@@ -22,6 +22,13 @@ endif::[]
 
 == 2026-12-06
 
+=== agent-rules is always pushed
+
+* Owned `agent-rules` repos are committed and pushed in the same run, without asking. A dirty tree or unpushed commits found at session start or end of run get the same close-out, after the supply-chain guard if origin has moved.
+* The previous local-first wording led with "do not push unless asked," and skill `git-commit` ended with that line, so an agent could miss the always-push exception and leave agent-rules unpushed.
+* Wired through `AGENTS.md`, `user.md`, `general/end-of-run.md`, `general/always-push-repos.md`, `general/global.md`, and skills `always-push-repos`, `git-commit`, `push-code`, and `record-rule`.
+* Detail: xref:changelog-details/2026-12-06 - agent-rules-always-push.adoc[agent-rules is always pushed].
+
 === Org-level DUB Actions secrets
 
 * DUB publishing credentials (`DUB_REGISTRY_USER` / `DUB_REGISTRY_PASSWORD`) are organization-level GitHub Actions secrets, initialized once per org from Bitwarden. Do not set them per repo when the org can store org secrets.

@@ -1,19 +1,24 @@
 # End of agent run — local-first commit
 
 <!---
-Standing authorization for agents: close out dirty trees with local commits before finishing a turn that changed owned code. Do not push unless the user asked to push or deploy, or the repo is always-push.
+Standing authorization for agents: close out dirty trees with local commits before finishing a turn that changed owned code. Always-push repos (especially owned agent-rules) are also pushed in the same run, without asking. Every other repo is pushed only when the user asked to push or deploy.
 Detail for user.md one-liner + skills `git-commit` / `push-code`.
 --->
 
 ## Rule
 
-When an agent run **changes files** in one or more git repos, **or** finds a dirty **always-push** repo it touched (including edits already in the working tree), **before ending the run** (final user-facing reply):
+When an agent run **changes files** in one or more git repos, **or** finds a dirty or unpushed **always-push** repo (including at session start, and including edits this run did not create), close it out **before ending the run** (final user-facing reply):
 
-1. In each affected repo, run local tests/builds that fit the change, then split the dirty tree into **logical commits** on a feature branch (skill `git-commit` / `push-code` commit steps).
-2. **Stop without pushing** unless the user explicitly asked to push, deploy, open a PR, or otherwise publish the work — or the repo is **always-push** (marker `.agent-push-policy.json5`, catalog `$CODE_ROOT/always-push-repos.json5`, or an owned clone named `agent-rules`; skill `always-push-repos`). Always-push repos are committed **and** pushed at end of run so every machine stays in sync.
-3. In the final reply, report the repo, branch, and commit hash (and any worktree path) so the user can review and ask for a push later.
+1. In each affected repo, run local tests/builds that fit the change, then split the dirty tree into **logical commits** (skill `git-commit` / `push-code` commit steps).
+2. **Always-push repos** (owned `agent-rules`, marker `.agent-push-policy.json5`, or catalog `$CODE_ROOT/always-push-repos.json5`; skill `always-push-repos`): commit **and** push in the same run so every machine stays in sync. Run skill `rules-supply-chain-guard` before applying a remote update. Do not ask for approval. The only exceptions are an explicit "don't push" for this run, or work that is visibly half-finished or broken — then report what is missing and leave it unpushed.
+3. **Every other repo:** stop without pushing unless the user explicitly asked to push, deploy, open a PR, or otherwise publish the work.
+4. In the final reply, report the repo, branch, and commit hash (and any worktree path). For always-push repos, also report the remote SHA.
 
-This is **standing user authorization to commit locally**. It is **not** authorization to push, except for always-push repos, which are committed and pushed in the same close-out. Do not wait for a separate “commit” message at the end of a productive run — but do wait for an explicit push or deploy request before `git push` on every other repo. Do not leave an always-push working tree dirty.
+This is **standing user authorization to commit locally**, and for always-push repos it is also standing authorization to push. Do not wait for a separate “commit” or “push” message for those repos. Do not leave an always-push working tree dirty or ahead of origin.
+
+## Session start and end of run — agent-rules check
+
+At **session start**, and again at **end of run**, inspect each owned `agent-rules` checkout (`$CODE_ROOT/<host>/<owner>/agent-rules`, excluding `.forks`, `.worktrees`, and `.clones`): `git fetch`, then `git status -sb`. If incoming commits exist, run skill `rules-supply-chain-guard` before rebasing or applying them. If the tree is dirty or the branch is ahead of origin, close it out now under the always-push rule above. Do not ask.
 
 ## Do not auto-push on a timer
 

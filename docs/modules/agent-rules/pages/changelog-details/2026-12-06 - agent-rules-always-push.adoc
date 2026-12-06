@@ -1,0 +1,12 @@
+= 2026-12-06
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== agent-rules is always pushed
+
+* Owned `agent-rules` repos must stay in sync across machines. Any change (rules, skills, catalogs, or other files) is committed and pushed in the same run. Do not ask for approval.
+* At session start and at end of run, each owned checkout is fetched and checked. A dirty tree or a branch ahead of origin is closed out now. Incoming commits go through skill `rules-supply-chain-guard` first.
+* The only exceptions are an explicit "don't push" for this run, or work that is visibly half-finished or broken — then report what is missing and leave it unpushed.
+* The conflict was wording: local-first close-out led with "do not push unless asked," and skill `git-commit` ended with that line, so an agent could treat a missing push request as overriding the always-push marker.
+* Skill `always-push-repos`. Detail: `general/always-push-repos.md`.

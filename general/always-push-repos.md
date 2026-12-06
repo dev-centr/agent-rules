@@ -8,9 +8,11 @@ Skill: always-push-repos.
 
 ## Precedence
 
-Default close-out is **local-first** (`general/end-of-run.md`): commit locally and push only when the user asks.
+Owned **`agent-rules`** repos must stay in sync across machines. Any change to one — rules, skills, catalogs, or other files — is committed and pushed in the **same run**. Do not ask for approval. That also applies to a dirty tree or unpushed commits found at session start or at end of run. Run skill `rules-supply-chain-guard` before applying a remote update. The only exceptions are an explicit "don't push" for this run, or work that is visibly half-finished or broken — then report what is missing and leave it unpushed.
 
-**Exception:** if the repo has an always-push marker, or is listed in the machine-local catalog, the agent **commits and pushes** at end of run (skill `push-code`, including `github-repo-access` routing). Guest-repo, fork, and protected-branch gates still apply — always-push is not permission to force-push or to push a third-party upstream.
+The same always-push close-out applies to any other repo that has an always-push marker or is listed in the machine-local catalog (skill `push-code`, including `github-repo-access` routing). Guest-repo, fork, and protected-branch gates still apply — always-push is not permission to force-push or to push a third-party upstream.
+
+Default close-out for every other repo is **local-first** (`general/end-of-run.md`): commit locally and push only when the user asks.
 
 ## Repo marker (committed, canonical name)
 
@@ -49,11 +51,12 @@ When adding a new owned `agent-rules` overlay or the canonical `dev-centr/agent-
 
 ## End-of-run behavior
 
-If the repo is always-push (marker or catalog, including the name heuristic):
+If the repo is always-push (owned `agent-rules`, a marker, or the catalog, including the name heuristic):
 
-1. Commit locally as usual (`git-commit` / `push-code` commit steps). If the working tree is dirty, commit those edits even when this run did not create them. Do not leave the tree uncommitted.
-2. **Push** unless the user said not to push, the tree has secrets, or `github-repo-access` routes around a direct push (then follow that route: feature branch + PR, or fork PR). Report the remote result. Do not leave the branch unpushed.
-3. In a parallel wave, workers still commit only; the **coordinator** pushes always-push repos after the wave (`general/parallel-git-closeout.md`).
+1. At session start and at end of run, `git fetch` and check `git status -sb`. If incoming commits exist, run skill `rules-supply-chain-guard` before applying them.
+2. Commit locally as usual (`git-commit` / `push-code` commit steps). If the working tree is dirty, commit those edits even when this run did not create them, provided the work is coherent. Do not leave a coherent tree uncommitted.
+3. **Push** in the same run. Do not ask for approval. Do not push if the user said not to for this run, the tree has secrets, or the work is visibly half-finished or broken (then report what is missing). If `github-repo-access` routes around a direct push, follow that route (feature branch + PR, or fork PR). Report the remote result. Do not leave a coherent branch unpushed.
+4. In a parallel wave, workers still commit only; the **coordinator** pushes always-push repos after the wave (`general/parallel-git-closeout.md`).
 
 ## Related
 

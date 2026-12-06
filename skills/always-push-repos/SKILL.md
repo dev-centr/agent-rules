@@ -3,8 +3,9 @@ name: always-push-repos
 description: >-
   Use when end-of-run close-out, local-first vs always-push, .agent-push-policy.json5,
   always-push-repos.json5, agent-rules must stay in sync across machines, register
-  always-push repos, push policy marker, inspect a repo named agent-rules, or
-  bootstrap the machine-local always-push catalog.
+  always-push repos, push policy marker, inspect a repo named agent-rules,
+  session start dirty or ahead agent-rules checkout, or bootstrap the
+  machine-local always-push catalog.
 ---
 
 # Always-push repos
@@ -13,9 +14,9 @@ Load this skill when deciding whether end-of-run close-out may stay local, or mu
 
 ## Precedence
 
-1. Default is **local-first** (`general/end-of-run.md`): commit locally; push only when the user asks.
-2. If the repo has `.agent-push-policy.json5` with `policy: "always-push"`, **or** is in `$CODE_ROOT/always-push-repos.json5`, **or** is an owned clone named `agent-rules` (name heuristic below), **commit and push** at end of run.
-3. Push still goes through skill `push-code` and `github-repo-access`. Guest-repo, fork, and protected-branch gates still apply. Never force-push to `main`/`master`. Honor “don’t push” if the user said that for this run.
+1. Owned **`agent-rules`** repos, and any repo with `.agent-push-policy.json5` `policy: "always-push"` or an entry in `$CODE_ROOT/always-push-repos.json5` (name heuristic below), are **committed and pushed in the same run**. Do not ask for approval. That includes a dirty tree or unpushed commits found at session start or at end of run. Run skill `rules-supply-chain-guard` before applying a remote update.
+2. Default for every other repo is **local-first** (`general/end-of-run.md`): commit locally; push only when the user asks.
+3. Push still goes through skill `push-code` and `github-repo-access`. Guest-repo, fork, and protected-branch gates still apply. Never force-push to `main`/`master`. Honor “don’t push” if the user said that for this run, and do not push work that is visibly half-finished or broken — report what is missing instead.
 
 ## Marker (one canonical filename)
 
@@ -48,7 +49,9 @@ If the catalog is missing, scan `$CODE_ROOT/<host>/*/agent-rules` as above, insp
 
 ## End-of-run
 
-For an always-push repo: logical commits, then skill `push-code` (route-aware). Commit a dirty working tree even when this run did not create the edits, then push. Do not leave the repo uncommitted or unpushed. Report the remote branch and hash. In a parallel wave, workers commit only; the coordinator pushes always-push repos after the wave (`general/parallel-git-closeout.md`).
+At session start and at end of run, `git fetch` each owned `agent-rules` checkout and check `git status -sb`. If incoming commits exist, run the supply-chain guard before applying them. If the tree is dirty or the branch is ahead of origin, close it out now.
+
+For an always-push repo: logical commits, then skill `push-code` (route-aware). Commit a coherent dirty working tree even when this run did not create the edits, then push. Do not ask. Do not leave a coherent repo uncommitted or unpushed. Report the remote branch and hash. In a parallel wave, workers commit only; the coordinator pushes always-push repos after the wave (`general/parallel-git-closeout.md`).
 
 ## Related
 

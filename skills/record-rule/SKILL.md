@@ -34,7 +34,7 @@ Pick the narrowest scope. If unclear, ask.
 2. **Determine scope.** Portable, org, project, harness-local, workstation, or harness config?
 3. **Write the file(s).** Never put machine paths in forkable templates.
 4. **Cross-post when useful.** Portable detail + harness-local summary in `$LOCAL_RULES_DIR` when the harness supports it.
-5. **Commit and push** if the user has been committing in this session.
+5. **Commit and push.** Edits in an owned `agent-rules` repo (this is where portable and org rules live) are always committed and pushed in this run (skill `always-push-repos`), after skill `rules-supply-chain-guard` if origin has moved. Do not ask for approval. For other always-push repos, do the same. For every other repo, commit and push if the user has been committing in this session.
 
 Saving a **prompt, report, analysis, or migration note** (historical context, not a rule) is a different job: file it in `changelog-details/history/` per skill `owned-changelog` (*History artifacts*) - never loose in the repo root.
 
