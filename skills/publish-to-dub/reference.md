@@ -50,7 +50,25 @@ Package name defaults from `dub.sdl` / `dub.json`. URL defaults from `git remote
 
 Install binaries: `%LOCALAPPDATA%\Programs\dlang-supplemental\dubx` and `...\dub-publish`.
 
-CI: reusable workflow `dlang-supplemental/dub-publish/.github/workflows/register-package.yml` + secrets `DUB_REGISTRY_USER` / `DUB_REGISTRY_PASSWORD`.
+## Init org secrets (CI)
+
+Reusable workflow: `dlang-supplemental/dub-publish/.github/workflows/register-package.yml`.
+
+Workflows read `${{ secrets.DUB_REGISTRY_USER }}` and `${{ secrets.DUB_REGISTRY_PASSWORD }}`. Those names are **organization-level** Actions secrets. Org secrets resolve under the same `secrets.*` expressions; do not add per-repo copies when the owner is an organization that can store org secrets.
+
+Init once per org (skill `publish-to-dub` § Init org secrets; pipe rules in skill `secret-pipe`):
+
+1. `gh secret list --org <org>` — create a name only when it is missing.
+2. Pipe from Bitwarden, never echo:
+
+   ```powershell
+   bw get username <item> | gh secret set DUB_REGISTRY_USER --org <org> --visibility all
+   bw get password <item> | gh secret set DUB_REGISTRY_PASSWORD --org <org> --visibility all
+   ```
+
+   Prefer `--visibility all`. If selected visibility is required, use `--visibility selected --repos repo1,repo2`.
+3. Per-repo (`-R owner/repo`) only when org secrets are impossible (personal-account repo, or the org plan blocks it — GitHub Free private repos cannot read organization secrets). Flag that case. A missing `admin:org` grant is not a reason to fall back to per-repo secrets.
+4. If a repo already has the same names at repo level and the org now has them too, the repo secrets shadow the org ones. Offer to delete the repo copies (`gh secret delete NAME -R owner/repo`).
 
 ## Categories — always populate and POST
 

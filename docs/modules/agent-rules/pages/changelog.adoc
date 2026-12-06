@@ -4,7 +4,7 @@
 :page-usage-context: Timeline index on the docs hub; detail pages under `changelog-details/` inherit this audience unless scoped narrower
 :page-orig-author: Ryan Johnson
 :page-last-author: name=Ryan Johnson; harness=grok-bot; model=unknown
-:page-last-edited: 2026-12-05
+:page-last-edited: 2026-12-06
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -19,6 +19,14 @@ Latest contributor:: {page-last-author}
 Last updated:: {page-last-edited}
 ****
 endif::[]
+
+== 2026-12-06
+
+=== Org-level DUB Actions secrets
+
+* DUB publishing credentials (`DUB_REGISTRY_USER` / `DUB_REGISTRY_PASSWORD`) are organization-level GitHub Actions secrets, initialized once per org from Bitwarden. Do not set them per repo when the org can store org secrets.
+* Skill `publish-to-dub` (§ Init org secrets). Skill `secret-pipe` uses the same org-first rule for CI publishing secrets. Skill `bootstrap-org` inits the DUB org secrets for a D org.
+* Detail: xref:changelog-details/2026-12-06 - dub-org-secrets.adoc[Org-level DUB Actions secrets].
 
 == 2026-12-05
 

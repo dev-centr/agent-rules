@@ -13,6 +13,8 @@ description: >-
   imported. Repo About homepage, GitHub About URL, docs hub component URL.
   Named SDL profiles: oss-collective,
   product-org, nonprofit, web-app, library, cli, desktop, docs-hub, forks-org.
+  Also when initting org secrets for a D org, DUB_REGISTRY_USER,
+  DUB_REGISTRY_PASSWORD, or organization-level Actions secrets for DUB.
 ---
 
 # Bootstrap a new organization
@@ -96,6 +98,7 @@ Org bootstrap (kind org):
 - [ ] 2 Logo + 256px avatar asset
 - [ ] 3 Public .github profile
 - [ ] 3a Agent-rules overlay (house workflow - pointer repo, not a submodule)
+- [ ] 3b Org CI secrets (D orgs: init DUB_REGISTRY_USER / DUB_REGISTRY_PASSWORD once at the org; skill `publish-to-dub`)
 - [ ] 4 Public website
 - [ ] 5 Docs hub (one per org)
 - [ ] 6 News vs blog (split)
@@ -164,6 +167,12 @@ pwsh $CODE_ROOT/github.com/dev-centr/agent-rules/scripts/setup-org-agent-rules-w
 ```
 
 That creates `{org}/agent-rules` (pointer README + overlay `AGENTS.md` only) and writes `{org}/.github/AGENT-RULES.md`. Org-only text stays in the wrapper - including org settings such as `PROJECT_MANAGEMENT` + `PROJECT_MANAGEMENT_URL` (team-task tool; ask during intake, default `github-projects`; skill `human-task-list`) and `DOCS_TEMPLATE` (the docs template chosen at intake; suggested default `https://github.com/dev-centr/agent-rules/blob/main/templates/docs-default.md`). Pass `-DocsTemplateUrl` when they chose a different template. The script never overwrites an existing wrapper `README.md`, overlay `AGENTS.md`, or `.github/AGENT-RULES.md`: it creates missing files and only appends missing sections (e.g. `## Org settings`, `## Docs template`), printing what it skipped. Shared changes: PR `dev-centr/agent-rules`. Details: [reference.md](reference.md).
+
+### 3b. Org CI secrets (D orgs)
+
+When the org's primary language is D, or this session includes publishing to code.dlang.org, init the GitHub organization Actions secrets `DUB_REGISTRY_USER` and `DUB_REGISTRY_PASSWORD` once (skill `publish-to-dub`, § Init org secrets; pipe rules in skill `secret-pipe`).
+
+Check `gh secret list --org {org}` first and create a name only when it is missing. Do not add these secrets per repo when the org can store org secrets. Workflows keep `${{ secrets.DUB_REGISTRY_USER }}` / `${{ secrets.DUB_REGISTRY_PASSWORD }}`.
 
 ### 4. Public website
 
@@ -238,7 +247,7 @@ When inbound mail for a local user claims to be from an address we control, and 
 
 ## Done when
 
-**Org.** About filled; avatar asset exists (uploaded or waiting); public `.github` + `profile/README.md` render (`?view_as=public`); house `{org}/agent-rules` overlay exists **or** was skipped as out of workflow; `DOCS_TEMPLATE` is recorded in that overlay and in `{org}/.github/AGENT-RULES.md` when the overlay was created; the public site is the imported homepage **or** a generated static site, never both; session-scoped docs exist or were skipped; news/blog not conflated; deeper ops linked, not silently skipped.
+**Org.** About filled; avatar asset exists (uploaded or waiting); public `.github` + `profile/README.md` render (`?view_as=public`); house `{org}/agent-rules` overlay exists **or** was skipped as out of workflow; `DOCS_TEMPLATE` is recorded in that overlay and in `{org}/.github/AGENT-RULES.md` when the overlay was created; the public site is the imported homepage **or** a generated static site, never both; for a D org, `DUB_REGISTRY_USER` / `DUB_REGISTRY_PASSWORD` exist as org secrets or were flagged as impossible (skill `publish-to-dub`); session-scoped docs exist or were skipped; news/blog not conflated; deeper ops linked, not silently skipped.
 
 **Project.** Repo About filled; scaffold matches the loaded profile; repo essentials (encoding-guard caller, monthly grouped `dependabot.yml` for github-actions) committed; Product Essentials Band A for that type is started (not deferred as polish); docs contribute to the org hub **or** were skipped; optional marketing site uses SolidStart static + solid-ui unless the profile overrode it.
 

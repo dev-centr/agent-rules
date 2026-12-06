@@ -33,6 +33,7 @@ These profiles stay classic SDL because the catalog reader and the site compiler
 | Blog route | Essays that are not news |
 | Workflow templates in `.github` | They will publish org starter workflows |
 | Agent-rules overlay (`{org}/agent-rules`) | House-owned org this hive is initializing (not a third-party org) |
+| DUB org Actions secrets (`DUB_REGISTRY_USER` / `DUB_REGISTRY_PASSWORD`) | Org primary language is D, or this session publishes to code.dlang.org |
 | Legal entity / bank / Workspace | They asked this session |
 
 ## `gh` snippets
@@ -156,6 +157,7 @@ Tracking hostnames (`links`, not `click` unless making a privacy claim); do not 
 11. Forks-org over-sync: prefer `.clones` + selective rebrand over mirroring every upstream repo live.
 12. Registry identity (npm, DUB, …) does not follow GitHub transfer until package metadata is updated.
 13. **github.io beside an imported homepage.** A Netlify, Pages, or custom-domain site that arrived with the project is already the homepage. Creating `{org}.github.io` duplicates it.
+14. **Per-repo `DUB_REGISTRY_*` secrets** when the org can store org secrets. Init once at the org (skill `publish-to-dub`, § Init org secrets).
 
 ## Hand-off (do not duplicate)
 

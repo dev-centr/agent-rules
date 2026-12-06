@@ -69,7 +69,7 @@ Local path is fine for same-repo workspaces, active co-development across two ch
 
 | Choice | Do |
 | --- | --- |
-| **Publish** | Finish package metadata + README install line; hand off to the ecosystem publish path (`publish-to-dub` for D; `tag-release` + registry notes for others). Do not invent credentials. |
+| **Publish** | Finish package metadata + README install line; hand off to the ecosystem publish path (`publish-to-dub` for D; `tag-release` + registry notes for others). Do not invent credentials. For D, CI publishing secrets are org-level (skill `publish-to-dub` § Init org secrets) — do not create per-repo `DUB_REGISTRY_*` secrets when the owner is an organization that can store org secrets. |
 | **Local disk** | Wire the path dependency correctly for the package manager; note in chat that they can publish later and switch to a version range. |
 | **Already published** | Prefer the registry version/range unless they insist on a path override for local edits. |
 

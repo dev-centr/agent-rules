@@ -6,8 +6,9 @@ description: >-
   dubx categories, dub-publish, README.md for code.dlang.org, DUB readme,
   or asks to publish to the DUB registry.
   Also when setting GitHub Actions DUB credentials, DUB_REGISTRY_USER,
-  DUB_REGISTRY_PASSWORD, or organization-level Actions secrets for DUB
-  publishing. Official dub has no publish command.
+  DUB_REGISTRY_PASSWORD, init org secrets, organization-level Actions
+  secrets for DUB publishing, or gh secret set --org for those names.
+  Official dub has no publish command.
 ---
 # Publish to DUB (code.dlang.org)
 
@@ -29,6 +30,7 @@ Prefer `dubx <verb>` when `dubx` is on `PATH`. Same verbs work as `dub-publish <
 - [ ] Root `README.md` (registry reads this path only; AsciiDoc is not rendered)
 - [ ] dubx and/or dub-publish on PATH
 - [ ] Credentials saved (never -p)
+- [ ] Org Actions secrets `DUB_REGISTRY_USER` / `DUB_REGISTRY_PASSWORD` present (init if missing; per-repo only when org secrets are impossible)
 - [ ] Dry-run register
 - [ ] Register (idempotent)
 - [ ] status -n <pkg>
@@ -70,11 +72,35 @@ Set-Content -Path (Join-Path $dir "password.incoming") -Value "<password>"
 dubx login --user <name> --save-credentials
 ```
 
-`--save-credentials` verifies, writes DPAPI `credentials.v1`, **deletes** `password.incoming`. Later commands reuse the store (no password flags). CI uses `DUB_REGISTRY_USER` / `DUB_REGISTRY_PASSWORD` Actions secrets — not the local store.
-
-When an organization publishes more than one DUB package, prefer **organization-level** GitHub Actions secrets for those two names over duplicating them as per-repo secrets. code.dlang.org does not currently offer org-scoped tokens or credentials, so using a maintainer's registry credentials at the organization level is reasonable for now; it also makes swapping to a dedicated org publisher account (or future DUB org credentials) a single-place update.
+`--save-credentials` verifies, writes DPAPI `credentials.v1`, **deletes** `password.incoming`. Later commands reuse the store (no password flags). CI uses `DUB_REGISTRY_USER` / `DUB_REGISTRY_PASSWORD` Actions secrets — not the local store. Init those as **organization-level** secrets (§ Init org secrets below). Skill `secret-pipe` covers the pipe and no-echo rules.
 
 If the user pasted a password in chat, write the drop file; do not put it on the command line.
+
+### Init org secrets
+
+`DUB_REGISTRY_USER` and `DUB_REGISTRY_PASSWORD` are GitHub **organization-level** Actions secrets, sourced from Bitwarden. Do **not** create per-repo copies when the package lives in a GitHub organization that can store org secrets — including when the org has only one DUB package.
+
+code.dlang.org does not currently offer org-scoped tokens or credentials, so using a maintainer's registry credentials at the organization level is reasonable for now; it also makes swapping to a dedicated org publisher account (or future DUB org credentials) a single-place update.
+
+1. Identify the GitHub org that owns the package repo(s).
+2. Check whether the org already has both names (this lists names and dates only, never values):
+
+   ```powershell
+   gh secret list --org <org>
+   ```
+
+   Create a secret only when that name is **missing**. Do not overwrite an existing org secret unless the user asked to rotate it.
+3. If a name is missing, refresh the unlocked vault (`bw sync`) and pipe the value straight into `gh secret set`. Never echo, log, or write the value to a file. Use the vault item that already holds the code.dlang.org publisher login (`bw get username` / `bw get password`, or a named custom field). `gh` reads stdin:
+
+   ```powershell
+   bw get username <item> | gh secret set DUB_REGISTRY_USER --org <org> --visibility all
+   bw get password <item> | gh secret set DUB_REGISTRY_PASSWORD --org <org> --visibility all
+   ```
+
+   Prefer `--visibility all`. If selected visibility is required, use `--visibility selected --repos repo1,repo2` instead.
+4. Workflows keep `${{ secrets.DUB_REGISTRY_USER }}` and `${{ secrets.DUB_REGISTRY_PASSWORD }}`. Org secrets resolve under those names automatically. Do not add a repo-level copy "to make the workflow work."
+5. Per-repo secrets (`gh secret set NAME -R owner/repo`) only when org secrets are **impossible**: the repo is on a personal account, or the org plan blocks it (GitHub Free: private repos cannot read organization secrets). Flag that case in the report. A missing `admin:org` grant on the current `gh` token is **not** that case — stop and get org-secret access; do not fall back to a per-repo secret.
+6. Migration: if a repo already has repo-level `DUB_REGISTRY_USER` / `DUB_REGISTRY_PASSWORD` (`gh secret list -R owner/repo`) and the org now has the same names, the repo secrets **shadow** the org ones. Offer to delete the repo-level copies (`gh secret delete NAME -R owner/repo`) after confirming the org secrets exist. Do not delete them unprompted.
 
 ## 3. Register
 
@@ -149,12 +175,15 @@ dubx hooks get -n <pkg>          # enable if unset; reuse local secret; print UR
 - Package: `https://code.dlang.org/packages/<name>`
 - Categories that landed (ids, not only “set”)
 - What else ran (register vs tag vs docs/logo/hooks)
+- CI secrets: org (`--org <org>`) vs flagged per-repo fallback; whether a shadowing repo secret was offered for deletion
 - If versions are empty: waiting on SemVer tags + poll/`update`
 
 ## Do not
 
 - `dub publish` / `dub submit`
 - `-p` / `--password` / `--prompt-password` in agent terminals
+- Echo, log, or write Bitwarden or Actions secret values
+- Create per-repo `DUB_REGISTRY_USER` / `DUB_REGISTRY_PASSWORD` when the repo's organization can store org secrets
 - Skip categories, or tell the user to pick them on code.dlang.org
 - `hooks regenerate` or `remove` unless explicitly requested
 - A second public Antora site on GitHub Pages for docs URL — use the **org docs hub**

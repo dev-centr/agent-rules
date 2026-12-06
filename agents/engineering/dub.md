@@ -15,7 +15,7 @@ Official `dub` has **no** `publish` command. When the user asks to **publish to 
 
 Always **set registry categories** (1–4 taxonomy ids) as part of that skill — infer, `dubx categories`, verify JSON. Do not leave them empty for the web UI.
 
-For GitHub Actions DUB publishing, prefer organization-level `DUB_REGISTRY_USER` / `DUB_REGISTRY_PASSWORD` secrets over per-repo copies (skill `publish-to-dub` §2).
+For GitHub Actions DUB publishing, `DUB_REGISTRY_USER` / `DUB_REGISTRY_PASSWORD` are organization-level secrets. Init them once per org (skill `publish-to-dub`, § Init org secrets). Do not create per-repo copies when the org can store org secrets.
 
 ## @nogc versus tgc
 

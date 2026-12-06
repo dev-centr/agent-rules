@@ -11,7 +11,7 @@ Prefer **`+` on the GitHub/changelog label** even when the registry version must
 | Registry | `+` on the published version | Rolling without GitHub aliases |
 | --- | --- | --- |
 | **npm** | Avoid. Two publishes that differ only in build metadata are not a reliable line; use a new PATCH when you need a newer tarball. Dist-tags (`latest`, `next`) are extra floats, not `^2`. | `^2.0.0` (minor+patch), `~2.0.0` (patch). |
-| **DUB** | Tags the registry indexes should be `vX.Y.Z`. Do not rely on `+` for precedence. After tags: skill `publish-to-dub` (`dubx update`). | Recipe version + `~>2.0.0` / `>=2.0.0 <3.0.0` in dependents. |
+| **DUB** | Tags the registry indexes should be `vX.Y.Z`. Do not rely on `+` for precedence. After tags: skill `publish-to-dub` (`dubx update`). CI secrets `DUB_REGISTRY_*` are org-level (init once per org). | Recipe version + `~>2.0.0` / `>=2.0.0 <3.0.0` in dependents. |
 | **Cargo** | Build metadata is **ignored for uniqueness** — you cannot publish `1.2.3+foo` as a second crate version. Bump PATCH. | `cargo` semver reqs (`^2.0`, `~2.0`). |
 | **PyPI** | **No.** PEP 440 *local* (`1.2.3+foo`) **cannot** be uploaded. Keep `+` off `setup`/`pyproject` version. | Compatible release `~=2.0.12` or `>=2.0,<3`. |
 | **NuGet** | No SemVer build metadata in the package id/version you push. PATCH bump. | `[2.0,3.0)` / floating in `Directory.Packages.props`. |
