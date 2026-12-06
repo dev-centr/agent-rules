@@ -9,7 +9,8 @@ description: >-
   MCP servers missing in the CLI; agent mcp list; agy, claude -p, codex exec
   settings; headless run read-only versus write; --mode ask, --mode plan,
   --trust, --approve-mcps; delegate implementation to a stronger headless
-  model; prompt from a file; verify a headless config with a harmless probe.
+  model; prompt from a file; verify a headless config with a harmless probe;
+  BYOK key shared or not, usage limit in the CLI but not the app.
 ---
 
 # Headless harness sync
@@ -22,7 +23,7 @@ The headless twin of a harness does not inherit the desktop app's permissions. S
 
 1. Name the pair, builds, and channel (Cursor: `agent about`; the CLI may be on the cursor or the grok channel).
 2. Look up the harness in the config map. A cell marked TODO is unknown. Probe it with the CLI's `--help` and the config file on this machine before touching anything, and add the verified fact to the map with a doc URL.
-3. Read the app side without writing it. Files are read in place. App state held in a database is read from a copy in scratch, opened read-only, then deleted. Never write a live app database. Never run `agent-bus --worst-case` on it without the yes that skill requires.
+3. Read the app side without writing it. Files are read in place. App state held in a database is read from a copy in the dated scratch `quarantine-secrets\` folder (skill `agent-temp`), opened read-only, and left there, not deleted. Never write a live app database. Never run `agent-bus --worst-case` on it without the yes that skill requires.
 4. Diff permissions, MCP servers, rules, skills, model defaults, and sandbox. For MCP servers compare names against the manifest with skill `expected-mcps`. Do not diff or copy their configs. Record names and counts, never values.
 5. Decide: mirror, widen, or narrow. Widening past the app (for example `approvalMode` `unrestricted` with `Shell(*)`, `Read(**)`, `Write(**)`) needs the user's accepted risk in the chat. Record the date. Tell the user a headless run can then run any command and delete files without asking. Keep deny entries the user wants.
 6. Back up the CLI config to the dated scratch folder first. It holds the signed-in account block, so do not print, commit, or share it.
@@ -30,6 +31,9 @@ The headless twin of a harness does not inherit the desktop app's permissions. S
 8. Missing MCP servers are set up by the agent through skill `expected-mcps`. Secrets are not stored on disk: refer to them by name (`${env:NAME}`), get them into the environment through the envsafe MCP and skill `secret-pipe`, and leave account-bound sign-ins to the person as a `human-task-list` item. `mcp.json` is shared with the app, so say that an edit there changes the app too, and that a plugin server added there may show up twice.
 9. Verify with a harmless probe (below). Then record the date, builds, and axes as `HEADLESS_SYNC_STAMP` in `$CODE_ROOT/harness.md`. Do not commit that file.
 
+## Keys and quota are not shared either
+
+A BYOK provider key saved in the desktop app (Cursor: Settings > Models, SecretStorage `secret://cursorAuth/googleKey`) does not reach the CLI. The Cursor CLI has no Google key option; `agent bedrock` is its only provider BYOK, and `--api-key` is a Cursor account key. So a CLI usage limit is not fixed by the app's key. Check presence only (from a copy of the database), never values, and run the quota-fallback probe in skill `quota-aware-delegation` before declaring a model unavailable.
 ## Probe
 
 Run each with a timeout, in a scratch workspace:

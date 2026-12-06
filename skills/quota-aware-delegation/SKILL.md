@@ -6,7 +6,8 @@ description: >-
   defer to Gemini, repeatedly failed bug, prior fix still bugged, headless
   Cursor CLI, agent --list-models, agent models, agent -p --model, CURSOR_CLI,
   cursor-agent.ps1, Mixr versus manual model choice, or let the stronger
-  headless model implement and report back.
+  headless model implement and report back, usage limit, quota exceeded,
+  spend limit, BYOK, bring your own key, fallback harness, agy, Gemini CLI.
 ---
 
 # Quota-aware delegation
@@ -69,6 +70,17 @@ The user prefers delegating implementation to a stronger headless model (for exa
 - Afterward, build, test, and read the diff yourself. The model's report is not the evidence.
 - Push, publish, release, and secret handling stay with you and the user's go-ahead.
 
+## Before declaring a model unavailable
+
+A usage-limit error closes one door, not the model. Run the quota-fallback probe in `general/quota-aware-delegation.md` first:
+
+1. BYOK key in the harness settings: presence only, read from a copy of the app database in `quarantine-secrets\`, never the live file, never the value.
+2. Can the headless twin use it? (Cursor CLI: no. Its only provider BYOK is `agent bedrock`; `--api-key` is a Cursor key.)
+3. Usage-based overage or spend limit: a user web-console task. List it; do not set it.
+4. Sibling harnesses with the same model on their own quota. For Gemini 4 Neon: `agy --model gemini-4-neon --effort xhigh` under the user's Google sign-in. Probe with a one-line prompt first.
+5. Only then report it unavailable, with what each route needs. No switch to a different model without the user's OK.
+
+Running through `agy` headlessly on Windows: pipe the prompt file on stdin (`type prompt.md | agy --model gemini-4-neon --effort xhigh --mode auto --dangerously-skip-permissions --add-dir <scratch> --output-format stream-json --print-timeout 0s`) from `cmd.exe` in the repo folder. Passing a long prompt to `-p` from PowerShell 5.1 splits it at quoted paths. Use `Harness: agy` in provenance trailers for that run.
 ## After implementation
 
 Brief the stronger model to reproduce, test, and evaluate the result. Give it the diff, the intended behavior, and the test output. It reports whether the work is done. It does not take over further edits unless the evaluation shows the fix is still wrong and a hand-off explanation is still not enough.
