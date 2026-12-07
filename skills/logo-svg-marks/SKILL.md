@@ -36,6 +36,20 @@ Redo / “hideous icon” cases use the same pipeline (add a rejection list to t
 
 Pair with **`github-profile-assets`** when the mark also lands on an org `.github` profile.
 
+## Org logos live in `.github`, not only the website
+
+When an org's logo or brand mark changes (new, redrawn, recolored), the same edit must also be copied into that org's `{org}/.github` repo under `profile/assets/`, in the `github-profile-assets` schema:
+
+- the live mark SVGs (`logo-mark.svg`, `logo-mark-on-dark.svg`, `logo-mark-plate.svg`, `logo.svg`, `logo-wordmark.svg`) that `profile/README.md` references;
+- the avatar PNG (`logo-mark-256.png`), the 500 px PNG, and the ICO;
+- a dated archive folder `brand/<date>-<name>/` with `SOURCE.txt`, plus the `brand/README.md` revision table (the new revision is Live, older ones Archive).
+
+The website, docs hub, and product repos are copies that sync from `.github`; they are never the only place the new art lives.
+
+A logo task is **not done** until `{org}/.github` has the new files committed and pushed and every file `profile/README.md` references is the new art (check the `raw.githubusercontent.com` URLs after the push). Finish the website and docs copies too, including favicons.
+
+GitHub does not read the org avatar from the repo. After the push, tell the user to re-upload `logo-mark-256.png` under Settings, Organization profile, Avatar.
+
 ## Model / routing
 
 1. Launch a **design subagent** with a strong craft model (house default: **Claude Opus thinking high** / `claude-opus-5-thinking-high`, or the session’s current Opus thinking slug).
@@ -82,7 +96,8 @@ Prefer product-repo paths like `assets/icons/` unless the org standard says `pro
 - [ ] Three SVGs written (glyph / mark / mono)
 - [ ] Spot-check render at 32px
 - [ ] Sync to site/demos/profile assets when those surfaces exist
-- [ ] An org mark is also written into `{org}/.github/profile/assets/` (live files plus `brand/<revision>/` and `SOURCE.txt`). The website is not the only copy. Skill `github-profile-assets`.
+- [ ] An org mark is also written into `{org}/.github/profile/assets/` (live files plus `brand/<revision>/` and `SOURCE.txt`), committed and pushed, and the raw GitHub files were checked. The website is not the only copy; the task is not done until this is. Skill `github-profile-assets`.
+- [ ] The user was told to re-upload the org avatar (`logo-mark-256.png`) in GitHub org settings
 - [ ] Commit + push per end-of-run
 
 ## Anti-patterns
