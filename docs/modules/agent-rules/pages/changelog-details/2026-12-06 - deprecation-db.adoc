@@ -1,0 +1,19 @@
+= 2026-12-06
+:hide-page:
+:navtree-parent: changelog.adoc
+:page-audience: Maintainers updating CI matrices and agent-rules catalogs
+:page-usage-context: Changelog detail; xref from the timeline index only
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=grok-bot; model=unknown
+:page-last-edited: 2026-12-06
+
+== Deprecation database for retired runners
+
+GitHub retired hosted `macos-14` labels on 2026-11-02 (and `macos-13` earlier). Stale workflows and templates kept scheduling those labels, so macOS matrix jobs never obtained a runner.
+
+This change adds a **managed deprecation database** under `catalogs/deprecations/` with official changelog / tracker URLs and house replacements, plus skill `deprecation-db`. Shared, org, and personal `agent-rules` layers can each keep an overlay catalog. `polyglot-ci` and `release-targets` now consult it and pin current labels (`macos-15` for arm64).
+
+Press:
+
+* https://github.blog/changelog/2026-10-01-github-actions-macos-14-runner-image-retirement/
+* https://github.blog/changelog/2025-09-19-github-actions-macos-13-runner-image-is-closing-down/

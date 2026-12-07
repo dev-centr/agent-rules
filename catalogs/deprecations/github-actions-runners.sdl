@@ -1,0 +1,65 @@
+// GitHub Actions hosted runner label retirements.
+// Official press/changelog URLs are the source of truth — do not invent dates.
+// Skill: deprecation-db · general/deprecation-db.md · polyglot-ci / release-targets
+
+catalog "deprecations/github-actions-runners" version "2026.12.06" {
+
+	entry "macos-13" {
+		kind "github_runs_on"
+		status retired
+		retired_on "2025-12-04"
+		labels "macos-13" "macos-13-large" "macos-13-xlarge"
+		replacement_arm64 "macos-15"
+		replacement_x64 "macos-15-intel"
+		press "https://github.blog/changelog/2025-09-19-github-actions-macos-13-runner-image-is-closing-down/"
+		tracker "https://github.com/actions/runner-images/issues/13046"
+		note "Intel workloads migrate to macos-15-intel (last Intel image). Prefer arm64 macos-15 when architecture-agnostic."
+	}
+
+	entry "macos-14" {
+		kind "github_runs_on"
+		status retired
+		retired_on "2026-11-02"
+		labels "macos-14" "macos-14-large" "macos-14-xlarge"
+		replacement_arm64 "macos-15"
+		replacement_x64 "macos-15-intel"
+		press "https://github.blog/changelog/2026-10-01-github-actions-macos-14-runner-image-retirement/"
+		tracker "https://github.com/actions/runner-images/issues/13518"
+		note "GitHub Actions retired all macos-14 labels on 2026-11-02. Jobs using these labels will not get a runner. Prefer pinned macos-15 over macos-latest (macos-26) unless the project wants the moving tip."
+	}
+
+	entry "macos-15" {
+		kind "github_runs_on"
+		status current
+		labels "macos-15" "macos-15-xlarge"
+		deprecation_starts "2027-08-02"
+		retired_on "2027-11-29"
+		replacement_arm64 "macos-26"
+		press_pending "https://github.com/actions/runner-images/issues/15456"
+		note "House default for macos-arm64 until the 2027 retirement window. Migrate to macos-26 / macos-latest before Nov 2027."
+	}
+
+	entry "macos-15-intel" {
+		kind "github_runs_on"
+		status current_until
+		labels "macos-15-intel" "macos-15-large"
+		deprecation_starts "2027-08-02"
+		retired_on "2027-11-29"
+		replacement_arch "arm64"
+		replacement_arm64 "macos-15"
+		press "https://github.blog/changelog/2025-09-19-github-actions-macos-13-runner-image-is-closing-down/"
+		tracker "https://github.com/actions/runner-images/issues/13045"
+		press_pending "https://github.com/actions/runner-images/issues/15456"
+		note "Last GitHub-hosted Intel macOS image. Include macos-x64 only while this label works; drop the arch after retirement — there is no macos-26-intel. Prefer arm64 now when the build is architecture-agnostic."
+	}
+
+	entry "node-20-actions-runtime" {
+		kind "actions_runtime"
+		status deprecated
+		labels "node20"
+		replacement "node24"
+		press "https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+		detail "general/github-actions-versions.md"
+		note "Bump action majors so runs.using is node24. Dependabot monthly github-actions group keeps pins current."
+	}
+}

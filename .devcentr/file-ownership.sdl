@@ -34,6 +34,15 @@ catalog "file-ownership" version "1" {
     }
   }
 
+  owner "dev-centr/deprecation-db" {
+    repository "https://github.com/dev-centr/agent-rules"
+    glyph agents
+    file "catalogs/deprecations/*" {
+      scope sole
+      role "Shared deprecation database (retired runners/runtimes + official press links). Org overlays keep their own catalogs/deprecations/."
+    }
+  }
+
   owner "dev-centr/always-push-repos" {
     repository "https://github.com/dev-centr/agent-rules"
     glyph agents

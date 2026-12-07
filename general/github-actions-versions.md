@@ -4,7 +4,7 @@
 
 ## Why
 
-Workflows pin a major (`actions/checkout@v4`) and then nobody touches them. The pin keeps working until GitHub retires the runtime underneath it. In September 2025 GitHub deprecated Node 20 on the runners ([changelog](https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/)); every run that still used a Node 20 action got this annotation:
+Workflows pin a major (`actions/checkout@v4`) and then nobody touches them. The pin keeps working until GitHub retires the runtime underneath it. Hosted **runner image** retirements (`macos-13`, `macos-14`, …) live in the deprecation database — skill `deprecation-db`, `catalogs/deprecations/` — not only in this file. In September 2025 GitHub deprecated Node 20 on the runners ([changelog](https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/)); every run that still used a Node 20 action got this annotation:
 
 ```text
 Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, ... For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

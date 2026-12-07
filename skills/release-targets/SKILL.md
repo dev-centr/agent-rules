@@ -25,7 +25,7 @@ Docs: https://docs.devcentr.org/general-knowledge/latest/explanation/architectur
    - Unspecified → **`common`** (alias **`default`**) for CLIs/services; **`desktop`** for GUI/desktop apps.
 2. For **`desktop`** apps, ship **installers/packages** (not just raw binaries) across all valid targets unless otherwise restricted or invalid for the app:
    - **Windows:** `windows-x64` and `windows-arm64` (32-bit Windows `x86` is heritage only).
-   - **macOS:** `.dmg` / `.pkg` built on GitHub-hosted runners for all major architectures whose runners still work (e.g., `macos-arm64` on `macos-15`/`macos-14`, plus `macos-x64` only while an active Intel runner works — skip retired/broken runners like `macos-13`).
+   - **macOS:** `.dmg` / `.pkg` built on GitHub-hosted runners for all major architectures whose runners still work (e.g., `macos-arm64` on `macos-15`, plus `macos-x64` on `macos-15-intel` only while that label works). Consult skill `deprecation-db` — never schedule retired labels (`macos-13`, `macos-14`, …).
    - **Linux:** `.deb`, `.rpm`, AppImage / archive for `linux-x64`, `linux-arm64`, and `linux-x86` (when toolchain/deps support 32-bit x86).
    - **FreeBSD:** `.pkg` / archive for `freebsd-x64`, `freebsd-arm64`, and `freebsd-x86` (via Cirrus, FreeBSD VM runner action, self-hosted, or cross-compile).
 3. Apply the **platform-restriction carve-out**: if the app only runs on or makes sense on specific platforms (e.g., a companion tool for software restricted to Windows and macOS), omit the invalid platforms and document why in the README or changelog.
@@ -36,7 +36,7 @@ Docs: https://docs.devcentr.org/general-knowledge/latest/explanation/architectur
 
 ## Do not
 
-- Schedule retired or broken macOS runners (such as `macos-13`).
+- Schedule retired macOS runners (`macos-13`, `macos-14`, or any label skill `deprecation-db` marks retired).
 - Ship only raw zips/binaries for `desktop` apps without native installers/packages.
 - Silently replace a dated citation (`common/2025`) with living `common`.
 - Drop `windows-arm64` or `linux-arm64` from `common` without bumping `current_year` and freezing the old year block.
@@ -45,6 +45,7 @@ Docs: https://docs.devcentr.org/general-knowledge/latest/explanation/architectur
 ## Related
 
 - Skill `polyglot-ci` — workflow YAML + runner notes
+- Skill `deprecation-db` — retired runner labels + official press links
 - Skill `package-formats` — installer and package formats per OS
 - Skill `tag-release` — SemVer tags for the release that carries these slices
 - Skill `ship-app` — installers / About still required

@@ -9,7 +9,7 @@ Published: https://docs.devcentr.org/general-knowledge/latest/explanation/archit
 1. Owned CLIs/services **default to pattern `common`** (alias `default`) for the **current** pattern year in `patterns.sdl`.
 2. **Desktop / GUI apps use `desktop`** and ship **platform-native installers/packages** across all major architectures that still work for each platform — **unless restricted or invalid for the app**:
    - **Windows:** installers/packages (Inno Setup / MSI / MSIX + portable archive) for `x64` and `arm64` (32-bit Windows `x86` is heritage only — do not build for desktop).
-   - **macOS:** installers/packages (`.dmg` / `.pkg`) built via GitHub Actions runners for all major architectures whose hosted runners still work (e.g. `macos-arm64` on `macos-15`/`macos-14`, and `macos-x64` only while an active Intel runner such as `macos-15-intel` works — never schedule retired/broken old macOS runners like `macos-13`).
+   - **macOS:** installers/packages (`.dmg` / `.pkg`) built via GitHub Actions runners for all major architectures whose hosted runners still work (e.g. `macos-arm64` on `macos-15`, and `macos-x64` only while `macos-15-intel` works — never schedule retired labels; skill `deprecation-db` / `catalogs/deprecations/`).
    - **Linux:** packages/installers (`.deb`, `.rpm`, AppImage / archive) for `x64`, `arm64`, and `x86` (when toolchain/deps support 32-bit x86).
    - **FreeBSD:** packages/installers (`.pkg` / archive) for `x64`, `arm64`, and `x86` (via Cirrus, FreeBSD VM runner such as `vmactions/freebsd-vm`, self-hosted runner, or cross-compile where valid).
    - **Restrictions / invalid platforms:** When an app only applies to specific operating systems or architectures (for example, a companion tool for software or a game that only runs on Windows and macOS, or OS-specific system utilities), narrow the matrix to the valid targets and record why the others are excluded in the README or changelog.
@@ -48,12 +48,13 @@ Names borrow from Gentoo Portage profiles (`default/linux/amd64/23.0/desktop`), 
 
 - New release workflows: expand the chosen pattern via `patterns.sdl` → GitHub `runs-on` map in skill `polyglot-ci`, and build real installers/packages per `package-formats` for `desktop` apps.
 - Prefer Binary Tailor one-download packaging when the skill’s pack job applies (in addition to, not replacing, native desktop installers).
-- macOS runners: check which hosted macOS runners are currently active and working; never schedule retired/broken old macOS runners (`macos-13`, etc.). Drop a macOS arch cleanly once its hosted runner is retired or broken.
+- macOS runners: consult skill `deprecation-db` before choosing labels; never schedule retired runners (`macos-13`, `macos-14`, …). Drop a macOS arch cleanly once its hosted runner is retired or broken.
 - Platform exclusions: when omitting targets from `desktop` because the target domain, upstream dependency, or toolchain makes them invalid or restricted, document the reason in the repo's README or changelog.
 
 ## Related
 
 - Skill `polyglot-ci` — CI matrix mechanics
+- Skill `deprecation-db` — retired runner / runtime labels + press links
 - Skill `package-formats` — installer and package formats per OS and software type
 - Skill `tag-release` — version tags
 - Skill `ship-app` — Band A installers still required on top of zip slices

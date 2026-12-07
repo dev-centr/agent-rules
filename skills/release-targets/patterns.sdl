@@ -31,14 +31,14 @@ release_targets {
 			cpu "aarch64"
 			github_runs_on "macos-15"
 			packages ".dmg / .pkg"
-			note "Apple Silicon via active hosted macOS runner (macos-15 / macos-14)."
+			note "Apple Silicon via macos-15. Do not use retired macos-14 / macos-13 — catalogs/deprecations/github-actions-runners.sdl."
 		}
 		triplet "macos-x64" {
 			os "macos"
 			cpu "x86_64"
 			github_runs_on "macos-15-intel"
 			packages ".dmg / .pkg"
-			note "Intel Mac — include only while a supported GitHub-hosted Intel macOS runner still works; never schedule retired/broken runners like macos-13."
+			note "Intel Mac — include only while macos-15-intel works (retires Fall 2027; no macos-26-intel). Never schedule macos-13 / macos-14."
 		}
 		triplet "linux-x64" {
 			os "linux"

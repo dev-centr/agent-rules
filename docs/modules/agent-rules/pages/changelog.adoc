@@ -22,6 +22,12 @@ endif::[]
 
 == 2026-12-06
 
+=== Deprecation database for retired runners
+
+* Added skill `deprecation-db` and `catalogs/deprecations/` (press-linked retirement cache for GitHub Actions runner labels, starting with `macos-13` / `macos-14` / `macos-15-intel` / Node 20). Org and personal `agent-rules` layers may keep their own overlay catalogs.
+* `polyglot-ci` / `release-targets` templates and docs now require consulting the catalog and pin `macos-15` instead of retired `macos-14`.
+* Detail: xref:changelog-details/2026-12-06 - deprecation-db.adoc[Deprecation database for retired runners].
+
 === Org-umbrella
 
 * **Org-umbrella** means the set of GitHub organizations this hive owns, not the personal overlay `AMDphreak/agent-rules`. The roster lives in `general/org-umbrella.md`. Skill `bootstrap-org` lists the term as a trigger.
