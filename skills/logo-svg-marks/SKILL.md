@@ -5,7 +5,8 @@ description: >-
   or icon set on first scaffold or first brand pass — new app, new project,
   ship-app icon, assets/icons, *-glyph.svg, *-mark.svg, *-glyph-mono.svg,
   app tile SVG, mono badge, currentColor icon; also when redrawing, "redo the
-  logo", "SVG looks bad", or "hideous icon". Default path is first try, not
+  logo", "SVG looks bad", or "hideous icon"; when an org logo must also be
+  copied into `{org}/.github` `profile/assets`. Default path is first try, not
   only after rejection.
 ---
 
@@ -81,6 +82,7 @@ Prefer product-repo paths like `assets/icons/` unless the org standard says `pro
 - [ ] Three SVGs written (glyph / mark / mono)
 - [ ] Spot-check render at 32px
 - [ ] Sync to site/demos/profile assets when those surfaces exist
+- [ ] An org mark is also written into `{org}/.github/profile/assets/` (live files plus `brand/<revision>/` and `SOURCE.txt`). The website is not the only copy. Skill `github-profile-assets`.
 - [ ] Commit + push per end-of-run
 
 ## Anti-patterns

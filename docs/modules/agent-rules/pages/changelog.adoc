@@ -22,6 +22,12 @@ endif::[]
 
 == 2026-12-06
 
+=== Org logos belong in `.github`
+
+* A logo edit in a website, docs, or product repo is unfinished until the same revision is in `{org}/.github/profile/assets/` (live files, `brand/<revision>/`, `SOURCE.txt`, and the raster exports). Sites are then synced from that copy.
+* Skills `github-profile-assets` and `logo-svg-marks` now say so.
+* Detail: xref:changelog-details/2026-12-06 - org-logo-in-github.adoc[Org logos belong in `.github`].
+
 === Deprecation database for retired runners
 
 * Added skill `deprecation-db` and `catalogs/deprecations/` (press-linked retirement cache for GitHub Actions runner labels, starting with `macos-13` / `macos-14` / `macos-15-intel` / Node 20). Org and personal `agent-rules` layers may keep their own overlay catalogs.

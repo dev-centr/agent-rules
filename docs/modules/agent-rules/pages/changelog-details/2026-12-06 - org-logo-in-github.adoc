@@ -1,0 +1,11 @@
+= 2026-12-06
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Org logos belong in `.github`
+
+* `{org}/.github/profile/assets/` is the canonical org mark. A redraw that lives only in a website, docs, or product repo is not finished.
+* The same revision goes in `profile/assets/brand/<revision>/` with `SOURCE.txt`, in the live files `profile/README.md` references, and in the 500 PNG, 256 PNG, and ICO exports.
+* After that copy is in place, site and docs images are synced from those live files. Older revisions stay under `brand/` and are not the files the profile shows.
+* Skill `github-profile-assets` holds the schema. Skill `logo-svg-marks` points at it on the parent checklist.

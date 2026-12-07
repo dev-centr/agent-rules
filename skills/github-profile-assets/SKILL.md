@@ -5,7 +5,8 @@ description: >-
   profile images, `profile/assets/`, `profile/README.md` image paths, org avatar
   PNG 256, profile logo SVG/PNG/ICO, brand asset archive, or exporting rasters
   from profile assets; when the user asks where `.github` logos live or wants
-  profile/assets to become standard.
+  profile/assets to become standard; when a logo edit landed only in a website,
+  docs, or product repo and must be copied into the org `.github` profile assets.
 ---
 
 # GitHub org profile assets
@@ -37,6 +38,7 @@ GitHub renders the **public org profile** from `{org}/.github` → `profile/READ
 - Export **500 PNG**, **256 PNG**, and **multi-size ICO** for each SVG revision (ImageMagick or Inkscape on maintainer machine).
 - Upload **`…-256.png`** (or dedicated avatar export) to GitHub **Settings → Organization profile → Avatar** manually — GitHub does not read it from the repo.
 - Copy canonical revision into product repos (site `public/images/`, `app/favicon.ico`) via script or explicit sync — do not fork diverging masters.
+- **The org `.github` repo is the canonical copy.** A logo edit made in a website, docs, or product repo is unfinished until that same revision is in `{org}/.github` using this schema: `profile/assets/brand/<revision>/` with `SOURCE.txt`, the live files under `profile/assets/` that `profile/README.md` references, and the 500 PNG, 256 PNG, and ICO. Do not leave the new art only in the website repo. After that copy is in place, sync the site and docs from those live files so they do not keep the previous mark. Older revisions stay under `brand/`; they are not the files the profile README shows.
 - **Soft default (mark vs plate):** prefer a transparent **`logo-mark`** (no plate/background) for site/docs chrome and heroes; use a plate-backed / square tile for **favicon**, **org avatar**, and **profile** images. Orgs may keep a single asset if they insist — do not fight a deliberate brand choice.
 
 Org bootstrap context: skill **`bootstrap-org`** (`.github` creation, minimal profile copy). This skill is **assets + discovery + export** only.
@@ -81,3 +83,4 @@ magick foodtrucknerdz-256.png -define icon:auto-resize=256,128,64,48,32,16 foodt
 - [ ] Each revision has SVG/PNG/256/ICO + `SOURCE.txt`
 - [ ] Maintainer README documents regenerate command
 - [ ] Avatar 256 uploaded to GitHub org settings when brand changes
+- [ ] If the mark was drawn in a site, docs, or product repo, the same revision is in `{org}/.github/profile/assets/` (live files + `brand/<revision>/`) before the task is done
