@@ -4,7 +4,7 @@
 :page-usage-context: Timeline index on the docs hub; detail pages under `changelog-details/` inherit this audience unless scoped narrower
 :page-orig-author: Ryan Johnson
 :page-last-author: name=Ryan Johnson; harness=grok-bot; model=unknown
-:page-last-edited: 2026-12-06
+:page-last-edited: 2026-12-07
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -19,6 +19,13 @@ Latest contributor:: {page-last-author}
 Last updated:: {page-last-edited}
 ****
 endif::[]
+
+== 2026-12-07
+
+=== GUI Updates & Diagnostics standard (`gui-updates-and-diagnostics`)
+
+* Added `general/gui-updates-and-diagnostics.md` and skill `gui-updates-and-diagnostics` (`skills/gui-updates-and-diagnostics/`), linked from `ship-app`, `AGENTS.md`, `user.md`, `CATALOG.md`, and `BOOTSTRAP.md`.
+* Every GUI application now requires built-in debugging capabilities (rotating logs with startup version/build banner, secret-redacted **Copy debug info** and **Export debug dump…**, clickable log file/folder links, runtime verbose logging toggle) and the standardized 3-card Settings **Updates & Diagnostics** layout (**Version & Updates**, **Debug Information**, **Application Logs**) backed by `dev-centr/app-essentials`, `dlang-supplemental/dui`, and `dev-centr/configui-binders`.
 
 == 2026-12-06
 

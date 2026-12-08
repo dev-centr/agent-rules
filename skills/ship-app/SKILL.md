@@ -41,7 +41,7 @@ Treat these as required or adapted per the delivery-class matrix **before** call
 
 Copy the matching **delivery-class** auxiliary matrix (desktop / web / mobile) into the project plan; ship Band A first.
 
-Windows GUI: plan MSI/MSIX or winget-friendly installers and auto-update (or Store/winget) before 1.0. Unix GUI: Store/Sparkle/Homebrew or distro/Flatpak/AppImage; never overwrite a running binary — quit → replace → relaunch.
+Windows GUI: plan MSI/MSIX or winget-friendly installers and auto-update (or Store/winget) before 1.0. Unix GUI: Store/Sparkle/Homebrew or distro/Flatpak/AppImage; never overwrite a running binary — quit -> replace -> relaunch. All GUI apps also load skill `gui-updates-and-diagnostics` (`general/gui-updates-and-diagnostics.md`) so the Settings **Updates & Diagnostics** 3-card layout, redacted debug copy/dump, rotating logs with startup banner, and channel-aware auto-update are wired via `dev-centr/app-essentials`, `dlang-supplemental/dui`, and `dev-centr/configui-binders`.
 
 Package format defaults per artifact type (CLI, GUI, library, service, SDK), with reasons: skill `package-formats` (explanation: https://docs.devcentr.org/general-knowledge/explanation/architecture/distribution-and-packaging/package-formats-by-software-type/).
 
