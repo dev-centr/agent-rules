@@ -150,3 +150,9 @@ Pass checks (titles / nav) from `general/documentation.md`:
 3. Area landings: linked parent = H1; children under `**`; file remains `index.adoc`; no `.Section` + Overview pattern.
 4. No `.Title` dotted headers mixed with sibling `* xref:…` linked parents in the same nav list; buckets without a landing use unlinked `* Label` + `**`, not `.Label`.
 5. Hub playbooks use `urls.html_extension_style: indexify` so public URLs are folders; outbound absolute links use trailing-slash paths, not `…/index.html`.
+
+## Glossary
+
+- **Inclusion:** define only terms with a specific, non-obvious org/product meaning (`entity`, internal primitives); exclude ordinary English/software terms (`user`, `account`, `workspace`, `organization`) even when referenced or contrasted in other definitions.
+- **Scope & tone:** explain *what the thing is* in neutral dictionary prose (no AI-isms, no unstated UI context, no UI copy directives — those live in nomenclature guides).
+- **Structure & Antora wiring:** **Paragraph 1** = short self-contained definition; **Paragraphs 2+** = non-repeating detail. Mark term pages `:hide-page:`, put only `xref:glossary.adoc[Glossary]` in `nav.adoc`, and do not hand-author `glossary.adoc` or `glossary/letters/*.adoc`. Detail: `general/documentation.md` and skill `glossary-authoring`.

@@ -396,6 +396,15 @@ Right — with landing:
 4. No `.Title` dotted headers mixed with sibling `* xref:…` linked parents in the same nav list; buckets without a landing use unlinked `* Label` + `**`, not `.Label`.
 5. Hub playbooks use `urls.html_extension_style: indexify` so public URLs are folders; outbound absolute links use trailing-slash paths, not `…/index.html`.
 
+## Glossary
+
+Glossaries define domain-specific vocabulary — they are not dumping grounds for ordinary English or product UI instructions. Detail: skill `glossary-authoring`.
+
+- **Inclusion bar:** define only terms with a specific, non-obvious meaning in this org, architecture, or product (domain abstractions such as `entity`, internal primitives, specialized jargon, or overloaded words used in a narrower technical sense). Exclude commonplace English and general software terms (`user`, `account`, `workspace`, `organization`, `project`, `folder`, `settings`) when they keep their ordinary meaning — even if another term definition or naming guide references or contrasts them.
+- **What it is, not how to use it:** glossary entries explain *what a thing is*, not UI copy directives, rejected labels, workflows, or rules for operating a screen. Keep naming policy and UI label mandates in nomenclature guides or product specifications. Write self-contained prose in neutral dictionary tone — no AI-isms, chat-window framing, or unstated screen context that a reader arriving from a direct link cannot see.
+- **Lead-plus-detail structure:** **Paragraph 1** is one crisp, self-contained short definition sentence (used as the section summary, hover tooltip, and `glossary.json` description). **Paragraphs 2+** add boundaries, structure, or examples **without repeating Paragraph 1**, because inline term expansion and direct term pages display Paragraph 1 immediately above Paragraphs 2+.
+- **Antora glossary hygiene (`@antora-supplemental/glossary`):** never list individual `glossary/<term>.adoc` files in `nav.adoc` (seat only `xref:glossary.adoc[Glossary]`); mark term pages `:hide-page:`; do not hand-author `glossary.adoc` or `glossary/letters/*.adoc`.
+
 ## Titles for news, blogs, and essays
 
 **Cold reader + enthymeme:** title and first paragraph must orient a stranger out of thin air — load **`agents/editorial/titles.md`** (implication-dense titles, agent self-test, new-idea rejected-assumption check). Teaching page: docs hub `agent-rules` → `editorial-titles.adoc`. No shape checklists.
