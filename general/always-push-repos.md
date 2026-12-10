@@ -55,8 +55,18 @@ If the repo is always-push (owned `agent-rules`, a marker, or the catalog, inclu
 
 1. At session start and at end of run, `git fetch` and check `git status -sb`. If incoming commits exist, run skill `rules-supply-chain-guard` before applying them.
 2. Commit locally as usual (`git-commit` / `push-code` commit steps). If the working tree is dirty, commit those edits even when this run did not create them, provided the work is coherent. Do not leave a coherent tree uncommitted.
-3. **Push** in the same run. Do not ask for approval. Do not push if the user said not to for this run, the tree has secrets, or the work is visibly half-finished or broken (then report what is missing). If `github-repo-access` routes around a direct push, follow that route (feature branch + PR, or fork PR). Report the remote result. Do not leave a coherent branch unpushed.
+3. **Push** in the same run unless `rules-manager` (`rulesd`) is actively handling auto-push (see below). Do not ask for approval. Do not push if the user said not to for this run, the tree has secrets, or the work is visibly half-finished or broken (then report what is missing). If `github-repo-access` routes around a direct push, follow that route (feature branch + PR, or fork PR). Report the remote result. Do not leave a coherent branch unpushed.
 4. In a parallel wave, workers still commit only; the **coordinator** pushes always-push repos after the wave (`general/parallel-git-closeout.md`).
+
+## Delegation to `rules-manager` (`rulesd`)
+
+When `dev-centr/rules-manager` (`rulesd`) is installed and running on this machine, it writes a machine-local KDL state file at:
+
+- Windows: `%LOCALAPPDATA%\DevCentr\RulesManager\state.kdl`
+- Unix: `$XDG_STATE_HOME/devcentr/rules-manager/state.kdl` (or `~/.local/state/devcentr/rules-manager/state.kdl`)
+- Override: `$RULES_MANAGER_STATE_DIR/state.kdl`
+
+If that state file exists with `auto-push=true` and a live `pid` (or `http://127.0.0.1:17355/health` responds `{"ok": true}`), `rulesd` monitors local owned `agent-rules` repositories and automatically runs `git push` whenever a repo has `ahead > 0`, a clean working tree, and no `.git/index.lock` (so it never collides with serialized agent writes). Agents still compose and create the local commit, and only need to run `git push` themselves when `rules-manager` is not detected or when an immediate synchronous push/tag is required.
 
 ## Related
 
