@@ -17,7 +17,21 @@ Cite requirement ids (`SM-n`) in reviews and issues.
 
 ## Project servers go through Rundock
 
-Every server an agent starts (dev server, app server, preview, or other listener) starts with `rundock` when that command is on `PATH`. The start command is `rundock ensure`, and the process stays detached. Do not run it in the agent terminal. `rundock serve` is the same engine's detach, status, and stop surface. `rundock folder` serves a built preview. `rundock_ensure` and `POST /v1/cards/ensure` are clients of that engine. Skill `service-manager` has the flag list.
+Every server an agent starts (dev server, app server, preview, or other listener) goes through `rundock` when that command is on `PATH`, and stays detached. Do not run `pnpm dev`, `astro dev`, vite, next, or `npm start` in the agent terminal.
+
+### Check and reuse existing server cards first (mandatory)
+
+Before starting any server in Rundock, **always inspect existing server cards first** so you never spawn a duplicate card for a project/worktree that already has one:
+
+1. **Inspect current cards (lowest churn first):**
+   - **Preferred:** call the Rundock MCP tool `rundock_status` (optionally filtered by `project`). If Rundock MCP is not registered in the current harness, note it and register `rundock mcp` (stdio) so future sessions have direct MCP access.
+   - **Zero-shell fallback (read-only):** read `<stateDir>/registry.json` directly with your file-read tool (Windows: `%LOCALAPPDATA%\DevCentr\Rundock\registry.json`; Unix: `$XDG_STATE_HOME/rundock/registry.json` or `~/.local/state/rundock/registry.json`). Inspect `cards[]` (`id`, `project`, `variant`, `name`, `status`, `port`, `url`, `cwd`, `command`). Never write `registry.json` by hand.
+   - **CLI fallback:** `rundock status -json`.
+2. **Matching card is already `running`:** match by project / worktree `cwd` (compare paths case-insensitively on Windows so `Z:\...` and `z:\...` match) and role/command. **Reuse its existing `url` / `port`** (and optionally call `rundock_subscribe` with `as: "<harness>:<chatId>"`). Do **not** launch a second server card.
+3. **Matching card is `stopped`, `exited`, or `frozen`:** **turn that existing card back on** with `rundock_control` (`action: "restart"` or `"wake"`) or `rundock restart <id>` / `rundock wake <id>` (or pass its exact `project`, `variant`, `name`, and canonical `cwd` to `rundock_ensure`). Do **not** spawn a brand-new card when a stopped card already fits the bill.
+4. **No matching card exists:** only then start a new card with `rundock_ensure` / `rundock ensure` (or `rundock_folder` / `rundock folder` for a built preview). Use a canonical role name (`web`, `api`, `docs`, or the name in `.devcentr.sdl`) — **never** invent a harness/agent-specific `--name` (such as `agy`, `antigravity-ide`, `cursor`, `claude`, etc.), because changing `--name` or `--variant` creates a new card key and bypasses deduplication.
+
+`rundock serve` is the same engine's detach, status, and stop surface. `rundock folder` serves a built preview. `rundock_ensure` and `POST /v1/cards/ensure` are clients of that engine. Skill `service-manager` has the flag list.
 
 Run `ensure` in the project directory (the CLI stores that directory as `cwd`):
 

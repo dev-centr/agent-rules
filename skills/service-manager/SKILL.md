@@ -11,7 +11,7 @@ description: >-
 
 # Service manager
 
-Every server an agent starts on this machine is `rundock ensure`, and it stays detached. Do not run `pnpm dev`, `astro dev`, vite, next, or `npm start` in the agent terminal. A card with `observed: true` was found after a bare start. Stop it and `ensure` again so the card has a log.
+Every server an agent starts on this machine goes through Rundock and stays detached. Do not run `pnpm dev`, `astro dev`, vite, next, or `npm start` in the agent terminal, and **never spawn a duplicate Rundock server card** when a matching running **or stopped** server card already exists. A card with `observed: true` was found after a bare start. Stop it and `ensure` again so the card has a log.
 
 A service that can have more than one process on one machine follows the OpenShellOrg Service Manager standard. That page is the rule. Do not copy it into the tool's docs. Cite `SM-n`.
 
@@ -23,7 +23,23 @@ House pointer: `general/service-manager.md`.
 
 ## Project dev servers, app servers, and previews
 
-An agent that starts a dev server, app server, or preview (vinxi, vite, next, `pnpm dev`, `npm start`, and the same kind of command) starts it through Rundock when `rundock` is on `PATH`. The launcher is `rundock`. `rundock ensure` reuses, wakes, or starts the card. `rundock serve` is that same engine's detach, status, and stop surface. `rundock folder` serves a built preview folder. The MCP tool `rundock_ensure` and HTTP `POST /v1/cards/ensure` are clients of that engine.
+An agent that needs a dev server, app server, or preview (vinxi, vite, next, `pnpm dev`, `npm start`, and the same kind of command) uses Rundock when `rundock` is on `PATH`.
+
+### Step 1: Check existing server cards first (mandatory)
+
+Before calling `ensure`, **inspect existing Rundock cards** so you reuse a live server or turn on a stopped one instead of creating a duplicate:
+
+1. **MCP first (preferred):** call `rundock_status` (optionally with `project`). If the `rundock` MCP server is not available in your harness, configure `rundock mcp` (stdio) or flag it to the user.
+2. **Read-only state file fallback (zero shell churn):** if MCP is unavailable, read `<stateDir>/registry.json` directly (Windows: `%LOCALAPPDATA%\DevCentr\Rundock\registry.json`; Unix: `$XDG_STATE_HOME/rundock/registry.json` or `~/.local/state/rundock/registry.json`) and check `cards[]` (`id`, `project`, `variant`, `name`, `status`, `port`, `url`, `cwd`, `command`). Never write `registry.json` by hand.
+3. **CLI fallback:** `rundock status -json`.
+
+Then pick the first matching action (compare `cwd` / `worktree.path` case-insensitively on Windows so `Z:\...` and `z:\...` match):
+
+- **Matching card is `running`:** reuse its `url` and `port` (optionally subscribe via `rundock_subscribe`). **Do not spawn a new server.**
+- **Matching card is `stopped`, `exited`, or `frozen`:** turn that existing card back on via `rundock_control` (`action: "restart"` or `"wake"`) or `rundock restart <id>` / `rundock wake <id>`. **Do not spawn a new card when a stopped card fits the bill.**
+- **No matching card exists:** only then start one with `rundock_ensure` / `rundock ensure` (or `rundock_folder` / `rundock folder` for a built preview). Use a canonical role name (`web`, `api`, `docs`, or the `.devcentr.sdl` name) — **never** pass a harness/agent name as `--name` (such as `agy`, `antigravity-ide`, `cursor`, `claude`), which creates a new card key and spawns duplicates.
+
+`rundock serve` is that same engine's detach, status, and stop surface. `rundock folder` serves a built preview folder. The MCP tools (`rundock_status`, `rundock_control`, `rundock_subscribe`, `rundock_ensure`, `rundock_folder`) and HTTP `POST /v1/cards/ensure` are clients of that engine.
 
 Run the CLI with its working directory set to the project. The CLI records that directory as `cwd`.
 
@@ -97,6 +113,6 @@ The first screen of that command follows skill `new-user-text`, and the words li
 
 ## Do not
 
-Do not start a project dev server, app server, or preview with a bare shell when `rundock` is available. Do not write `registry.json` by hand. Do not add a second start script beside `rundock`.
+Do not start a project dev server, app server, or preview with a bare shell when `rundock` is available. Do not spawn a new Rundock server card when a matching running **or stopped** card already exists for that project/worktree. Do not pass a harness/agent name (`agy`, `antigravity-ide`, `cursor`, etc.) as `--name` when calling `rundock ensure`. Do not write `registry.json` by hand (reading it as a fallback when MCP is unavailable is fine). Do not add a second start script beside `rundock`.
 
 Do not make the process id the way a person stops an instance. Do not leave a detached instance's output only in a terminal that has already returned. Do not invent a second id scheme beside `1` and `server 1`. Do not keep the manager running after the last instance is gone.
