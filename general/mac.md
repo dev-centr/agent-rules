@@ -6,7 +6,7 @@ Use this file when `ENVIRONMENT = mac` in your profile (or when you are clearly 
 
 - Assume a modern **macOS** release. Recommend **Nushell** (`nu`) as the default shell (Dev-Centr standard), not zsh, for user-facing workflows—unless the user explicitly wants zsh/bash for a task.
 - After installing tools that modify your shell environment, **open a new terminal** or reload config so `PATH` updates apply.
-- **CLI registration:** CLIs we ship register in the OpenShellOrg canonical shim directory (`~/.local/bin` or `$XDG_BIN_HOME` for user scope); they do not append a private install folder to `PATH`. Skill `cli-shims`; detail `general/cli-shims.md`.
+- **CLI registration:** CLIs we ship register in the FreeCLI canonical shim directory (`~/.local/bin` or `$XDG_BIN_HOME` for user scope); they do not append a private install folder to `PATH`. Skill `cli-shims`; detail `general/cli-shims.md`.
 
 ## Node and Python tooling
 

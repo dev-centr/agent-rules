@@ -26,7 +26,7 @@ If the local clone is missing, clone `https://github.com/dev-centr/general-knowl
 - Copy the matching **delivery-class** auxiliary matrix (desktop / web / mobile) into the project plan; ship Band A before calling 1.0.
 - On **Windows GUI apps**, plan MSI/MSIX or winget-friendly installers and auto-update (or Store/winget updates) before calling 1.0 done.
 - For **every GUI app**, follow skill `gui-updates-and-diagnostics` (`general/gui-updates-and-diagnostics.md`): include rotating logs with startup banner, redacted **Copy debug info** + **Export debug dump…**, clickable log links, and the standardized 3-card Settings **Updates & Diagnostics** layout backed by `dev-centr/app-essentials`, `dlang-supplemental/dui`, and `dev-centr/configui-binders`.
-- Public CLI commands (including a GUI app that ships one) are registered in the OpenShellOrg canonical shim directory — not by appending a private install folder to `PATH`. Skill `cli-shims`; detail `general/cli-shims.md`.
+- Public CLI commands (including a GUI app that ships one) are registered in the FreeCLI canonical shim directory — not by appending a private install folder to `PATH`. Skill `cli-shims`; detail `general/cli-shims.md`.
 - On **macOS/Linux GUI apps**, prefer Store/Sparkle/Homebrew or distro/Flatpak/AppImage; never overwrite a running binary—quit → replace → relaunch (or let the package manager stop/start).
 - Stamp build metadata at CI/compile time; About, `--version`, crash headers, and updaters must share one version truth (skill `version-source`; detail `general/version-source.md`).
 - Prefer platform-native distribution first; add in-app updaters when channels or UX require it.

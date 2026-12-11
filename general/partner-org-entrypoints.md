@@ -6,12 +6,12 @@ When listing **other organizations** in site or docs chrome — footers, “Part
 
 | Priority | URL |
 | --- | --- |
-| 1 | Public **org homepage** / marketing site (e.g. `https://openshellorg.github.io/`, `https://devcentr.org`) |
+| 1 | Public **org homepage** / marketing site (e.g. `https://freecli.github.io/`, `https://devcentr.org`) |
 | 2 | GitHub org URL **only if** there is no public homepage |
 
 ## Do not
 
-- Stack **homepage + docs hub + GitHub** for the same org in one strip (e.g. OpenShellOrg · OSO Docs · `openshellorg`)
+- Stack **homepage + docs hub + GitHub** for the same org in one strip (e.g. FreeCLI · FreeCLI Docs · `FreeCLI`)
 - Duplicate **docs** next to a homepage that already routes to docs
 - Use a **repo URL** when the org homepage exists
 

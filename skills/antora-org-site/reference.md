@@ -11,7 +11,7 @@ If an organization already publishes a **central public Antora site**, do **not*
 | Org | Public Antora hub |
 |-----|-------------------|
 | `dev-centr` | https://docs.devcentr.org (`dev-centr/docs` playbook) |
-| `openshellorg` | https://docs.opensh.org |
+| `freecli` | https://docs.freecli.org |
 | `dlang-supplemental` | https://dlang-supplemental.github.io/docs |
 | `antora-supplemental` | https://docs.antora-supplemental.org |
 

@@ -14,7 +14,7 @@ description: >-
 
 # Demo site wiring
 
-Standing UX for **interactive explainers / product-idea demos** on owned org sites (DevCentr, HCI-Nerdz, OpenShellOrg, and related owned orgs). Org policy companion: `agents/demos-and-push.md`.
+Standing UX for **interactive explainers / product-idea demos** on owned org sites (DevCentr, HCI-Nerdz, FreeCLI, and related owned orgs). Org policy companion: `agents/demos-and-push.md`.
 
 **Auto-apply on new UI concepts.** When inventing or shipping a new UI concept / idea (interactive explainer, layout mode, chrome idea, spatial or windowing concept, product-idea desk, and similar), load this skill and stand up or update demos + org demos indexes as **part of that work** — not an optional afterthought the human must remember to request.
 

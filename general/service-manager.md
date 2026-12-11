@@ -1,7 +1,7 @@
 # Service manager
 
-A service that can run more than once follows the **OpenShellOrg Service Manager standard**: https://docs.opensh.org/open-shell-org/standard-service-manager/
-(source: https://github.com/openshellorg/docs/blob/main/docs/modules/ROOT/pages/standard-service-manager.adoc).
+A service that can run more than once follows the **FreeCLI Service Manager standard**: https://docs.freecli.org/freecli/standard-service-manager/
+(source: https://github.com/FreeCLI/docs/blob/main/docs/modules/ROOT/pages/standard-service-manager.adoc).
 
 The standard is canonical. Do not copy it here. Read it when a command starts a process that is not a singleton.
 

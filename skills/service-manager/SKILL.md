@@ -13,11 +13,11 @@ description: >-
 
 Every server an agent starts on this machine goes through Rundock and stays detached. Do not run `pnpm dev`, `astro dev`, vite, next, or `npm start` in the agent terminal, and **never spawn a duplicate Rundock server card** when a matching running **or stopped** server card already exists. A card with `observed: true` was found after a bare start. Stop it and `ensure` again so the card has a log.
 
-A service that can have more than one process on one machine follows the OpenShellOrg Service Manager standard. That page is the rule. Do not copy it into the tool's docs. Cite `SM-n`.
+A service that can have more than one process on one machine follows the FreeCLI Service Manager standard. That page is the rule. Do not copy it into the tool's docs. Cite `SM-n`.
 
-https://docs.opensh.org/open-shell-org/standard-service-manager/
+https://docs.freecli.org/freecli/standard-service-manager/
 
-Source: https://github.com/openshellorg/docs/blob/main/docs/modules/ROOT/pages/standard-service-manager.adoc
+Source: https://github.com/FreeCLI/docs/blob/main/docs/modules/ROOT/pages/standard-service-manager.adoc
 
 House pointer: `general/service-manager.md`.
 

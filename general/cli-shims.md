@@ -1,9 +1,9 @@
 # CLI shims
 
-CLIs we ship, and apps that expose a public command, register that command through the **OpenShellOrg CLI Shims standard**: https://docs.opensh.org/open-shell-org/standard-cli-shims/
-(source: https://github.com/openshellorg/docs/blob/main/docs/modules/ROOT/pages/standard-cli-shims.adoc).
-Conformance: https://docs.opensh.org/open-shell-org/certification-cli-shims/
-(source: https://github.com/openshellorg/docs/blob/main/docs/modules/ROOT/pages/certification-cli-shims.adoc).
+CLIs we ship, and apps that expose a public command, register that command through the **FreeCLI CLI Shims standard**: https://docs.freecli.org/freecli/standard-cli-shims/
+(source: https://github.com/FreeCLI/docs/blob/main/docs/modules/ROOT/pages/standard-cli-shims.adoc).
+Conformance: https://docs.freecli.org/freecli/certification-cli-shims/
+(source: https://github.com/FreeCLI/docs/blob/main/docs/modules/ROOT/pages/certification-cli-shims.adoc).
 
 The standard is canonical. Do not copy it here. Read it when writing an installer, package, or `PATH` hook, or when a shipped command is not found on `PATH`.
 

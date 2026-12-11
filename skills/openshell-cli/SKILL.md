@@ -7,23 +7,23 @@ description: >-
   shim directory, osh-shim, or .shim.kdl.
 ---
 
-# OpenShellOrg CLI
+# FreeCLI CLI
 
-A CLI uses the OpenShellOrg standards and the prohelp library. Detail: `general/openshell-cli.md`. Do not invent a second help screen in source code.
+A CLI uses the FreeCLI standards and the prohelp library. Detail: `general/openshell-cli.md`. Do not invent a second help screen in source code.
 
 ## Before writing the command
 
 Read the page that matches the change:
 
-- What it prints: [CLI Output](https://docs.opensh.org/open-shell-org/standard-cli-output/) (`CO-n`). House pointer `general/cli-output.md`.
-- Help: [CLI Help](https://docs.opensh.org/open-shell-org/standard-cli-help/) (`CH-n`).
-- Which arguments are a usage error: [CLI Dispatch](https://docs.opensh.org/open-shell-org/standard-cli-dispatch/) (`CD-n`).
-- More than one running process: skill `service-manager` and [Service Manager](https://docs.opensh.org/open-shell-org/standard-service-manager/) (`SM-n`).
-- How the command gets on `PATH`: skill `cli-shims` and [CLI Shims](https://docs.opensh.org/open-shell-org/standard-cli-shims/) (`SH-n`). House pointer `general/cli-shims.md`.
+- What it prints: [CLI Output](https://docs.freecli.org/freecli/standard-cli-output/)/ (`CO-n`). House pointer `general/cli-output.md`.
+- Help: [CLI Help](https://docs.freecli.org/freecli/standard-cli-help/)/ (`CH-n`).
+- Which arguments are a usage error: [CLI Dispatch](https://docs.freecli.org/freecli/standard-cli-dispatch/)/ (`CD-n`).
+- More than one running process: skill `service-manager` and [Service Manager](https://docs.freecli.org/freecli/standard-service-manager/)/ (`SM-n`).
+- How the command gets on `PATH`: skill `cli-shims` and [CLI Shims](https://docs.freecli.org/freecli/standard-cli-shims/)/ (`SH-n`). House pointer `general/cli-shims.md`.
 
 ## Which library
 
-- A new D command uses [prohelp-cli](https://github.com/openshellorg/prohelp-cli) and arsd.cli, and depends on [prohelp](https://github.com/openshellorg/prohelp). The router parses and runs. Prohelp renders help.
+- A new D command uses [prohelp-cli](https://github.com/FreeCLI/prohelp-cli) and arsd.cli, and depends on [prohelp](https://github.com/FreeCLI/prohelp). The router parses and runs. Prohelp renders help.
 - A D command that already has a parser calls `prohelp.intercept` on the argument list before that parser, with the authored `help.sdl` passed in (`InterceptConfig.fromContent` or `fromFile`). Bare invocation and `?`, `help`, `-h`, and `-help` render that file.
 - Node, or any other language, ships the same `help.sdl` and renders it with the `prohelp` executable (`prohelp -f <file> ?`). It does not keep a `printHelp` string.
 

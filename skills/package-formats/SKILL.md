@@ -21,7 +21,7 @@ Architectures come from skill `release-targets`. CI wiring comes from skill `pol
 
 ## Agent rules
 
-- Public CLI commands are registered in the OpenShellOrg canonical shim directory; packages and installers do not append a private install folder to `PATH`. Skill `cli-shims`; detail `general/cli-shims.md`.
+- Public CLI commands are registered in the FreeCLI canonical shim directory; packages and installers do not append a private install folder to `PATH`. Skill `cli-shims`; detail `general/cli-shims.md`.
 - Publishing to winget-pkgs, the AUR, homebrew-core, or nixpkgs: do not submit until the person asks. When they ask, open the pull request yourself and return its URL. A local manifest is not a submission. Dev-Centr winget updates use the organization secret `WINGET_TOKEN`. Do not create a repository token. Detail: `general/winget-submission.md`.
 - Generate tap formulas, PKGBUILD, `.SRCINFO` and Nix sources from `SHA256SUMS` with scripts in `packaging/`. Do not hand-edit checksums.
 - A missing tap-push token warns and documents the manual bump; it never fails the release.

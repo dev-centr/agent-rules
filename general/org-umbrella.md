@@ -21,7 +21,7 @@ Sourced 2026-12-06 from `{org}/agent-rules` wrappers present on the desktop hive
 | `HCI-Nerdz` | Wrapper on the desktop; named in `agents/demos-and-push.md` |
 | `LinxPhotos` | Wrapper on the desktop |
 | `nonprofit-resources` | Wrapper on the desktop |
-| `openshellorg` | Named throughout this repository (docs.opensh.org, `agents/demos-and-push.md`, Antora hub list). No `openshellorg/agent-rules` wrapper was present on the desktop on 2026-12-06; the newer wrapper is under `freecli` |
+| `openshellorg` | Named throughout this repository (docs.freecli.org, `agents/demos-and-push.md`, Antora hub list). No `openshellorg/agent-rules` wrapper was present on the desktop on 2026-12-06; the newer wrapper is under `freecli` |
 | `PolyglotScan` | Wrapper on the desktop |
 | `repolab-dev` | Wrapper on the desktop |
 | `userdata-cloud` | Wrapper on the desktop; named in `general/org-mail-addresses.md` |

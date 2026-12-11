@@ -1,6 +1,6 @@
 # Demos + push (owned orgs)
 
-**Scope:** owned orgs only - DevCentr, HCI-Nerdz, OpenShellOrg, and related owned orgs. This is **not** a default for every AI user; it is house workflow for these orgs.
+**Scope:** owned orgs only - DevCentr, HCI-Nerdz, FreeCLI, and related owned orgs. This is **not** a default for every AI user; it is house workflow for these orgs.
 
 Skill body: **`demo-site-wiring`**. End-of-run close-out: skill **`git-commit`** / `general/end-of-run.md` (push only when asked — skill **`push-code`**).
 

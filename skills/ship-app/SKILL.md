@@ -17,7 +17,7 @@ If `$CODE_ROOT/github.com/dev-centr/general-knowledge` is missing, clone `https:
 
 When the product is a **publishable library** (or depends on an owned/unpublished library), also load skill `library-registry-choice` before locking dependency metadata.
 
-**Language:** libraries, runtimes, frameworks and CLIs use the org's primary language from its design docs (for example D for openshellorg and dlang-supplemental). If the design docs do not settle it, ask the human. Never default to TypeScript. The SolidStart/pnpm web stack from skill `bootstrap-org` applies only to sites, docs and web apps.
+**Language:** libraries, runtimes, frameworks and CLIs use the org's primary language from its design docs (for example D for FreeCLI and dlang-supplemental). If the design docs do not settle it, ask the human. Never default to TypeScript. The SolidStart/pnpm web stack from skill `bootstrap-org` applies only to sites, docs and web apps.
 
 ## Local source of truth
 
@@ -45,7 +45,7 @@ Windows GUI: plan MSI/MSIX or winget-friendly installers and auto-update (or Sto
 
 Package format defaults per artifact type (CLI, GUI, library, service, SDK), with reasons: skill `package-formats` (explanation: https://docs.devcentr.org/general-knowledge/explanation/architecture/distribution-and-packaging/package-formats-by-software-type/).
 
-**CLI registration:** installers and packages that expose a public command register it in the OpenShellOrg canonical shim directory. They do not append the application's private install folder to `PATH`. Raw `PATH` mutation is a legacy escape hatch only. Skill `cli-shims`; detail `general/cli-shims.md`.
+**CLI registration:** installers and packages that expose a public command register it in the FreeCLI canonical shim directory. They do not append the application's private install folder to `PATH`. Raw `PATH` mutation is a legacy escape hatch only. Skill `cli-shims`; detail `general/cli-shims.md`.
 
 **Config files:** if the app reads or writes config files or config keys, load skill `config-file-ownership` when you create them and when you change them later. Update `.devcentr/file-ownership.sdl` in the same change. Do not keep a second list.
 

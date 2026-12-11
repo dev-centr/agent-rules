@@ -78,7 +78,7 @@ Pushing a **component** repo updates content on the next hub build — it does *
 
 ## Partner footers (related / partner strips)
 
-**One entry point per org** in `footer-content.hbs` and mirrored site footers: prefer the public org homepage; GitHub only when there is no homepage. Do **not** stack homepage + docs hub + GitHub for the same org (no “OSO Docs” beside OpenShellOrg, no “DevCentr Docs” beside DevCentr). Detail: `general/partner-org-entrypoints.md`.
+**One entry point per org** in `footer-content.hbs` and mirrored site footers: prefer the public org homepage; GitHub only when there is no homepage. Do **not** stack homepage + docs hub + GitHub for the same org (no “OSO Docs” beside FreeCLI, no “DevCentr Docs” beside DevCentr). Detail: `general/partner-org-entrypoints.md`.
 
 ## Deduplicate / migrate (cutover order)
 

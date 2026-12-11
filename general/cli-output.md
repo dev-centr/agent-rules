@@ -1,7 +1,7 @@
 # CLI output
 
-CLIs we build follow the **OpenShellOrg CLI Output standard**: https://docs.opensh.org/open-shell-org/standard-cli-output/
-(source: https://github.com/openshellorg/docs/blob/main/docs/modules/ROOT/pages/standard-cli-output.adoc).
+CLIs we build follow the **FreeCLI CLI Output standard**: https://docs.freecli.org/freecli/standard-cli-output/
+(source: https://github.com/FreeCLI/docs/blob/main/docs/modules/ROOT/pages/standard-cli-output.adoc).
 
 The standard is canonical. Do not copy it here; read it when designing what a command prints. Short version:
 
