@@ -21,7 +21,7 @@ Style enforcement means any of these:
 - New repos get no formatter step in CI, no format hook, and no style-only lint rules. A formatter config file is optional.
 - Edits keep the diff minimal and match the layout around them. Leave existing line breaks, grouping, and indentation alone, even when a formatter would change them.
 - Run a formatter only when the user asks, and then only on the files they name.
-- If a repo already enforces style, report it and ask before removing it. The user's own orgs were swept on 2026-12-12.
+- If a repo already enforces style, report it and ask before removing it.
 
 ## Why
 
