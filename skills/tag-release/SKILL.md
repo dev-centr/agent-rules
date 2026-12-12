@@ -94,7 +94,7 @@ git push origin "v$Version"
 
 6. If GitHub Releases or Actions consumers exist → [github.md](github.md) (immutable release, then move `vX` / `vX.Y`).
 7. If a range-resolving registry is the install path → [registries.md](registries.md).
-8. If P has downstream playbooks/hubs/libraries (especially Antora extensions, **`facto-stack`**, UI bundles) → skill **`update-consumers`**; do not stop at “tag pushed.” Hub **`repository_dispatch`** notify (optional CI) rebuilds aggregators but **does not** bump their lockfile pins.
+8. If P has downstream playbooks/hubs/libraries (especially Antora extensions, **`facto-stack`**, UI bundles) → skill **`update-consumers`**; do not stop at “tag pushed.” Signal consumers from the release workflow itself, after rolling aliases move (a `needs: release` job; `repository_dispatch` to rebuild hubs, skill **`subscribe-docs-hub-rebuild`**). Hubs on a rolling pin refresh their lock on that dispatch; exact pins still need `update-consumers`.
 9. Report: immutable tag URL, public label, which rolling aliases moved, registry URL if any, and consumer fan-out summary (repos bumped / skipped / discovery gaps).
 
 ## Do not

@@ -83,9 +83,19 @@ Do **not** assume GitHub repository topics unless a loaded specialization define
 4. Commit/push each consumer per `push-code`.
 5. Report: specializations loaded, direct consumers, intermediates released, second-hop updates, discovery gaps fixed.
 
+## Signal consumers that rebuild (required)
+
+Bumping a pin is not the whole job. When a consumer **builds and deploys itself** (docs hub, site, bundle, image) and tracks a **rolling** line (tag, branch, `vN` alias, `^` range), the producer must **signal** it when the dependency releases, or the consumer keeps serving the old version until someone pushes.
+
+* Signal from the producer's release workflow, after the artifact and rolling alias exist: `repository_dispatch` (or `workflow_dispatch` via API) to each consumer, with a consumer-side listener. Do not rely on polling, on an agent remembering, or on a push-to-main hook that fires before the tag.
+* The consumer must also **re-resolve the rolling pin** (`--frozen-lockfile` and lock files pin the old resolved sha) and commit the refreshed lock after a green build.
+* Keep the consumer list in one reusable workflow, not copied per producer. Report producers or consumers missing the wiring and any unset dispatch secret (the human creates tokens; skill `human-task-list`).
+* Antora hubs: skill `subscribe-docs-hub-rebuild` (listener, lock refresh, reusable dispatch, traps). Ecosystem specializations may add their own signal mechanism.
+
 ## Anti-patterns
 
 - Hard-coding Antora (or any one ecosystem) rules in this skill
 - Skipping the specialization scan because “we already know the consumers”
 - Bumping an intermediate and skipping *its* consumers when a release/rolling tag moved
 - Stopping at layer one when consumers-of-consumers must move
+- Assuming a consumer rebuild picks up a moved rolling tag (a frozen lock keeps the old sha) or that a green notify job means someone was notified (an unset token no-ops)

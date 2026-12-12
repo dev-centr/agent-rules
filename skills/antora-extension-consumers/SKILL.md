@@ -91,10 +91,10 @@ Two complementary mechanisms—use **both** after shipping extension or pack cha
 
 | Mechanism | What it does | When |
 | --- | --- | --- |
-| **`repository_dispatch`** (`extension-updated` / `docs-source-updated`) | Pokes the hub playbook repo to run a full Antora deploy | Optional CI in each source/extension (`notify-docs-hub*.yml`); needs org/repo secret `DOCS_DISPATCH_TOKEN`. Does **not** change hub lockfile pins. |
+| **`repository_dispatch`** (`extension-updated` / `docs-source-updated`) | Pokes the hub playbook repo to run a full Antora deploy | Producer release workflow calls `antora-supplemental/.github` `docs-hub-extension-dispatch.yml`; needs secret `DOCS_DISPATCH_TOKEN`. Hubs refresh only the rolling `facto-stack#v0.5` lock entry on `extension-updated`; exact pins stay put. See `subscribe-docs-hub-rebuild`. |
 | **`update-consumers` + this skill** | BFS discover via `topic:*`, bump git/npm pins, changelog, push consumer repos | After semver release, rolling line move, or **facto-stack** tag bump that changes member pins inside the pack. Required for hubs pinned to `@antora-supplemental/facto-stack#vX.Y.Z`. |
 
-Pack rule: member extension notify → hub may rebuild **unchanged** graph until **facto-stack** releases and **`topic:facto-stack`** hubs commit a new pack pin. Direct-extension hubs (`topic:<repo>`) need pin bumps via fan-out, not only dispatch.
+Pack rule: member extension releases do not signal hubs; bump the member pin inside **facto-stack**, release it (its release workflow signals the hubs, and the hubs re-resolve the rolling `#v0.x` lock). Direct-extension hubs (`topic:<repo>`) with exact pins need pin bumps via fan-out, not only dispatch.
 
 Templates: `antora-workflow-templates` (`notify-docs-hub-extension.yml`, `install-notify-docs-hub-extension.mjs`). Architecture: antora-supplemental/docs `site-rebuild.adoc`.
 

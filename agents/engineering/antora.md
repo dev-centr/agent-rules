@@ -51,6 +51,8 @@ When the user or task names **antora-solidstart**, **antora-next** (deprecated a
 
 Multi-repo hubs rebuild on **`repository_dispatch`** (star topology). Dev-Centr hub (`dev-centr/docs`) listens for `extension-updated` and **`link-cache-invalidate`** (surgical link-validator env from payload). Default caller: reusable workflow + secret **`DOCS_HUB_DISPATCH_TOKEN`** — skill **`docs-hub-link-invalidate`**.
 
+**Release signal (producer → every hub).** When facto-stack or Valentus releases or moves a rolling tag, its release workflow calls the org reusable `docs-hub-extension-dispatch.yml` (secret `DOCS_DISPATCH_TOKEN`), and each hub rebuilds on `extension-updated`, refreshing the rolling facto-stack lock first. Skill **`subscribe-docs-hub-rebuild`** (section "Rolling-pin hubs").
+
 ## Extension consumers (discovery + recursive updates)
 
 Antora topic/pin rules: skill **`antora-extension-consumers`** (topic = upstream **repo name**, not `uses-*`; **provider rule** — a facto-stack hub tags `facto-stack` only, not pack members or `valentus-theme`). Recursive fan-out for any lib: skill **`update-consumers`** (scans for specializations such as `antora-extension-consumers`). Hub topic checklist: antora-supplemental/docs `hub-github-topics.adoc`.
