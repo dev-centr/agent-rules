@@ -13,7 +13,7 @@ Build speedups use the separate **Actions cache** (`actions/cache`, `cache: pnpm
 
 ## Split fast CI from heavy packaging
 
-Keep **fast, artifact-free** checks on `push` and `pull_request`: lint, typecheck, unit tests, encoding guard, and similar. These workflows should not upload installers, multi-OS packs, or large site bundles.
+Keep **fast, artifact-free** checks on `push` and `pull_request`: correctness lint (not style or formatter checks; see `general/no-style-enforcement.md`), typecheck, unit tests, encoding guard, and similar. These workflows should not upload installers, multi-OS packs, or large site bundles.
 
 Run **heavy packaging** (desktop installers, multi-OS release matrices, large artifact uploads) only on:
 

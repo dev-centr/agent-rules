@@ -5,6 +5,7 @@
 defaults {
 	forge "github"
 	package_manager "pnpm"
+	// Formatter is for manual runs only; do not wire it into CI or hooks (general/no-style-enforcement.md).
 	formatter "dprint"
 	gitignore "allow-list"
 	node "current-lts"
