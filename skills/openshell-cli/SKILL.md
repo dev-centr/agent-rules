@@ -16,6 +16,7 @@ A CLI uses the FreeCLI standards and the prohelp library. Detail: `general/opens
 Read the page that matches the change:
 
 - What it prints: [CLI Output](https://docs.freecli.org/freecli/standard-cli-output/)/ (`CO-n`). House pointer `general/cli-output.md`.
+- Console text (`CO-21` to `CO-26`): on Windows write UTF-16 with `WriteConsoleW` to a console and raw UTF-8 (no BOM) to files and pipes, and never change the console code page. A D tool imports `prohelp.termout` (in the next prohelp release) instead of the output names in `std.stdio`. See [Text encoding](https://docs.freecli.org/freecli/standard-cli-output.html#_text_encoding).
 - Help: [CLI Help](https://docs.freecli.org/freecli/standard-cli-help/)/ (`CH-n`).
 - Which arguments are a usage error: [CLI Dispatch](https://docs.freecli.org/freecli/standard-cli-dispatch/)/ (`CD-n`).
 - More than one running process: skill `service-manager` and [Service Manager](https://docs.freecli.org/freecli/standard-service-manager/)/ (`SM-n`).
