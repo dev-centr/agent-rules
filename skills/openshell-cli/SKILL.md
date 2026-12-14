@@ -35,6 +35,8 @@ Creating or changing `help.sdl` loads skill `config-file-ownership` and updates 
 
 ## Help file
 
-The file is SDL because prohelp reads SDL. The root is `command "<name>"` with `summary`, `description`, and `section` blocks for the jobs a new person does first (`start`, then the other groups). The first section is the start path from skill `new-user-text`. Later sections follow conceptual order (skill `conceptual-order-help`): simpler jobs with fewer dependencies first. A service start section matches the Service Manager card: background by default, the id, the stop command, and `-listen`.
+The file is SDL because prohelp reads SDL. The root is `command "<name>"` with `summary`, `description`, and `section` blocks. Each `section` block is a **topic** (help is a directory of topics); a *section* is a labeled zone of the rendered page (the grey divider label). Do not add a `start` topic. The first topic is `examples`: the commands a new person tries first, as `example` lines (the start path from skill `new-user-text`). The tool's commands are children of a `commands` topic, which prohelp lists under a *Commands* label. Order commands by conceptual dependency, least dependent first (skill `conceptual-order-help`), and declare what each builds on with `depends-on "<sibling>"` so prohelp keeps that order and `prohelp check` catches cycles and stale names. Other topics follow the same conceptual order. A service start topic matches the Service Manager card: background by default, the id, the stop command, and `-listen`.
+
+Help shows the consuming program's version. Pass it from the version source at build time with `InterceptConfig.withVersion(import("VERSION"))` (prohelp 0.6.0+); never write it in `help.sdl`.
 
 Cite `CO-n`, `CH-n`, `CD-n`, `SM-n`, and `SH-n` in the change notes. Do not paste those standards into the tool's repository.

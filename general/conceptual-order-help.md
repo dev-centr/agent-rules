@@ -19,7 +19,7 @@ This applies to any commonplace help system: CLI help (`--help`, `help.sdl`), a 
 
 - Skill `new-user-text` still owns the first screen: what it does, the actions to try, then the rest. Conceptual order applies to the body of the manual and to how topics are sequenced after that start path.
 - Published pages still follow `general/documentation.md` (audience, Diátaxis). A tutorial or explanation uses conceptual order. A pure reference table may stay alphabetical or grouped by flag, but the pages or sections that teach those flags still introduce simpler ideas first.
-- CLI help in `help.sdl` (skill `openshell-cli`) uses the same order inside `section` blocks: the start path first, then jobs from simpler to more dependent.
+- CLI help in `help.sdl` (skill `openshell-cli`) uses the same order. The `examples` topic comes first (there is no `start` topic). Commands under the `commands` topic go from least to most dependent, and each declares what it builds on with `depends-on` so prohelp renders that order and `prohelp check` flags cycles. Other topics go from simpler to more dependent.
 - A public README (skill `public-readme`) is an entry point, not a full manual. Its usage section still starts with the simplest first commands.
 
 ## Do not
