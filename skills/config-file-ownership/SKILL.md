@@ -13,7 +13,7 @@ description: >-
 
 Detail: `general/config-file-ownership.md`. Shared filename glyphs: `catalogs/file-roles.sdl`. Per repo: `.devcentr/file-ownership.sdl`. Both stay SDL while their readers read SDL.
 
-Switchyard (`dev-centr/switchyard`) is the only program that applies Explorer icons and Windows associations from those files. UniConfig keeps the edit schema. OpenShell config-lifecycle keeps key status. Point at those books. Do not copy them, and do not start a third list.
+Switchyard (`dev-centr/switchyard`) is the only program that applies Explorer icons and Windows associations from those files. UniConfig keeps the edit schema. FreeCLI config-lifecycle keeps key status. Point at those books. Do not copy them, and do not start a third list.
 
 ## When
 

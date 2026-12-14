@@ -12,7 +12,7 @@ A CLI we build uses the FreeCLI standards and the prohelp library. Do not hand-w
 
 Console text (`CO-21` to `CO-26`): on Windows write UTF-16 with `WriteConsoleW` to a console and raw UTF-8 (no BOM) to files and pipes, and never change the console code page. A D tool imports `prohelp.termout` (in the next prohelp release) instead of the output names in `std.stdio`. See [Text encoding](https://docs.freecli.org/freecli/standard-cli-output.html#_text_encoding).
 
-Skill: `openshell-cli`. Order the topics in `help.sdl` in conceptual order (skill `conceptual-order-help`): simpler concepts with fewer dependencies first. The command's `--version` output comes from the project's version source (skill `version-source`; detail `general/version-source.md`), not a handwritten string.
+Skill: `freecli-cli` (formerly `openshell-cli`; the OpenShell name is retired). Order the topics in `help.sdl` in conceptual order (skill `conceptual-order-help`): simpler concepts with fewer dependencies first. The command's `--version` output comes from the project's version source (skill `version-source`; detail `general/version-source.md`), not a handwritten string.
 
 Libraries:
 

@@ -20,7 +20,7 @@ This is for any commonplace help system — CLI help, a local man page, a user g
 3. Let later sections assume earlier ones. Do not make an earlier section require a later one.
 4. Keep the first pass readable top to bottom. Link back from advanced topics; do not force a forward jump for required meaning.
 
-Skill `new-user-text` still owns the first screen (what it does, then the actions to try). After that start path, sequence the remaining topics by conceptual dependency. In `help.sdl` the actions to try are the `examples` topic, and commands under the `commands` topic declare `depends-on` so they render least dependent first (skill `openshell-cli`).
+Skill `new-user-text` still owns the first screen (what it does, then the actions to try). After that start path, sequence the remaining topics by conceptual dependency. In `help.sdl` the actions to try are the `examples` topic, and commands under the `commands` topic declare `depends-on` so they render least dependent first (skill `freecli-cli`).
 
 ## Exception
 
@@ -31,6 +31,6 @@ A pure reference table may stay alphabetical or grouped by flag. The pages or se
 ## Related
 
 - Skill `new-user-text` and `general/new-user-text.md` — first screen and glosses
-- Skill `openshell-cli` — `help.sdl` section order
+- Skill `freecli-cli` — `help.sdl` section order
 - Skill `public-readme` — usage section of a repo face
 - `general/documentation.md` — audience and Diátaxis

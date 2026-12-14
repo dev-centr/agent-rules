@@ -109,7 +109,7 @@ Every other service you are writing follows the standard below. Read it before w
 
 One manager holds the set. It starts with the first instance and exits when the last one is gone. The person does not start the manager by a separate name.
 
-The first screen of that command follows skill `new-user-text`, and the words live in `help.sdl` rendered by prohelp (skill `openshell-cli`). The sentence says the instance is in the background, or that this window is showing it. The id and the stop command come next.
+The first screen of that command follows skill `new-user-text`, and the words live in `help.sdl` rendered by prohelp (skill `freecli-cli`). The sentence says the instance is in the background, or that this window is showing it. The id and the stop command come next.
 
 ## Do not
 

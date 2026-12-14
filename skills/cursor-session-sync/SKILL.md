@@ -29,7 +29,7 @@ A boundary is the CLI build where a rule starts. Later builds keep that rule unt
 
 ## Install
 
-`cursor-session-sync install` copies the program into the utilities folder and registers an OpenShell shim. It does not append an install folder to PATH.
+`cursor-session-sync install` copies the program into the utilities folder and registers a FreeCLI shim. It does not append an install folder to PATH.
 
 ## Permissions are separate
 

@@ -65,4 +65,4 @@ Search source for SemVer literals (`0.1.6`, `1.2.3`, and the like). A match that
 ## Related
 
 - Skill `version-source`
-- Skills `tag-release`, `ship-app`, `polyglot-ci`, `publish-to-dub`, `library-registry-choice`, `openshell-cli`
+- Skills `tag-release`, `ship-app`, `polyglot-ci`, `publish-to-dub`, `library-registry-choice`, `freecli-cli`

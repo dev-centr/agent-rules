@@ -34,4 +34,4 @@ Search source for SemVer literals. Any match that is not a dependency pin or a d
 
 ## Related
 
-- Skills `tag-release`, `ship-app`, `polyglot-ci`, `publish-to-dub`, `library-registry-choice`, `openshell-cli`
+- Skills `tag-release`, `ship-app`, `polyglot-ci`, `publish-to-dub`, `library-registry-choice`, `freecli-cli`

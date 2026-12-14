@@ -42,7 +42,7 @@ A pure reference table may stay alphabetical or grouped by flag. The pages or se
 
 * Skill `new-user-text` still owns the first screen: what the thing does, the actions to try, then the rest. Conceptual order applies after that start path.
 * Published pages still follow `general/documentation.md` (audience, Diátaxis).
-* CLI help in `help.sdl` uses the same order inside `section` blocks (skill `openshell-cli`).
+* CLI help in `help.sdl` uses the same order inside `section` blocks (skill `freecli-cli`).
 * A public README is an entry point, not a full manual. Its usage section still starts with the simplest first commands (skill `public-readme`).
 
 Portable source: link:https://github.com/dev-centr/agent-rules/blob/main/general/conceptual-order-help.md[`general/conceptual-order-help.md`].

@@ -4,7 +4,7 @@
 :page-usage-context: Timeline index on the docs hub; detail pages under `changelog-details/` inherit this audience unless scoped narrower
 :page-orig-author: Ryan Johnson
 :page-last-author: name=Ryan Johnson; harness=grok-bot; model=unknown
-:page-last-edited: 2026-12-07
+:page-last-edited: 2026-12-14
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -19,6 +19,13 @@ Latest contributor:: {page-last-author}
 Last updated:: {page-last-edited}
 ****
 endif::[]
+
+== 2026-12-14
+
+=== Skill `openshell-cli` is now `freecli-cli`
+
+* The OpenShell name is retired; the org is FreeCLI. Skill `openshell-cli` moved to `skills/freecli-cli/` and `general/openshell-cli.md` to `general/freecli-cli.md`. `user.md`, `CATALOG.md`, and the pointers in `cli-shims`, `conceptual-order-help`, `service-manager`, `ship-app`, `version-source`, and `general/*.md` follow the new name.
+* The skill description keeps `openshell`, `openshell-cli`, and `OpenShellOrg` as legacy trigger aliases so old prompts still match. Older changelog entries keep the old name as history.
 
 == 2026-12-07
 

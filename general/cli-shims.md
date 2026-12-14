@@ -38,6 +38,6 @@ Cite requirement ids (`SH-n`) in reviews and issues.
 
 ## Related
 
-- Skill `cli-shims`. Stack index: `general/openshell-cli.md`.
-- Skills `ship-app`, `package-formats`, and `openshell-cli`.
+- Skill `cli-shims`. Stack index: `general/freecli-cli.md`.
+- Skills `ship-app`, `package-formats`, and `freecli-cli`.
 - Why per-app `PATH` entries fail on Windows: `general/windows-path-safety.md` and https://docs.devcentr.org/general-knowledge/reference/windows-path-truncation/

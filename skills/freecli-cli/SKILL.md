@@ -1,15 +1,19 @@
 ---
-name: openshell-cli
+name: freecli-cli
 description: >-
-  Use when creating or changing a CLI, command-line help, help.sdl, prohelp,
-  prohelp-cli, arsd.cli, --help, -help, first-run usage text, a daemon serve
-  command, a hand-written help string, registering a CLI on PATH, canonical
-  shim directory, osh-shim, or .shim.kdl.
+  Use when creating or changing a CLI, FreeCLI standards, command-line help,
+  help.sdl, prohelp, prohelp-cli, arsd.cli, --help, -help, first-run usage
+  text, a daemon serve command, a hand-written help string, registering a CLI
+  on PATH, canonical shim directory, osh-shim, or .shim.kdl. Legacy aliases
+  (retired names for FreeCLI, still matched): openshell, OpenShell,
+  openshell-cli, OpenShellOrg, openshellorg.
 ---
 
 # FreeCLI CLI
 
-A CLI uses the FreeCLI standards and the prohelp library. Detail: `general/openshell-cli.md`. Do not invent a second help screen in source code.
+A CLI uses the FreeCLI standards and the prohelp library. Detail: `general/freecli-cli.md`. Do not invent a second help screen in source code.
+
+Formerly skill `openshell-cli`. The OpenShell name is retired (the org is FreeCLI); old prompts and references to `openshell-cli` still land here.
 
 ## Before writing the command
 
