@@ -2,6 +2,8 @@
 
 **Rule:** never rewrite a text file through a path that guesses the encoding. On Windows that means: do **not** use Windows PowerShell 5.1 `Get-Content` / `Set-Content` / `Out-File` / `Add-Content` / `>` redirection on text files unless you pass an explicit UTF-8 (no BOM) encoding. Prefer the harness file-edit tools, PowerShell 7 (`pwsh`, UTF-8 by default), Node/Python with explicit `utf8`, or .NET with `UTF8Encoding($false)`. Check for mojibake before every commit.
 
+**Exception (agent-use tweak):** where the session env check (below) reports that 5.1 `>` / `>>` write UTF-8, redirection is fine for **logs, scratch output and captured command output**. It is not fine for JSON, YAML, scripts, config files, or anything a parser or the repo tracks: 5.1 writes a BOM there, and the file still needs `WriteAllText` with `UTF8Encoding($false)` or a file-edit tool.
+
 ## Why (the failure we keep seeing)
 
 Agent terminals on Windows are often **Windows PowerShell 5.1** (`powershell.exe`), not PowerShell 7, and the console code page is usually IBM437. In 5.1:
@@ -29,9 +31,28 @@ Real incidents: InstaLay `release.yml` (GitHub rejected the workflow file), Inst
 | Script on Windows | `pwsh` 7, or in 5.1: `[IO.File]::ReadAllText($p, [Text.UTF8Encoding]::new($false))` and `[IO.File]::WriteAllText($p, $text, [Text.UTF8Encoding]::new($false))`. |
 | 5.1 cmdlets you cannot avoid | `Get-Content -Raw -Encoding UTF8` (reads fine) and **write with .NET** as above; 5.1's `-Encoding UTF8` on write adds a BOM. |
 | Node / Python | `fs.readFileSync(p, "utf8")` / `open(p, encoding="utf-8")`, and the same on write. |
-| Never | `(Get-Content f) -replace ... | Set-Content f` with no `-Encoding`; `>` / `>>` redirection into tracked text files in 5.1. |
+| Never | `(Get-Content f) -replace ... | Set-Content f` with no `-Encoding`; `>` / `>>` into JSON, YAML, scripts, config or any tracked text file in 5.1 (UTF-16LE, or UTF-8 with a BOM once the tweak is on). |
 
 Console output in 5.1 is also lossy: non-ASCII printed to the terminal may show as `?` or junk even when the file is fine. Do not "fix" a file because the terminal showed garbage; verify with the guard (it prints escapes such as `\u{2014}`).
+
+## Redirection (`>`) and the env check
+
+| Shell | `>` / `>>` writes | Use it for |
+| --- | --- | --- |
+| `pwsh` 7 | UTF-8, no BOM | anything |
+| Windows PowerShell 5.1, stock | UTF-16LE with BOM | nothing |
+| 5.1 with the agent-use profile tweak (`$PSDefaultParameterValues['Out-File:Encoding'] = 'utf8'`) | UTF-8 **with** BOM | logs, scratch, captured command output |
+
+A BOM breaks `JSON.parse`, YAML loaders, shebang lines and many config readers. The tweak lives in a profile, so `-NoProfile` shells and child `powershell` processes do not get it. Native output the shell captures is decoded with the console code page, so non-ASCII output needs a UTF-8 console (harness wrappers usually set it; the env check reports what it can see).
+
+### Agent-use tweaks and `env-check`
+
+The profile line, a shell path in a harness setting, and similar fixes are **tweaks for agent use**, not neutral defaults. Keep each one small, reversible (back the file up first), and silent. `tools/env-check` verifies them and the shim and `PATH` layout in one run (about 1.5 s):
+
+- **Harness that injects session-start context:** register `env-check -Hook <format>` as the session-start hook. It prints nothing when everything is fine and one short mismatch list otherwise, so no turn is spent.
+- **Harness without injection:** run `env-check` **once** at session start (batch it with the other first commands) and trust the summary. Do not re-probe the shell version, encodings, shim directories or `PATH`; act only on listed mismatches.
+- **Not installed:** fall back to the table above and the safe-edit table below.
+- Install and the machine-local `checks.d` pattern: `tools/env-check/README.md`. Record the entry point in `$HARNESS`.
 
 ## The guard (`tools/encoding-guard`)
 
@@ -84,4 +105,4 @@ Nothing is exempt by file type except binaries, lockfiles, `*.min.*` and source 
 2. `node $AGENT_RULES_PATH/tools/encoding-guard/check-mojibake.mjs --staged` passes (the global hook does this automatically).
 3. If it fails: `--fix` the listed files, review the diff, re-stage. Never re-save the garbled glyphs "as UTF-8" by hand.
 
-Related: skill `fix-docs-encoding` (Antora SVG/AsciiDoc repair), `general/windows.md`.
+Related: skill `fix-docs-encoding` (Antora SVG/AsciiDoc repair), `general/windows.md`, tool `tools/env-check`.

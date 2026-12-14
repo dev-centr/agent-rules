@@ -27,6 +27,11 @@ endif::[]
 * The OpenShell name is retired; the org is FreeCLI. Skill `openshell-cli` moved to `skills/freecli-cli/` and `general/openshell-cli.md` to `general/freecli-cli.md`. `user.md`, `CATALOG.md`, and the pointers in `cli-shims`, `conceptual-order-help`, `service-manager`, `ship-app`, `version-source`, and `general/*.md` follow the new name.
 * The skill description keeps `openshell`, `openshell-cli`, and `OpenShellOrg` as legacy trigger aliases so old prompts still match. Older changelog entries keep the old name as history.
 
+=== Text encoding: redirection exception and the `env-check` tool
+
+* `general/text-encoding.md` and the `user.md` bullet now allow `>` / `>>` for logs, scratch and captured output when the session env check shows Windows PowerShell 5.1 redirection writes UTF-8 (an agent-use profile tweak, UTF-8 with a BOM). JSON, YAML, scripts and config files still use a file-edit tool or `UTF8Encoding($false)`.
+* New `tools/env-check`: silent session-start hook output (or a one-time compact summary command) that reports shell, redirection encoding, shim directory and `PATH` mismatches. Machine-local checks go in `checks.d`, not in this repository.
+
 == 2026-12-07
 
 === GUI Updates & Diagnostics standard (`gui-updates-and-diagnostics`)
