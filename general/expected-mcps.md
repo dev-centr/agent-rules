@@ -1,6 +1,9 @@
 # Expected MCP servers
 
 Skill: `skills/expected-mcps/SKILL.md`.
+Protocol policy: `general/agent-tool-protocols.md` (skill `agent-tool-protocols`).
+
+Only genuine MCP boundary servers belong in expected-MCP manifests (strict secret isolation such as `envsafe`, remote web-chat PC doors such as `harness-mcp`, or hosted SaaS OAuth integrations such as Context7, Cloudflare, Composio, Vercel, and Stripe). Do **not** add local CLI or desktop-app wrapper MCPs (`rundock mcp`, `dropin mcp`, etc.) when the harness has a local shell and can run FreeCLI CLIs + on-demand `SKILL.md` skills instead.
 
 MCP configs cannot be copied from one harness to another: each harness stores them differently, binds sign-ins to its own account or web console, and may install the same server through a plugin route that `mcp.json` never sees. So the rules keep a manifest of server NAMES that an agent should expect, and the agent checks its own harness against it. When a name is missing, the agent sets that server up the way its harness does it natively. The manifest never holds a config, a token, or a secret.
 
@@ -87,5 +90,6 @@ Secrets are not stored on disk. A config never holds a value.
 
 ## Related
 
+- Skill `agent-tool-protocols` (`general/agent-tool-protocols.md` — evaluate CLI+Skills, Code Mode, UTCP, and Stateless MCP before adding any MCP)
 - Skill `headless-harness-sync` (the MCP axis of a desktop versus CLI sync)
 - Skill `secret-pipe`, skill `human-task-list`, skill `add-connector` (Grok Bot), skill `config-file-ownership`

@@ -29,15 +29,15 @@ An agent that needs a dev server, app server, or preview (vinxi, vite, next, `pn
 
 Before calling `ensure`, **inspect existing Rundock cards** so you reuse a live server or turn on a stopped one instead of creating a duplicate:
 
-1. **MCP first (preferred):** call `rundock_status` (optionally with `project`). If the `rundock` MCP server is not available in your harness, configure `rundock mcp` (stdio) or flag it to the user.
-2. **Read-only state file fallback (zero shell churn):** if MCP is unavailable, read `<stateDir>/registry.json` directly (Windows: `%LOCALAPPDATA%\DevCentr\Rundock\registry.json`; Unix: `$XDG_STATE_HOME/rundock/registry.json` or `~/.local/state/rundock/registry.json`) and check `cards[]` (`id`, `project`, `variant`, `name`, `status`, `port`, `url`, `cwd`, `command`). Never write `registry.json` by hand.
-3. **CLI fallback:** `rundock status -json`.
+1. **Read-only state file first (zero shell/token churn):** read `<stateDir>/registry.json` directly (Windows: `%LOCALAPPDATA%\DevCentr\Rundock\registry.json`; Unix: `$XDG_STATE_HOME/rundock/registry.json` or `~/.local/state/rundock/registry.json`) and check `cards[]` (`id`, `project`, `variant`, `name`, `status`, `port`, `url`, `cwd`, `command`). Never write `registry.json` by hand.
+2. **CLI (primary control path):** `rundock status -json` (plus `rundock restart <id>`, `rundock ensure ... -json`, `rundock run ...`). Do **not** install `rundock mcp` in shell-capable local harnesses (`general/agent-tool-protocols.md`).
+3. **Optional MCP (shell-less hosts):** if `rundock_status` is already active in a shell-less harness, it drives the same engine.
 
 Then pick the first matching action (compare `cwd` / `worktree.path` case-insensitively on Windows so `Z:\...` and `z:\...` match):
 
-- **Matching card is `running`:** reuse its `url` and `port` (optionally subscribe via `rundock_subscribe`). **Do not spawn a new server.**
-- **Matching card is `stopped`, `exited`, or `frozen`:** turn that existing card back on via `rundock_control` (`action: "restart"` or `"wake"`) or `rundock restart <id>` / `rundock wake <id>`. **Do not spawn a new card when a stopped card fits the bill.**
-- **No matching card exists:** only then start one with `rundock_ensure` / `rundock ensure` (or `rundock_folder` / `rundock folder` for a built preview). Use a canonical role name (`web`, `api`, `docs`, or the `.devcentr.sdl` name) — **never** pass a harness/agent name as `--name` (such as `agy`, `antigravity-ide`, `cursor`, `claude`), which creates a new card key and spawns duplicates.
+- **Matching card is `running`:** reuse its `url` and `port` (optionally subscribe via `rundock subscribe <id> --as <harness>:<chatId>`). **Do not spawn a new server.**
+- **Matching card is `stopped`, `exited`, or `frozen`:** turn that existing card back on via `rundock restart <id>` / `rundock wake <id>` (or `rundock_control` if using MCP). **Do not spawn a new card when a stopped card fits the bill.**
+- **No matching card exists:** only then start one with `rundock ensure` / `rundock folder` (or `rundock_ensure` / `rundock_folder`). Use a canonical role name (`web`, `api`, `docs`, or the `.devcentr.sdl` name) — **never** pass a harness/agent name as `--name` (such as `agy`, `antigravity-ide`, `cursor`, `claude`), which creates a new card key and spawns duplicates.
 
 `rundock serve` is that same engine's detach, status, and stop surface. `rundock folder` serves a built preview folder. The MCP tools (`rundock_status`, `rundock_control`, `rundock_subscribe`, `rundock_ensure`, `rundock_folder`) and HTTP `POST /v1/cards/ensure` are clients of that engine.
 

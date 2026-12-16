@@ -97,6 +97,7 @@ Repo-local `AGENTS.md` in the active project is **additive** — read it when yo
 
 - Stale APIs: Context7 MCP when available per `$HARNESS`; else skill `outdated-code-protocol`.
 - Agent skills: `skills/BOOTSTRAP.md` + `skills/CATALOG.md`; one skill per job. Do not paste bodies here.
+- **Agent tool protocols (Beyond MCP):** skill `agent-tool-protocols` (`general/agent-tool-protocols.md`). Prefer FreeCLI `--json` + `SKILL.md` for local tools/apps (`chat-atlas`, `notorious`, `vibrato`, `rundock`), Code Mode for massive APIs/loops, UTCP for direct HTTP/REST APIs, and reserve Stateless Streamable HTTP MCP (`2026-07-28`) for remote web-chat doors (`harness-mcp`), secret-isolation schemas (`envsafe`), and hosted OAuth SaaS. Evaluate and advocate before implementing.
 - **Long-session desktop and agent uptime:** skill `long-session-engines`. Session engine, optional UI thin host plus UI engine, nested crash loops. Detail: `general/long-session-engines.md`.
 - **Skill authoring:** skill `write-a-skill` (`skills/write-a-skill/`) when creating or editing `SKILL.md` or a skill `description`. That field is trigger words, not a lay blurb.
 - **Harness setup:** skill `harness-setup` when probing a new machine or harness.

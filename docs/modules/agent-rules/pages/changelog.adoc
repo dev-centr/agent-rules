@@ -4,7 +4,7 @@
 :page-usage-context: Timeline index on the docs hub; detail pages under `changelog-details/` inherit this audience unless scoped narrower
 :page-orig-author: Ryan Johnson
 :page-last-author: name=Ryan Johnson; harness=grok-bot; model=unknown
-:page-last-edited: 2026-12-14
+:page-last-edited: 2026-12-16
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -19,6 +19,14 @@ Latest contributor:: {page-last-author}
 Last updated:: {page-last-edited}
 ****
 endif::[]
+
+== 2026-12-16
+
+=== Beyond-MCP protocol selection, CLI+Skill advocacy, and local harness hygiene
+
+* Added `general/agent-tool-protocols.md` and skill `agent-tool-protocols`, establishing the 4-way evaluation and advocacy rule across **CLI + Agent Skills (`--json`)**, **Code Mode (`search` + `execute`)**, **UTCP**, and **Stateless Streamable HTTP MCP (`2026-07-28`)**.
+* Updated `general/service-manager.md`, `skills/service-manager/SKILL.md`, `general/silent-test-shells.md`, `general/expected-mcps.md`, `user.md`, and `AGENTS.md` to prefer read-only `registry.json` + FreeCLI CLIs over registering local-CLI wrapper MCPs (such as `rundock mcp`) in local shell-capable harnesses, reserving MCP for remote web chats (`harness-mcp`), secret-isolation schemas (`envsafe`), and hosted OAuth SaaS.
+* Added agent-drivable CLI skills `chat-atlas`, `notorious`, and `vibrato` (`skills/CATALOG.md` + `docs/modules/agent-rules/pages/skills-catalog.adoc`).
 
 == 2026-12-15
 

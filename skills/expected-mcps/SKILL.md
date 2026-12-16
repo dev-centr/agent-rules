@@ -12,7 +12,9 @@ description: >-
 
 # Expected MCPs
 
-Detail, layers, seeded names, and setup routes: `general/expected-mcps.md`. Read it first.
+Detail, layers, seeded names, and setup routes: `general/expected-mcps.md`. Read it first. Protocol selection policy: `general/agent-tool-protocols.md` (`skill agent-tool-protocols`).
+
+Only add genuine MCP boundary servers (secret isolation `envsafe`, hosted OAuth SaaS, or remote web-chat doors) — do not register local CLI/app wrapper MCPs in harnesses that already have a shell.
 
 The rules keep MCP server names, not configs. An agent compares its own harness to those names and sets up what is missing, the way its harness does it. A config is never copied between harnesses.
 

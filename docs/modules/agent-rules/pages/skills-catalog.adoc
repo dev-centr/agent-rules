@@ -129,6 +129,18 @@ xref:harness-neutral.adoc[Harness-neutral architecture]
 
 | `expected-mcps`
 | Expected MCP server names by user, org, and project layer; self-check against the harness's live list; set up a missing server; secrets off disk
+
+| `agent-tool-protocols`
+| Beyond-MCP 4-way selection & advocacy (CLI + Agent Skills, Code Mode, UTCP, Stateless Streamable HTTP MCP `2026-07-28`); Gemini Web Custom Apps remote PC door (`harness-mcp`); keep local-CLI wrapper MCPs out of local harnesses
+
+| `chat-atlas`
+| Drive DevCentr Chat Atlas via CLI `--json` (`search`, `index`, `connectors`, `show`, `status`) without MCP
+
+| `notorious`
+| Drive Notorious notes, checklists, and stickies via CLI `--json` (`list`, `get`, `search`, `create`, `update`, `delete`, `checklist`, `folders`, `open`) without MCP
+
+| `vibrato`
+| Drive DevCentr Vibrato (`status`, `repos`, `tasks`, `tools`, `helpers`, `open`) via CLI `--json` without MCP
 |===
 
 == Install
