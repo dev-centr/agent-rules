@@ -21,8 +21,11 @@ Architectures come from skill `release-targets`. CI wiring comes from skill `pol
 
 ## Agent rules
 
+- Unless explicitly standalone-only, web-only, or internal-only, automatically wire appropriate OS package managers when releasing software:
+  - **Desktop apps & CLIs:** automatically configure **both** **WinGet** (CI `winget-releaser@v2` + initial `microsoft/winget-pkgs` PR via `gh` on first release) and **Homebrew** (tap formula updated from `SHA256SUMS` in CI). Requesting WinGet or package-manager release automatically includes Homebrew; mentioning Homebrew automatically includes WinGet too.
+  - **Libraries (nuanced):** publish first to the language's primary registry (skill `library-registry-choice`); also evaluate Linux (`.deb`/`.rpm`/AUR), macOS (Homebrew), and BSD packages when shipping native C/ABI libs, headers, SDKs, or CLI tools.
 - Public CLI commands are registered in the FreeCLI canonical shim directory; packages and installers do not append a private install folder to `PATH`. Skill `cli-shims`; detail `general/cli-shims.md`.
-- Publishing to winget-pkgs, the AUR, homebrew-core, or nixpkgs: do not submit until the person asks. When they ask, open the pull request yourself and return its URL. A local manifest is not a submission. Dev-Centr winget updates use the organization secret `WINGET_TOKEN`. Do not create a repository token. Detail: `general/winget-submission.md`.
+- Publishing to winget-pkgs, Homebrew tap/core, AUR, or nixpkgs: submit initial WinGet PR automatically for shippable desktop/CLI releases (and curated upstream PRs when requested), validate manifests (`winget validate`), open the PR via `gh`, and return its fetched URL. A local manifest is not a submission. Org winget updates use `WINGET_TOKEN` (`secrets.WINGET_TOKEN` on public repos). Detail: `general/winget-submission.md`.
 - Generate tap formulas, PKGBUILD, `.SRCINFO` and Nix sources from `SHA256SUMS` with scripts in `packaging/`. Do not hand-edit checksums.
 - A missing tap-push token warns and documents the manual bump; it never fails the release.
 - Never move a tag. If a release run fails after tagging, fix it and cut the next patch version.

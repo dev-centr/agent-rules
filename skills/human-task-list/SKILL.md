@@ -4,7 +4,8 @@ description: >-
   Use when a file lock prevents a delete, file in use, access denied on
   remove, EBUSY, a step only the human can do, needs user approval, needs a
   credential or password, needs a physical action, "add to my task list",
-  "put it in TickTick", TickTick, HUMAN_TASKS_BACKEND, HUMAN_TASKS_FILE,
+  "put it in TickTick", TickTick, TickTick note, convert task to note,
+  kind NOTE, long-form notes, HUMAN_TASKS_BACKEND, HUMAN_TASKS_FILE,
   human task list, todo for the user, tasks buried in chat, mark checklist
   item done, follow-up for the user, or when closing out a run that left
   manual steps, team task, org task, assign to teammate, file an issue for
@@ -30,9 +31,17 @@ Access: forge MCP or `gh` (`gh issue create`, `gh project item-add`); other tool
 
 ## Personal tasks
 
-## What qualifies
+### What qualifies
 
 Only steps the **human** must do because the AI cannot: locked-file deletes, approvals, credentials/sign-ins/2FA, physical actions, GUI-only or elevated steps the harness blocks. Not general todos the agent can do itself. Those stay on `plan-stack.kdl` (skill `plan-stack`).
+
+### Long-form content -> TickTick Notes (`kind: "NOTE"`)
+
+When capturing long-form architectural notes, extracted out-of-scope product proposals, multi-paragraph research write-ups, or converted task-to-note specs in TickTick:
+
+1. Find or create an appropriate `NOTE` list (`TICKTICK_GET_USER_PROJECT` / `TICKTICK_CREATE_PROJECT` with `kind: "NOTE"` and `viewMode: "list"`).
+2. Store structured Markdown in `content` and a concise summary in `desc` via `TICKTICK_CREATE_TASK` (or update/convert existing items via `TICKTICK_UPDATE_TASK`).
+3. Keep `TASK` lists focused on crisp human actions while putting durable reference specs in `NOTE` lists.
 
 ## Backend (per person or machine)
 

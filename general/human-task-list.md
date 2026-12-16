@@ -17,7 +17,14 @@ Skill: `skills/human-task-list/SKILL.md`.
 
 ## TickTick access
 
-Through an MCP connector or the TickTick API when available - e.g. Composio MCP, toolkit `ticktick` (`TICKTICK_CREATE_TASK`, `TICKTICK_LIST_ALL_TASKS`, `TICKTICK_UPDATE_TASK`, `TICKTICK_GET_TASK_BY_PROJECT_AND_ID`). Otherwise fall back to telling the user.
+Through an MCP connector or the TickTick API when available - e.g. Composio MCP, toolkit `ticktick` (`TICKTICK_CREATE_TASK`, `TICKTICK_LIST_ALL_TASKS`, `TICKTICK_UPDATE_TASK`, `TICKTICK_GET_TASK_BY_PROJECT_AND_ID`, `TICKTICK_CREATE_PROJECT`). Otherwise fall back to telling the user.
+
+## TickTick Notes workflow (long-form content)
+
+TickTick supports **Note lists** (`kind: "NOTE"`) and converting tasks into notes. Use TickTick Notes when capturing **long-form content** that should live in the user's knowledge workspace rather than cluttering short action checklists or getting buried in chat:
+
+- Architecture specs, product design ideas split out of an active request, research syntheses, and multi-section reference write-ups belong in a `kind: "NOTE"` project (e.g. via `TICKTICK_CREATE_PROJECT` with `kind: "NOTE"`, then `TICKTICK_CREATE_TASK` using Markdown in `content` and a brief summary in `desc`).
+- Keep active machine/agent execution plans in `plan-stack.kdl` and short human-only blockers in normal `TASK` lists. Convert a task to a note (or move it to a `NOTE` list) whenever it grows into long-form reference material.
 
 ## File format
 

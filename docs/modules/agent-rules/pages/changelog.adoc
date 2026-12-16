@@ -20,6 +20,14 @@ Last updated:: {page-last-edited}
 ****
 endif::[]
 
+== 2026-12-15
+
+=== TickTick notes workflow, WinGet <-> Homebrew auto-pairing, and org-umbrella Ibex installers
+
+* `general/human-task-list.md` and `skills/human-task-list/SKILL.md` now document creating/converting long-form content into TickTick `kind: "NOTE"` lists instead of crowding action checklists or leaving specs buried in chat.
+* `general/winget-submission.md`, `skills/package-formats/SKILL.md`, `skills/polyglot-ci/SKILL.md`, `skills/ship-app/SKILL.md`, and `user.md` now automatically wire OS package manager releases for shippable apps/CLIs (auto WinGet CI + initial `microsoft/winget-pkgs` PR via `gh`, mutual WinGet <-> Homebrew pairing whenever either is requested/configured, and a nuanced rule that evaluates native Linux/macOS/BSD OS packages alongside language registries for libraries).
+* `general/creator.md` and `AGENTS.md` require **Ibex** (`dev-centr/ibex-install-builder`, `installer.kdl`) for application installers strictly inside the owned **org-umbrella** (`general/org-umbrella.md`), without leaking that requirement into portable `user.md`.
+
 == 2026-12-14
 
 === Skill `openshell-cli` is now `freecli-cli`

@@ -1,27 +1,24 @@
-# Winget and maintainer registries
+# Package managers, Winget, and Homebrew
 
-winget-pkgs, the AUR, homebrew-core, and nixpkgs take a pull request. Open that pull request when the person asks. Do not open it when they did not ask.
+Desktop apps and public CLIs should take useful distribution mechanisms and OS package managers into account automatically when released, unless explicitly standalone-only, hosted web, or internal-only.
 
-A manifest, formula, or PKGBUILD in the product repository is the source the pull request copies. It is not the submission. Do not say the package was submitted, published, or listed unless the pull request, or the merged package, has a URL fetched in this run.
+- **Libraries (nuanced):** ship primarily on their language registry (DUB, crates.io, npm, PyPI, NuGet, Go modules). Still evaluate Linux distro (`.deb`/`.rpm`/AUR), macOS (`Homebrew`), and BSD packages when a library ships native C/ABI binaries, headers, system SDKs, or companion CLI tools — do not treat all libraries as exempt from OS package managers.
+- **Mutual Winget <-> Homebrew pairing:** whenever package manager releases or Winget are requested/configured for a cross-platform app or CLI, automatically include **Homebrew** (tap formula generation/push in CI, or `homebrew-core` PR if asked). Whenever **Homebrew** is requested or configured on a Windows-supported app or CLI, automatically configure **Winget** CI and initial Winget submission too.
+- **Standalone / local manifest boundary:** a manifest, formula, or PKGBUILD in the product repository is the source the pull request copies — never the submission itself. Do not say a package was submitted, published, or listed unless its PR or merged package has a URL fetched in this run.
 
-## Winget
+## Winget (auto-CI + initial PR)
 
-When they ask:
+When releasing or configuring package manager distribution for a shippable desktop app or CLI:
 
-1. The release asset is already public. `winget validate --manifest` succeeded. `winget install --manifest` is the install test. Enabling local manifests may need one admin approval.
-2. Use the schema version named in `microsoft/winget-pkgs` `.github/PULL_REQUEST_TEMPLATE.md` (1.28 as of 2026-12-01).
-3. Open the pull request from the person's fork of `microsoft/winget-pkgs` with `gh`. Create the fork if it is missing. Sync that fork to upstream before the branch.
-4. Put the files at `manifests/<letter>/<Publisher>/<App>/<version>/`.
-5. Return the pull request URL.
+1. **Always configure WinGet CI** (`vedantmgoyal9/winget-releaser@v2`, `token: ${{ secrets.WINGET_TOKEN }}`, `fork-user: AMDphreak`) in `.github/workflows/release.yml` (on public repos where org `WINGET_TOKEN` is readable). Notice that `winget-releaser` only updates packages **already** accepted into `microsoft/winget-pkgs`; it does not create the first PR.
+2. **Submit the initial PR automatically** via `gh` once the public release assets exist — do not wait for or ask the user to run `wingetcreate` prompts:
+   1. Verify release installer asset is public and `winget validate --manifest` succeeds (and run `winget install --manifest` where supported).
+   2. Use the schema version named in `microsoft/winget-pkgs` `.github/PULL_REQUEST_TEMPLATE.md` (1.28 as of 2026-12-01).
+   3. Fork/sync the user's fork of `microsoft/winget-pkgs` (`AMDphreak/winget-pkgs`) with `gh`, put the manifests at `manifests/<letter>/<Publisher>/<App>/<version>/`, and open a ready (`draft: false`) PR via `gh pr create`.
+   4. Return the pull request URL.
+3. Do not create a repo-level `WINGET_TOKEN` or mint a personal token; if `gh` cannot authenticate, say authentication failed and stop rather than claiming the PR exists.
 
-Dev-Centr stores `WINGET_TOKEN` as an organization Actions secret with visibility all. A public repository reads it as `secrets.WINGET_TOKEN`. Do not create a repository secret, and do not mint a personal token. On GitHub Free, a private repository cannot read that organization secret.
+## Homebrew and other registries
 
-The release workflow submits with `vedantmgoyal9/winget-releaser@v2`, `token: ${{ secrets.WINGET_TOKEN }}`, and `fork-user: AMDphreak`. That action updates a package that is already in winget-pkgs. It does not replace the first pull request.
-
-A missing token does not mean the person has to open the first pull request. `gh` on the `AMDphreak` fork is enough for that first pull request.
-
-Do not tell the person to run `wingetcreate` prompts, or to file the pull request, when `gh` can do it.
-
-If `gh` cannot authenticate, say that authentication failed and stop. Do not claim the pull request exists.
-
-The AUR, homebrew-core, and nixpkgs follow the same shape: wait until asked, open the pull request, then give the URL.
+- **Org/project Homebrew tap (`{org}/homebrew-tap`):** automatically wire formula updates (`Formula/<app>.rb`) into release CI from `SHA256SUMS` whenever Winget or package manager distribution is configured (and vice versa).
+- **Upstream curated registries (`homebrew-core`, AUR, `nixpkgs`):** open PRs/submissions when package manager distribution or initial release asks for them, then return the fetched URL.
