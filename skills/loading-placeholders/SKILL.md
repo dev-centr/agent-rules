@@ -31,3 +31,4 @@ Apply [`general/loading-placeholders.md`](../../general/loading-placeholders.md)
    ```
    Animate only `transform: translateX(...)` on `::after` (`100deg` diagonal sheen) and pause under `@media (prefers-reduced-motion: reduce)` and any `.skel-static` preview inspect toggle.
 5. **Ship reviewable preview routes when building a placeholder suite.** Keep the exact static chrome around the placeholder slots on dedicated `/demo/skeletons/[view]` previews with a freeze-sheen toggle for visual inspection in light and dark themes.
+6. **Desktop / native app non-blocking initialization:** Render static chrome and headers immediately on the UI thread; offload OS, Registry, `PATH`, CLI, and filesystem probes to background threads, filling only dynamic slots with placeholder shapes/animations + informative waiting messages (e.g., `AsyncStatusSlot` / `PlaceholderCard`) until ready. Never block UI rebuilds or page switches waiting on synchronous checks.
