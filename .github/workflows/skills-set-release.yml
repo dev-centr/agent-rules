@@ -1,0 +1,48 @@
+name: Publish skills-set GitHub Release
+
+on:
+  push:
+    tags:
+      - 'skills-set/*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing skills-set/* tag to publish; leave empty for newest'
+        type: string
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: skills-set-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository with full tag history
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Publish GitHub Release for skills-set tag
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ -n "$INPUT_TAG" ]; then
+            tag_args=(--tag "$INPUT_TAG")
+          elif [ "$REF_TYPE" = "tag" ]; then
+            tag_args=(--tag "$REF_NAME")
+          else
+            tag_args=(--latest-tag)
+          fi
+          node scripts/publish-skills-set-release.mjs --repo "$REPO" "${tag_args[@]}" --mark-latest auto
