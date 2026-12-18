@@ -6,7 +6,8 @@ description: >-
   agent-rules behind origin, AGENT_RULES_SYNCED_SHA mismatch,
   skills-set label, AGENT_RULES_SYNCED_LABEL, sync skills, update local skills,
   refresh harness install, new machine skills catch-up, autoupdate agent-rules,
-  or keeping skills/rules current across machines. Also when pre-pull
+  or keeping skills/rules current across machines, GitHub Releases,
+  releases/latest, or check agent-rules updatedness. Also when pre-pull
   agent-rules security review, rules-supply-chain-guard, or inspecting
   HEAD..@{u} before pulling or applying agent-rules updates.
 ---
@@ -15,29 +16,49 @@ description: >-
 
 Keep **this machine’s** install aligned with the **shared reference** clone. Do not wait for the user to ask once drift is visible.
 
-## Version model
+## Version model (dual strategy)
 
 | Layer | What | Role |
 | --- | --- | --- |
-| **Authoritative** | git **SHA** of `$AGENT_RULES_PATH` | Drift detection and stamp |
-| **Human label** | annotated git tag `skills-set/YYYY.MM.DD` (optional `.N` same day) | Readable set version on top of SHA |
-| **Not used** | Per-skill SemVer | Skip |
+| **Authoritative** | git **SHA** of `$AGENT_RULES_PATH` | Exact drift detection, untagged-commit catch, and `rules-supply-chain-guard` diff (`HEAD..@{u}`) |
+| **Consumer milestone** | Immutable annotated git tag `skills-set/YYYY.MM.DD` (optional `.N` same day) + **GitHub Release** | Readable set version (`AGENT_RULES_SYNCED_LABEL`), release notes, compare links, Atom feed, and 1-call `releases/latest` check |
+| **Not used** | Per-skill SemVer or in-file version headers in `user.md` | Avoids bump-commit noise and fork merge conflicts |
 
 After a successful sync, stamp SHA, label (nearest `skills-set/*` on `HEAD`, if any), and date in machine-local `$CODE_ROOT/harness.md`.
 
-### Cutting a `skills-set/*` tag
+### Cutting a `skills-set/*` tag (auto-publishes GitHub Release)
 
-On `$AGENT_RULES_PATH` after a meaningful skills/rules-set change lands on the default branch:
+On `$AGENT_RULES_PATH` after a meaningful skills/rules-set change lands on the default branch (batch related same-day edits before tagging so each GitHub Release represents a real consumer milestone; use `.1`, `.2`, … only for genuine same-day follow-ups):
 
 1. Choose label: `skills-set/YYYY.MM.DD` (UTC or local ship date). If that tag exists, use `skills-set/YYYY.MM.DD.1`, `.2`, …
-2. Annotated tag on the release commit, then push tags:
+2. Annotated tag on the release commit, then push that tag:
 
 ```powershell
 git tag -a skills-set/YYYY.MM.DD -m "Skills/rules set YYYY.MM.DD"
 git push origin skills-set/YYYY.MM.DD
 ```
 
+Pushing `skills-set/*` automatically triggers `.github/workflows/skills-set-release.yml`, which runs `scripts/publish-skills-set-release.mjs` to publish the GitHub Release (no manual `gh release create` needed). Use `node scripts/publish-skills-set-release.mjs --tag <tag> --dry-run` to preview notes or recover/backfill if a workflow run was skipped.
+
 Do not move existing `skills-set/*` tags. SHA remains source of truth if a machine has not fetched tags yet.
+
+## Consumer updatedness check (zero / one turn)
+
+- **Live clones (routine session start — 0 extra turns, 0 API calls):** compare local `HEAD` to `AGENT_RULES_SYNCED_SHA` in `$HARNESS` and read `$CODE_ROOT/hive-watch.status.json`. During sync, `git fetch --tags` already retrieves `skills-set/*` tags in the same single fetch.
+- **Non-clone, fork, or pasted-preamble consumers (1 call on demand):**
+
+```powershell
+# Zero GitHub API rate-limit cost (HTTP 302 Location ends in .../releases/tag/skills-set/YYYY.MM.DD)
+curl.exe -fsSI https://github.com/dev-centr/agent-rules/releases/latest
+
+# Forge-neutral git alternative (no local clone needed)
+git ls-remote --tags --sort=-v:refname https://github.com/dev-centr/agent-rules.git "refs/tags/skills-set/*"
+
+# Rich metadata + release notes (uses gh auth)
+gh release view --repo dev-centr/agent-rules --json tagName,name,publishedAt,url
+```
+
+Humans can also subscribe via GitHub **Watch → Custom → Releases** or `/releases.atom`. Still run `rules-supply-chain-guard` before applying updates.
 
 ## Shared reference
 
@@ -149,6 +170,7 @@ AGENT_RULES_SYNCED_AT = <ISO-8601 date>
 - Move or rewrite existing `skills-set/*` tags
 - Treat a dirty personal experiment under discovery as “drift” to wipe without asking
 - Skip this skill after noticing drift “to save time”
+- Poll the GitHub Releases API at every session start on a live clone (burns turns and hits rate limits; local SHA + `hive-watch` is authoritative)
 
 ## Related
 

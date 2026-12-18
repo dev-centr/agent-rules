@@ -1,5 +1,6 @@
 <a id="readme-top"></a>
 <div align="center">
+  <a href="https://github.com/dev-centr/agent-rules/releases"><img src="https://img.shields.io/github/v/release/dev-centr/agent-rules?style=for-the-badge" alt="Latest Release"></a>
   <a href="https://github.com/dev-centr/agent-rules/graphs/contributors"><img src="https://img.shields.io/github/contributors/dev-centr/agent-rules.svg?style=for-the-badge" alt="Contributors"></a>
   <a href="https://github.com/dev-centr/agent-rules/network/members"><img src="https://img.shields.io/github/forks/dev-centr/agent-rules.svg?style=for-the-badge" alt="Forks"></a>
   <a href="https://github.com/dev-centr/agent-rules/stargazers"><img src="https://img.shields.io/github/stars/dev-centr/agent-rules.svg?style=for-the-badge" alt="Stargazers"></a>
@@ -133,6 +134,13 @@ Templates: [harness.example.md](./harness.example.md), [machine.example.md](./ma
 ### Satellite orgs (no wrapper changes needed)
 
 Orgs with `{org}/agent-rules` **pointer overlays** resolve `AGENT_RULES_PATH` to `dev-centr/agent-rules`. **`git pull` in the canonical clone** picks up shared portable + org policy; wrapper repos only hold org-specific `AGENTS.md` diffs.
+
+### Staying up to date
+
+`agent-rules` uses a **dual versioning strategy**:
+
+- **Live clones (zero extra turns):** Agents compare local `HEAD` against `AGENT_RULES_SYNCED_SHA` in `$CODE_ROOT/harness.md` (and `hive-watch.status.json`), then run skill `sync-agent-rules` (with `rules-supply-chain-guard` pre-pull review) when behind.
+- **External consumers, forks, and pasted preambles (1-call check):** Milestone snapshots (`skills-set/YYYY.MM.DD`) are published as [GitHub Releases](https://github.com/dev-centr/agent-rules/releases). Subscribe via **Watch → Custom → Releases** or the [Atom feed](https://github.com/dev-centr/agent-rules/releases.atom), or check the latest milestone in one call via [`releases/latest`](https://github.com/dev-centr/agent-rules/releases/latest) (`curl -fsSI https://github.com/dev-centr/agent-rules/releases/latest`) or `git ls-remote --tags --sort=-v:refname`.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

@@ -1,0 +1,29 @@
+= 2026-12-18
+:hide-page:
+:navtree-parent: changelog.adoc
+:page-audience: Maintainers and adopters checking how agent-rules versioning and GitHub Releases work
+:page-usage-context: Changelog detail; xref from the timeline index only
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=antigravity; model=gemini-4-neon
+:page-last-edited: 2026-12-18
+
+== Dual-strategy GitHub Releases for `skills-set/*` milestones
+
+`agent-rules` keeps **git SHA** (`AGENT_RULES_SYNCED_SHA` in `$CODE_ROOT/harness.md`) authoritative for live clones while publishing every `skills-set/YYYY.MM.DD[.N]` tag as a **GitHub Release** for consumers.
+
+=== Why dual strategy instead of replacing SHA markers
+
+* **Zero extra turns at session start:** Live clones compare `HEAD` against `AGENT_RULES_SYNCED_SHA` and read `$CODE_ROOT/hive-watch.status.json` locally with zero network calls or GitHub API polling. During sync, `git fetch --tags` already retrieves `skills-set/*` tags in the same fetch.
+* **Exact commit granularity & supply-chain safety:** `main` often advances between milestone tags. SHA tracking catches untagged commits immediately, and `rules-supply-chain-guard` inspects exact commit ranges (`HEAD..@{u}`) and pins the last known-good SHA on abort.
+* **Offline & forge-neutral durability:** Local git SHAs and annotated tags work without GitHub API rate limits (60 req/hr unauthenticated) or GitHub coupling.
+* **Zero fork-merge churn:** Avoiding in-file version headers in `user.md` or per-skill SemVer eliminates bump-commit noise and merge conflicts in personal overlay forks.
+
+=== What GitHub Releases adds for consumers
+
+* **1-call updatedness check (no clone or API token required):** `curl -fsSI https://github.com/dev-centr/agent-rules/releases/latest` returns a `302` redirect whose `Location` ends in `.../releases/tag/skills-set/YYYY.MM.DD`. Forge-neutral `git ls-remote --tags --sort=-v:refname` and `gh release view` also resolve in one call.
+* **Human timeline & subscriptions:** Scannable `/releases` page with commit summaries, compare links, Antora changelog links, `README.md` release badge, **Watch → Custom → Releases**, and `/releases.atom`.
+
+=== Automation and retroactive backfill
+
+* Added `scripts/publish-skills-set-release.mjs` (zero-dependency Node 20+/24 ESM script) and `.github/workflows/skills-set-release.yml` (runs on `push: tags: ['skills-set/*']` and `workflow_dispatch`).
+* GitHub's `POST /repos/{owner}/{repo}/releases` API does not accept a `published_at` override, so the 44 historical `skills-set/*` tags (`skills-set/2026.08.25` through `skills-set/2026.12.16`) were backfilled strictly oldest-to-newest (`--backfill --mark-latest false --delay-ms 1500`) with an explicit original-tag-date callout in each release body, preserving chronological `/releases` order without moving or rewriting any existing git tags.

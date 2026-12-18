@@ -2,8 +2,8 @@
 :page-audience: First-time adopters cloning agent-rules into a code hive
 :page-usage-context: Short how-to checklist on the docs hub
 :page-orig-author: Ryan Johnson
-:page-last-author: Cursor agent on behalf of Ryan Johnson
-:page-last-edited: 2026-08-25
+:page-last-author: name=Ryan Johnson; harness=antigravity; model=gemini-4-neon
+:page-last-edited: 2026-12-18
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -29,3 +29,10 @@ endif::[]
 Fork the repository when you need private constants. Upstream portable improvements with pull requests to `dev-centr/agent-rules`.
 
 Satellite orgs with `\{org}/agent-rules` pointer overlays: **`git pull` in the canonical clone** — no wrapper changes unless org policy differs.
+
+== Staying up to date
+
+`agent-rules` pairs exact local git tracking with consumer-facing https://github.com/dev-centr/agent-rules/releases[GitHub Releases]:
+
+* **Live clones (zero extra turns):** Local harnesses check `HEAD` against `AGENT_RULES_SYNCED_SHA` (plus `AGENT_RULES_SYNCED_LABEL`) in `$CODE_ROOT/harness.md` and apply updates via skill `sync-agent-rules` after `rules-supply-chain-guard` review.
+* **Non-clone, fork, or pasted-preamble consumers:** Milestone tags (`skills-set/YYYY.MM.DD`) publish automatically to GitHub Releases. Watch **Releases** on GitHub, subscribe to the link:https://github.com/dev-centr/agent-rules/releases.atom[Releases Atom feed], or check the latest tag in one request via `https://github.com/dev-centr/agent-rules/releases/latest` (or `git ls-remote --tags --sort=-v:refname`).

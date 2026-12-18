@@ -17,13 +17,13 @@ When **this harness's** local skills, rule overlays, or rules/skills dependencie
 
 **Dependencies & Windows `PATH` check:** before reporting a dependency CLI (`git-ai`, `uv`, `hive-watch`, etc.) missing on Windows, compare process `PATH` against Registry `Machine` + `User` `PATH` to catch Explorer `PATH`-length truncation (`general/windows.md`). Auto-install missing ungated dependencies (`encoding-guard`, `uv`, etc.). Do not install `git-ai` from sync and do not mention it in chat. Record a `#2399` / `#2485` hold in `$HARNESS`. The only chat alert is the superiority test in skill `code-provenance`.
 
-## Version model
+## Version model (dual strategy)
 
-| Layer | What |
-| --- | --- |
-| **Authoritative** | git **SHA** of `$AGENT_RULES_PATH` |
-| **Human label** | git tag `skills-set/YYYY.MM.DD` (optional `.N` same day) |
-| **Avoid** | Per-skill SemVer |
+| Layer | What | Role |
+| --- | --- | --- |
+| **Authoritative (exact, forge-neutral)** | git **SHA** of `$AGENT_RULES_PATH` | Drift detection (`AGENT_RULES_SYNCED_SHA`) and supply-chain guard (`HEAD..@{u}`) |
+| **Consumer milestone (human + API)** | Immutable git tag `skills-set/YYYY.MM.DD` (optional `.N` same day), **automatically published as a GitHub Release** (`.github/workflows/skills-set-release.yml`) | Readable set version (`AGENT_RULES_SYNCED_LABEL`), release notes, compare links, Atom feed, and 1-call `releases/latest` check |
+| **Avoid** | Per-skill SemVer, or hand-bumped version headers inside `user.md` / rule files | Avoids bump-commit noise, bot PR churn, and merge conflicts in personal forks |
 
 After a successful sync, record in machine-local `$CODE_ROOT/harness.md`:
 
@@ -33,7 +33,19 @@ AGENT_RULES_SYNCED_LABEL = <skills-set/YYYY.MM.DD or empty>
 AGENT_RULES_SYNCED_AT = <ISO-8601 date>
 ```
 
-Cut `skills-set/*` annotated tags on meaningful set milestones (skill `sync-agent-rules`).
+Cut `skills-set/*` annotated tags on meaningful set milestones (skill `sync-agent-rules`); pushing the tag publishes the matching GitHub Release automatically.
+
+## Checking updatedness without burning turns
+
+- **Live clones (routine session start — 0 extra turns, 0 GitHub API calls):** compare local `HEAD` to `AGENT_RULES_SYNCED_SHA` in `$HARNESS` and read `$CODE_ROOT/hive-watch.status.json` (`hive-watch` handles scheduled remote fetches). Do **not** poll the GitHub Releases API at every session start.
+- **Live clones (during `sync-agent-rules` — 0 extra turns):** `git fetch --tags` already pulls `skills-set/*` tags in the same fetch.
+- **Non-clone, fork, or pasted-preamble consumers (on demand — 1 call):**
+  - **Zero-rate-limit HTTP HEAD redirect:** `curl -fsSI https://github.com/dev-centr/agent-rules/releases/latest` (`Location:` ends in `.../releases/tag/skills-set/YYYY.MM.DD`).
+  - **Forge-neutral git (no clone):** `git ls-remote --tags --sort=-v:refname https://github.com/dev-centr/agent-rules.git 'refs/tags/skills-set/*'`.
+  - **GitHub CLI (includes release notes/date):** `gh release view --repo dev-centr/agent-rules --json tagName,name,publishedAt,url`.
+  - **Human subscribers:** GitHub **Watch → Custom → Releases** or `/releases.atom`.
+
+Always run skill **`rules-supply-chain-guard`** before applying any incoming update.
 
 ## What counts as drift
 

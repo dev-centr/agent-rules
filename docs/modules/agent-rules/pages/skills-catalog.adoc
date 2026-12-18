@@ -53,7 +53,7 @@ xref:harness-neutral.adoc[Harness-neutral architecture]
 | Legacy profile litter, flat AgentTemp, workspace cleanup; plan + safety probes
 
 | `sync-agent-rules`
-| Skills/rules drift; catalog vs discovery; `AGENT_RULES_SYNCED_SHA`; `skills-set/*` label; sync across machines
+| Skills/rules drift; catalog vs discovery; `AGENT_RULES_SYNCED_SHA`; `skills-set/*` GitHub Releases; `releases/latest`; sync across machines
 
 | `writing-news`
 | News item, ship note, org announcement, news-channel body

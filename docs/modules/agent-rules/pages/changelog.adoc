@@ -3,8 +3,8 @@
 :page-audience: Maintainers and readers tracking functional history of this component
 :page-usage-context: Timeline index on the docs hub; detail pages under `changelog-details/` inherit this audience unless scoped narrower
 :page-orig-author: Ryan Johnson
-:page-last-author: name=Ryan Johnson; harness=grok-bot; model=unknown
-:page-last-edited: 2026-12-16
+:page-last-author: name=Ryan Johnson; harness=antigravity; model=gemini-4-neon
+:page-last-edited: 2026-12-18
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -19,6 +19,14 @@ Latest contributor:: {page-last-author}
 Last updated:: {page-last-edited}
 ****
 endif::[]
+
+== 2026-12-18
+
+=== Dual-strategy GitHub Releases for `skills-set/*` milestones
+
+* Adopted a dual versioning strategy: local clones keep git SHA (`AGENT_RULES_SYNCED_SHA`) authoritative with zero extra session-start turns or API polling, while immutable `skills-set/YYYY.MM.DD[.N]` milestone tags automatically publish GitHub Releases for external/fork/pasted consumers (`releases/latest`, `/releases.atom`, `git ls-remote`).
+* Added `scripts/publish-skills-set-release.mjs` and `.github/workflows/skills-set-release.yml`, updated `general/rules-skills-sync.md`, `skills/sync-agent-rules/SKILL.md`, `AGENTS.md`, `README.md`, `skills/CATALOG.md`, `docs/modules/agent-rules/pages/skills-catalog.adoc`, and `docs/modules/agent-rules/pages/usage.adoc`, and retroactively backfilled all 44 historical `skills-set/*` tags (`2026.08.25` through `2026.12.16`) as GitHub Releases in chronological order.
+* Detail: xref:changelog-details/2026-12-18 - skills-set-github-releases.adoc[Dual-strategy GitHub Releases for `skills-set/*` milestones].
 
 == 2026-12-16
 
