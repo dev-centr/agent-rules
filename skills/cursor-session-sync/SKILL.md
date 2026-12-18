@@ -3,7 +3,7 @@ name: cursor-session-sync
 description: >-
   Use when the Cursor CLI is signed out while the desktop app is signed in,
   CURSOR_API_KEY, cursor-session-sync, agent status unable to fetch user
-  details, policy.sdl boundary, worker secret, CLI version boundary, exit 10,
+  details, policy.kdl boundary, worker secret, CLI version boundary, exit 10,
   do not use agent ls, do not resume IDE chats with the CLI.
 ---
 
@@ -11,15 +11,15 @@ description: >-
 
 Run `cursor-session-sync` with no arguments. It signs the Cursor CLI in on Windows from the desktop login.
 
-Success prints the account email. The API key is not printed. Do not copy the key, a session token, or ciphertext into chat, git, logs, or `policy.sdl`. Length, prefix class (`crsr_` or `cursor_`), email, CLI version, and exit code are enough.
+Success prints the account email. The API key is not printed. Do not copy the key, a session token, or ciphertext into chat, git, logs, or `policy.kdl`. Length, prefix class (`crsr_` or `cursor_`), email, CLI version, and exit code are enough.
 
 If the user environment already has a working key, leave it. The command still checks the secret-store prefix.
 
 ## Exit codes
 
 - **0.** The CLI is signed in.
-- **1.** Local or network problem. Do not edit `policy.sdl`.
-- **10.** Stop. The CLI build is older than the first boundary, or the secret-store shape changed. If `policy.sdl` changed, commit that file. Do not add a row for a build that still matches. Do not keep using a suspended range. Do not invent a new recovery.
+- **1.** Local or network problem. Do not edit `policy.kdl`.
+- **10.** Stop. The CLI build is older than the first boundary, or the secret-store shape changed. If `policy.kdl` changed, commit that file. Do not add a row for a build that still matches. Do not keep using a suspended range. Do not invent a new recovery.
 
 ## Boundaries
 

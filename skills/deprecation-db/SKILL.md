@@ -14,9 +14,9 @@ Managed cache of retired/deprecated labels + **official press links**. Detail: [
 
 ## Do this
 
-1. Read shared `catalogs/deprecations/*.sdl`, then org and personal overlays under `{agent-rules}/catalogs/deprecations/` when those layers exist.
+1. Read shared `catalogs/deprecations/*.kdl`, then org and personal overlays under `{agent-rules}/catalogs/deprecations/` when those layers exist.
 2. Before writing or repairing workflows / `runs-on` matrices, reject any label whose entry is `retired` or past `retired_on`. Prefer the catalog `replacement_*` fields over memory.
-3. When fixing repos: replace retired labels, drop arches with no successor, cite the `press` URL in the changelog/PR, and update templates (`polyglot-ci` workflow / `release-targets` `patterns.sdl`) if they still list the dead label.
+3. When fixing repos: replace retired labels, drop arches with no successor, cite the `press` URL in the changelog/PR, and update templates (`polyglot-ci` workflow / `release-targets` `patterns.kdl`) if they still list the dead label.
 4. When a new official retirement ships: add/update the catalog entry (press URL required) in the same change as template/docs updates. Org-only facts go in that org’s `agent-rules` overlay catalog, not only in chat.
 
 ## Do not

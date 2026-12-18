@@ -37,7 +37,7 @@ Then pick the first matching action (compare `cwd` / `worktree.path` case-insens
 
 - **Matching card is `running`:** reuse its `url` and `port` (optionally subscribe via `rundock subscribe <id> --as <harness>:<chatId>`). **Do not spawn a new server.**
 - **Matching card is `stopped`, `exited`, or `frozen`:** turn that existing card back on via `rundock restart <id>` / `rundock wake <id>` (or `rundock_control` if using MCP). **Do not spawn a new card when a stopped card fits the bill.**
-- **No matching card exists:** only then start one with `rundock ensure` / `rundock folder` (or `rundock_ensure` / `rundock_folder`). Use a canonical role name (`web`, `api`, `docs`, or the `.devcentr.sdl` name) — **never** pass a harness/agent name as `--name` (such as `agy`, `antigravity-ide`, `cursor`, `claude`), which creates a new card key and spawns duplicates.
+- **No matching card exists:** only then start one with `rundock ensure` / `rundock folder` (or `rundock_ensure` / `rundock_folder`). Use a canonical role name (`web`, `api`, `docs`, or the `.devcentr.kdl` name) — **never** pass a harness/agent name as `--name` (such as `agy`, `antigravity-ide`, `cursor`, `claude`), which creates a new card key and spawns duplicates.
 
 `rundock serve` is that same engine's detach, status, and stop surface. `rundock folder` serves a built preview folder. The MCP tools (`rundock_status`, `rundock_control`, `rundock_subscribe`, `rundock_ensure`, `rundock_folder`) and HTTP `POST /v1/cards/ensure` are clients of that engine.
 
@@ -109,7 +109,7 @@ Every other service you are writing follows the standard below. Read it before w
 
 One manager holds the set. It starts with the first instance and exits when the last one is gone. The person does not start the manager by a separate name.
 
-The first screen of that command follows skill `new-user-text`, and the words live in `help.sdl` rendered by prohelp (skill `freecli-cli`). The sentence says the instance is in the background, or that this window is showing it. The id and the stop command come next.
+The first screen of that command follows skill `new-user-text`, and the words live in `help.kdl` rendered by prohelp (skill `freecli-cli`). The sentence says the instance is in the background, or that this window is showing it. The id and the stop command come next.
 
 ## Do not
 

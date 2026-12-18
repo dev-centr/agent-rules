@@ -1,0 +1,61 @@
+defaults {
+    forge github
+    package_manager pnpm
+    formatter dprint
+    gitignore allow-list
+    node current-lts
+    site {
+        framework solidstart
+        ui solid-ui
+        css tailwindcss
+        ssr #false
+        preset static
+        host github-pages
+        generate only-if-no-imported-homepage
+        cloudflare dns-only
+        news "/news/"
+        blog "/blog/"
+        cta "Explore the docs »"
+    }
+    docs {
+        generator antora
+        theme valentus
+        pin v2
+        one_site_per_org #true
+        math #true
+    }
+    github_profile {
+        public #true
+        private #false
+        readme "profile/README.md"
+    }
+    legal_entity not-this-session
+    connectors composio-when-no-cli
+}
+profile oss-collective file=oss-collective.kdl {
+    use_when "OSS collective" "new GitHub org landing" github.io
+}
+profile product-org file=product-org.kdl {
+    use_when "product company" "shipping app + org hub"
+}
+profile nonprofit file=nonprofit.kdl {
+    use_when nonprofit "public-good org" "donate page"
+}
+profile web-app file=web-app.kdl {
+    use_when "SolidStart product site" "SPA/MPA" "not an org hub"
+}
+profile library file=library.kdl {
+    use_when "publishable library" crate "DUB package" "npm package"
+}
+profile cli file=cli.kdl {
+    use_when "command-line tool" CLI --help
+}
+profile desktop file=desktop.kdl {
+    use_when "desktop GUI" Tauri "tray app"
+}
+profile docs-hub file=docs-hub.kdl {
+    use_when "docs-first org" "thin marketing site"
+}
+profile forks-org file=forks-org.kdl {
+    use_when "supplemental forks" "splinter org" "rebrand warehouse"
+}

@@ -143,11 +143,12 @@ Before declaring any dependency CLI (`git-ai`, `uv`, `node`, `pnpm`, `gh`, `hive
    - Record `GIT_AI_STATUS = hold (git-ai#2399 and #2485 open; checked YYYY-MM-DD)` in `$HARNESS`. Do not tell the user, and do not offer an override.
    - Run the **When to speak** test in skill `code-provenance` only here (or in `harness-setup`). Alert once when a published release is a superior replacement for the house checkpoints, then set `GIT_AI_UPGRADE_ALERTED = <version> (YYYY-MM-DD)`. Install only after the maintainer asks.
 
-### 3. Refresh local rule overlays
+### 3. Refresh local rule overlays (non-destructive)
 
-1. Ensure `$LOCAL_RULES_DIR` (when set) has a short always-apply overlay that points at this skill and the sync obligation — machine paths only here, not in forkable templates.
-2. Compare `$ALWAYS_ON_RULES` paste to the current one-liners in `user.md` / personal `RULES.md` / org `AGENTS.md`. If the paste is missing the sync-on-drift line, **update the always-on slot** via the harness’s rule API when available; otherwise tell the user exactly which section to re-paste.
-3. Never write hive drive letters into account-synced always-on rules.
+1. Conditionalize reads on session permissions (`INSTALL-AGENT.md`): read `$AGENT_RULES_PATH` directly in Mode 1, `./.agent-rules/` in Mode 2, or `agent-rules bundle`/`read` in Mode 3.
+2. Ensure `$LOCAL_RULES_DIR` (when set) has a short always-apply overlay that points at this skill and the sync obligation — machine paths only here, not in forkable templates.
+3. Before modifying `$ALWAYS_ON_RULES` (or extrapolated `AGENTS.md`/`CLAUDE.md`/`GEMINI.md`), inspect existing on-disk rules (`agent-rules harnesses inspect <id>`) and preview a non-destructive diff (`agent-rules harnesses diff <id>`) so custom user rules outside `<!-- agent-rules:begin --> ... <!-- agent-rules:end -->` are never overwritten (`agent-rules harnesses apply <id> --yes`, or show the merged snippet to the user if restricted).
+4. Never write hive drive letters into account-synced always-on rules.
 
 ### 4. Stamp and verify
 

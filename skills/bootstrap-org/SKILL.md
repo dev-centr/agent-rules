@@ -11,7 +11,7 @@ description: >-
   Netlify site, Cloudflare Pages, or another host already publishing the
   site: do not create github.io. Static site only when no homepage is
   imported. Repo About homepage, GitHub About URL, docs hub component URL.
-  Named SDL profiles: oss-collective,
+  Named KDL profiles: oss-collective,
   product-org, nonprofit, web-app, library, cli, desktop, docs-hub, forks-org.
   Also when initting org secrets for a D org, DUB_REGISTRY_USER,
   DUB_REGISTRY_PASSWORD, or organization-level Actions secrets for DUB.
@@ -26,17 +26,17 @@ description: >-
 
 **Fast path** for GitHub (or peer forge) **identity + public surface**. It is not a substitute for Business Bootstrap literature (email, vault, chat, funding, IaC). Hand those areas off when this session reaches them.
 
-Do **not** invent a banner, legal entity, or domain. **Load a profile first** (named, attached, or pasted SDL). Poll only what the profile and prompt still leave open.
+Do **not** invent a banner, legal entity, or domain. **Load a profile first** (named, attached, or pasted KDL). Poll only what the profile and prompt still leave open.
 
-Deep commands, skip-unless table, SDL schema, and pitfalls: [reference.md](reference.md). Profiles: [profiles/catalog.sdl](profiles/catalog.sdl).
+Deep commands, skip-unless table, KDL schema, and pitfalls: [reference.md](reference.md). Profiles: [profiles/catalog.kdl](profiles/catalog.kdl).
 
 ## Load a profile
 
 Before Intake, resolve **one** profile. Overlay: catalog `defaults` → named/pasted profile → explicit prompt overrides (prompt wins).
 
-1. **Named in the prompt** (any `profile "…"` name in `profiles/catalog.sdl`) → read `profiles/<name>.sdl`. Public list: https://devcentr.org/skills/?cat=bootstrap
-2. **Attached / `@`-mentioned `.sdl` file** → read that file. If it has no `profile "…"` wrapper, treat the body as overlays on `defaults`.
-3. **Inline SDL** in the prompt (`profile "…" { … }` or a `defaults { }` + tags) → parse and overlay; do not require saving it unless they ask.
+1. **Named in the prompt** (any `profile "…"` name in `profiles/catalog.kdl`) → read `profiles/<name>.kdl`. Public list: https://devcentr.org/skills/?cat=bootstrap
+2. **Attached / `@`-mentioned `.kdl` file** → read that file. If it has no `profile "…"` wrapper, treat the body as overlays on `defaults`.
+3. **Inline KDL** in the prompt (`profile "…" { … }` or a `defaults { }` + tags) → parse and overlay; do not require saving it unless they ask.
 4. **Implied** (“new CLI”, “Tauri app”, “D library”, “SolidStart site”) → pick the matching catalog name, announce it, continue unless they contradict.
 5. **None of the above** → AskQuestion (or list) the catalog names, grouped org vs project. Do not start scaffolding until they pick one **or** say “defaults only” (catalog `defaults`; org fallback `oss-collective`, project fallback `web-app`).
 
@@ -52,7 +52,7 @@ Announce the loaded profile name, `kind`, and the skip/session_scope tags in one
 
 Batch remaining questions (AskQuestion when available). Skip items the profile already set.
 
-**Must know** (not in SDL profiles)
+**Must know** (not in KDL profiles)
 
 - One-line purpose; what is **in** vs **out** of this banner/repo
 - If `kind` is **org**: login / slug (or candidates), display name, empty org already in the UI or still deciding

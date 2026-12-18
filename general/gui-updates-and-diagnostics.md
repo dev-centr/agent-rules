@@ -15,7 +15,7 @@ Do not re-implement bespoke updaters, rotating log files, or ad-hoc debug dumps 
   - Flutter / .NET 9 / Go / Python: matching packages under `packages/{flutter,dotnet,go,python}`
 - **UI binders**:
   - `dlang-supplemental/dui`: `dui.updates_diagnostics` (`UpdatesDiagnosticsSection`)
-  - `dev-centr/configui-binders`: `configui-dui` (`buildAppEssentialsSection`), `configui-dlangui` (`buildDlanguiUpdatesDiagnosticsTab`), and `@dev-centr/configui-web` (`./solid/updates`, `./dom`, `./react`)
+  - `dev-centr/configui-binders`: `configui-dui` (`buildAppEssentialsSection`), `configui-dlangui` (`buildDlanguiUpdatesDiagnosticsTab`), and `@devcentr/configui-web` (`./solid/updates`, `./dom`, `./react`)
 - **CI release feed scripts**: `scripts/emit-update-feed.ps1` and `scripts/emit-update-feed.mjs` emit `latest.json` and `SHA256SUMS.txt` in release workflows.
 
 ## Standardized Settings -> Updates & Diagnostics layout

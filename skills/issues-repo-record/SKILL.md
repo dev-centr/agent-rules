@@ -33,7 +33,7 @@ ISSUES_REPO/
   images/{issue-short-name}/        # durable local/media backup (always keep)
 ```
 
-Never commit `archives/`, `*.sqlite`, or `monitor.sdl`.
+Never commit `archives/`, `*.sqlite`, or `monitor.kdl`.
 
 ## Media: forge upload vs consumer backup
 

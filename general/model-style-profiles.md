@@ -35,7 +35,7 @@ This catalog does not choose the model. Skill `quota-aware-delegation` (or Mixr,
 
 | Place | Role |
 | --- | --- |
-| `catalogs/model-style-profiles.sdl` | The paragraphs and the match table. |
+| `catalogs/model-style-profiles.kdl` | The paragraphs and the match table. |
 | Skill `model-style-profiles` | How a caller renders a brief, launches a Cursor CLI run, and briefs a subagent. |
 | Cursor desktop | An always-apply rule projected from the catalog, installed into `$LOCAL_RULES_DIR`. |
 | Cursor CLI | `skills/model-style-profiles/cursor-agent.ps1` prepends the brief. A Grok session uses that script to drive `agent`. |

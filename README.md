@@ -75,7 +75,7 @@ Docs: https://docs.devcentr.org/tools/agent-rules/ — start with **[Harness-neu
 ### Built With
 
 * **Rules format** — Markdown modules under `general/` and `profiles/`
-* **Assembly** — stack layers natively when the harness allows; otherwise compose via [rules-manager](https://github.com/dev-centr/rules-manager) (needed for a single undifferentiated always-on field)
+* **Assembly** — stack layers natively when the harness allows; otherwise compose via [agent-rules-manager](https://github.com/dev-centr/agent-rules-manager) (`agent-rules`, needed for a single undifferentiated always-on field)
 * **Harness setup** — skill `harness-setup` populates `$CODE_ROOT/harness.md`
 * **Optional template blanks** — [readme-template](https://github.com/dev-centr/readme-template)
 
@@ -83,12 +83,13 @@ Docs: https://docs.devcentr.org/tools/agent-rules/ — start with **[Harness-neu
 
 ## Installation
 
-1. Clone into your code hive, for example `$CODE_ROOT/github.com/<your-username>/agent-rules` (see `general/folder-schema.md`).
-2. Optional path convenience: on Windows, a directory junction can point at this clone. **Junctions are temporary.** Prefer configuring [`dev-centr/rules-manager`](https://github.com/dev-centr/rules-manager) (`rules_repo_path`) to compose and watch global + machine sections into `$CODE_ROOT/agent-rules.composed.md`.
-3. Copy `profiles/my-desktop.md` or `profiles/my-laptop.md` to a name you like, set **constants** (`CODE_ROOT`, `GITHUB_USER`, `ISSUES_REPO`, **`ENVIRONMENT`** …).
-4. Run skill **`harness-setup`** (or copy `harness.example.md` → `$CODE_ROOT/harness.md`) so the agent records harness discovery paths and chat behaviors on **this machine**.
-5. **`user.md` is written for the agent**. Paste it (or the composed file) into your harness always-on rules slot. Fill Constants before saving.
-6. Optional: agent skills — start at [`skills/BOOTSTRAP.md`](./skills/BOOTSTRAP.md); install per `$harness.md`; keep skill bodies out of always-on rules.
+1. **Quickest start (any harness / sandbox):** read [`INSTALL-AGENT.md`](./INSTALL-AGENT.md) or run [`agent-rules-manager`](https://github.com/dev-centr/agent-rules-manager) (`agent-rules bootstrap` / `agent-rules install-prompt`) and paste the generated seed prompt. It handles 9-layer discovery, session permission detection (Direct / `agent-rules mount` / Aggregator `bundle`·UTCP·MCP), harness filename extrapolation, incompatibility alerts, and non-destructive merge.
+2. Clone into your code hive, for example `$CODE_ROOT/github.com/<your-username>/agent-rules` (see `general/folder-schema.md`).
+3. Optional path convenience: on Windows, a directory junction can point at this clone (or run `agent-rules mount` for workspace-sandboxed harnesses). Prefer configuring [`dev-centr/agent-rules-manager`](https://github.com/dev-centr/agent-rules-manager) (`rules_repo_path`) to compose, bootstrap, and watch global + machine sections into `$CODE_ROOT/agent-rules.composed.md`.
+4. Copy `profiles/my-desktop.md` or `profiles/my-laptop.md` to a name you like, set **constants** (`CODE_ROOT`, `GITHUB_USER`, `ISSUES_REPO`, **`ENVIRONMENT`** …).
+5. Run skill **`harness-setup`** (or copy `harness.example.md` → `$CODE_ROOT/harness.md`) so the agent records harness discovery paths and chat behaviors on **this machine**.
+6. **`user.md` is written for the agent**. Paste it (or the composed file) into your harness always-on rules slot (or merge safely via `agent-rules harnesses diff <id>` / `apply <id> --yes`). Fill Constants before saving.
+7. Optional: agent skills — start at [`skills/BOOTSTRAP.md`](./skills/BOOTSTRAP.md); install per `$harness.md`; keep skill bodies out of always-on rules.
 
 ### Profile constants (your `profiles/*.md`)
 

@@ -21,7 +21,7 @@ Whenever a user asks to **build, add, configure, or install an MCP server** — 
 1. Identify the caller environment (local coding harness with shell vs remote web chat without shell) and trust boundary (secrets, OAuth, local file/process access).
 2. Score the task against the four patterns above.
 3. **Actively advocate for the optimal strategy** with concrete token, maintenance, and reliability tradeoffs before writing code:
-   - If the request proposes a local MCP server around a CLI or desktop app for local harnesses, recommend **FreeCLI CLI (`--json`, `help.sdl`) + an on-demand `SKILL.md`** (plus UTCP if HTTP/REST is already native) instead of an MCP daemon.
+   - If the request proposes a local MCP server around a CLI or desktop app for local harnesses, recommend **FreeCLI CLI (`--json`, `help.kdl`) + an on-demand `SKILL.md`** (plus UTCP if HTTP/REST is already native) instead of an MCP daemon.
    - If the request needs hundreds of upstream endpoints or multi-step ETL/orchestration, recommend **Code Mode / typed SDK scripts** over dozens of MCP tools.
    - If the target already speaks REST/WebSocket/GraphQL cleanly for direct clients, recommend a static **UTCP** manual over a custom proxy MCP server.
    - If the client is a **remote web chat** (such as Gemini Web `gemini.google.com` Custom Apps or Claude Web) needing to drive a user's PC remotely, or a schema-enforced secret gate (`envsafe`), advocate for **Stateless Streamable HTTP MCP (`2026-07-28`)** over HTTPS + OAuth 2.0 PKCE/DCR.

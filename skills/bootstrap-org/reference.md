@@ -2,11 +2,11 @@
 
 Agent loads this after `SKILL.md`. Commands assume GitHub `gh` unless the profile chose another forge.
 
-## SDL profiles
+## KDL profiles
 
-Authoritative inventory is `profiles/catalog.sdl` plus one file per name. Do **not** keep a second name table in this file.
+Authoritative inventory is `profiles/catalog.kdl` plus one file per name. Do **not** keep a second name table in this file.
 
-Compiled JSON (`profiles/catalog.json`) is a build artifact of those SDL files. The public selector on https://devcentr.org/skills/?cat=bootstrap is compiled from the same tree at site build — not a hand-maintained copy.
+Compiled JSON (`profiles/catalog.json`) is a build artifact of those KDL files. The public selector on https://devcentr.org/skills/?cat=bootstrap is compiled from the same tree at site build — not a hand-maintained copy.
 
 Merge order: catalog `defaults` → file or inline `profile` → user sentences in the prompt.
 
@@ -15,7 +15,7 @@ Merge order: catalog `defaults` → file or inline `profile` → user sentences 
 - `site { if_auth { host "netlify" } }` applies only when they confirm login/dynamic this session.
 - Unknown tags: keep them, do not fail. Do not invent a new built-in name mid-session; extra files live beside the catalog if they asked to save one.
 
-These profiles stay classic SDL because the catalog reader and the site compiler read SDL. No Extended SDL/XDL. Strings are quoted; nested blocks as in the catalog.
+These profiles use KDL 2 (`#true`/`#false`, bare or quoted strings, nested blocks as in the catalog). No Extended SDL/XDL.
 
 ## Skip unless
 

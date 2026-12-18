@@ -1,7 +1,7 @@
 ---
 name: font-project-lock
 description: >-
-  Use when pinning project fonts, .devcentr/fonts.sdl, font lockfile, Fontsource
+  Use when pinning project fonts, .devcentr/fonts.kdl, font lockfile, Fontsource
   npm install, paid vs OSS font choice, retail typeface license, applying
   typography to Vite Flutter Antora Visual App Editor, Scriptbook font install,
   or wiring foundry Fontsource Type Network checkout.
@@ -9,12 +9,12 @@ description: >-
 
 # Project font lock
 
-Policy: `general/font-project-lock.md`. Catalog: `catalogs/project-typefaces.sdl`. Quality bar: skill **`typeface-selection`**. Web load: skill **`self-host-fonts`**.
+Policy: `general/font-project-lock.md`. Catalog: `catalogs/project-typefaces.kdl`. Quality bar: skill **`typeface-selection`**. Web load: skill **`self-host-fonts`**.
 
 ## When to load
 
 - User wants paid **or** free/OSS fonts pinned for a repo.
-- Creating `.devcentr/fonts.sdl` or syncing `visual_app_editor.sdl` typography.
+- Creating `.devcentr/fonts.kdl` or syncing `visual_app_editor.kdl` typography.
 - Applying Fontsource to a web/docs app after lock is chosen.
 - DevCentr / Visual App Editor project typography (not Appearance OS monos).
 
@@ -22,7 +22,7 @@ Policy: `general/font-project-lock.md`. Catalog: `catalogs/project-typefaces.sdl
 
 1. **Ask preference** — `oss`, `retail`, or `mixed` (default `mixed`). OSS: suggest catalog faces with `recommend` tags. Retail: show `foundry_url` / retail provider from catalog; **never** download or scrape retail files.
 2. **Pick roles** — ui sans, code mono, text serif, display; map to catalog `face` ids.
-3. **Write lock** — `.devcentr/fonts.sdl` at repo root (create `.devcentr/` if needed). The lock stays SDL while its reader reads SDL. Creating or later changing that file loads skill `config-file-ownership` and updates `.devcentr/file-ownership.sdl` in the same change.
+3. **Write lock** — `.devcentr/fonts.kdl` at repo root (create `.devcentr/` if needed). Creating or later changing that file loads skill `config-file-ownership` and updates `.devcentr/file-ownership.kdl` in the same change.
 4. **Apply per stack** (only stacks present in the repo):
 
    | Stack | OSS action |
@@ -30,7 +30,7 @@ Policy: `general/font-project-lock.md`. Catalog: `catalogs/project-typefaces.sdl
    | **pnpm/vite/node** | `pnpm add <fontsource npm from catalog>`; import in entry CSS; preload Latin `woff2`; skill `self-host-fonts` |
    | **Antora theme** | Add Fontsource dep to theme/supplemental package; `@font-face` or theme vars |
    | **Flutter** | Copy OFL files to `assets/fonts/`, declare in `pubspec.yaml`, `ThemeData(fontFamily: …)` — prefer bundled assets over runtime CDN |
-   | **Visual App Editor** | Set `typography` in `visual_app_editor.sdl` (`preference`, `ui_sans`, `ui_mono` face ids) |
+   | **Visual App Editor** | Set `typography` in `visual_app_editor.kdl` (`preference`, `ui_sans`, `ui_mono` face ids) |
    | **OS code mono** | Scriptbook playbook from catalog `os_install` when `install os` |
 
 5. **Retail** — User places files under `assets/fonts/` (or vendor path); add `OFL.txt` or EULA from foundry; set `install local` and `license_ref` in lock; fail if binary without license sibling.
@@ -53,9 +53,9 @@ Policy: `general/font-project-lock.md`. Catalog: `catalogs/project-typefaces.sdl
 
 ## Checklist
 
-- [ ] `preference` recorded in `.devcentr/fonts.sdl`
-- [ ] `.devcentr/file-ownership.sdl` claims `fonts.sdl` (skill `config-file-ownership`)
+- [ ] `preference` recorded in `.devcentr/fonts.kdl`
+- [ ] `.devcentr/file-ownership.kdl` claims `fonts.kdl` (skill `config-file-ownership`)
 - [ ] Each role has catalog `face` id and matching `tier`
 - [ ] Web stack uses Fontsource/self-host (`self-host-fonts`)
-- [ ] VAE/SDL updated when project uses Visual App Editor
+- [ ] VAE/KDL updated when project uses Visual App Editor
 - [ ] Changelog in owned repo if functional (skill `owned-changelog`)

@@ -18,7 +18,7 @@ Names are listed at the layer that owns the need, using the house layering (`AGE
 | Project | `<repo>/.devcentr/expected-mcps.kdl`, copied from `templates/expected-mcps.project.kdl` | Servers one repo needs (a backend, a deploy target, billing) |
 | Directory of hints | `catalogs/mcp-servers.kdl` | For each known name: default layer, transport, endpoint or command hint, auth kind, Cursor route. Hints only. |
 
-The files are KDL, the house format for node documents (`general/creator.md`). A project claims its own file in `.devcentr/file-ownership.sdl` (skill `config-file-ownership`).
+The files are KDL, the house format for node documents (`general/creator.md`). A project claims its own file in `.devcentr/file-ownership.kdl` (skill `config-file-ownership`).
 
 A narrower layer adds names and may change a name's `status`. A name that appears at two layers is one server.
 

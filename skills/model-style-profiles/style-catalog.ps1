@@ -1,10 +1,10 @@
-# Parses catalogs/model-style-profiles.sdl. Windows PowerShell 5.1 and PowerShell 7.
+# Parses catalogs/model-style-profiles.kdl. Windows PowerShell 5.1 and PowerShell 7.
 
 function Get-StyleCatalogPath {
     $here = $PSScriptRoot
     if (-not $here) { $here = Split-Path -Parent $MyInvocation.MyCommand.Path }
     $root = Split-Path (Split-Path $here -Parent) -Parent
-    return (Join-Path $root "catalogs\model-style-profiles.sdl")
+    return (Join-Path $root "catalogs\model-style-profiles.kdl")
 }
 
 function Read-StyleCatalog {

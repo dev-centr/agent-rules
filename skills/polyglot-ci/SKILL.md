@@ -11,7 +11,7 @@ description: >-
 
 # Polyglot CI matrix
 
-House release matrix for owned apps and CLIs. Expand **named patterns** from skill `release-targets` (`patterns.sdl`) — default **`common`** / GUI **`desktop`**. Detail: [workflow.yml](workflow.yml), [matrix.md](matrix.md), [dependabot.yml](dependabot.yml). Artifact policy: `general/ci-artifact-retention.md`. **Retired runners:** skill `deprecation-db` + `catalogs/deprecations/`. Docs: https://docs.devcentr.org/general-knowledge/latest/how-to/polyglot-ci.html · https://docs.devcentr.org/general-knowledge/latest/explanation/architecture/release-target-patterns.html
+House release matrix for owned apps and CLIs. Expand **named patterns** from skill `release-targets` (`patterns.kdl`) — default **`common`** / GUI **`desktop`**. Detail: [workflow.yml](workflow.yml), [matrix.md](matrix.md), [dependabot.yml](dependabot.yml). Artifact policy: `general/ci-artifact-retention.md`. **Retired runners:** skill `deprecation-db` + `catalogs/deprecations/`. Docs: https://docs.devcentr.org/general-knowledge/latest/how-to/polyglot-ci.html · https://docs.devcentr.org/general-knowledge/latest/explanation/architecture/release-target-patterns.html
 
 ## Do this
 
@@ -42,11 +42,11 @@ House release matrix for owned apps and CLIs. Expand **named patterns** from ski
 | `freebsd-arm64` | Cirrus / FreeBSD VM / self-hosted / cross | no | yes | `.pkg` / tar.xz |
 | `freebsd-x86` | Cirrus / FreeBSD VM / self-hosted / cross (where valid) | no | yes | `.pkg` / tar.xz |
 
-**macOS runners:** build for all major macOS architectures whose hosted runners currently work. Consult skill `deprecation-db` (`catalogs/deprecations/github-actions-runners.sdl`) before choosing labels — `macos-13` and `macos-14` are **retired**; do not schedule them.
+**macOS runners:** build for all major macOS architectures whose hosted runners currently work. Consult skill `deprecation-db` (`catalogs/deprecations/github-actions-runners.kdl`) before choosing labels — `macos-13` and `macos-14` are **retired**; do not schedule them.
 
 **Platform restrictions:** if an app only applies to a subset of OSes/architectures (e.g., a companion app for Windows/macOS-only software), restrict the matrix to the valid platforms and document the exclusion reason in the README/changelog.
 
-**BSD / lab ISAs:** no GitHub-hosted native images for FreeBSD, ppc64le, riscv64, s390x. Use Cirrus, `vmactions/freebsd-vm`, or self-hosted; or cross-compile **and** document that the slice is untested on that kernel. See pattern `desktop` / `lab` / `omnibus` in `patterns.sdl`.
+**BSD / lab ISAs:** no GitHub-hosted native images for FreeBSD, ppc64le, riscv64, s390x. Use Cirrus, `vmactions/freebsd-vm`, or self-hosted; or cross-compile **and** document that the slice is untested on that kernel. See pattern `desktop` / `lab` / `omnibus` in `patterns.kdl`.
 
 ## Delivery
 

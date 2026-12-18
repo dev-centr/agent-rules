@@ -2,7 +2,7 @@
 name: model-style-profiles
 description: >-
   Use when a model style, prose layer, style mode, model profile,
-  model-style-profiles.sdl, Gemini 4 Neon prohibition, Grok summary voice,
+  model-style-profiles.kdl, Gemini 4 Neon prohibition, Grok summary voice,
   replace host writing-style guidelines, stock Cursor prose, spawn a subagent
   on a model, cursor-agent --model, agent -p, drive the Cursor CLI, or a
   harness spawn should carry a per-model writing style, or agent-bus submit
@@ -11,7 +11,7 @@ description: >-
 
 # Model style profiles
 
-Detail: `general/model-style-profiles.md`. Catalog: `catalogs/model-style-profiles.sdl`.
+Detail: `general/model-style-profiles.md`. Catalog: `catalogs/model-style-profiles.kdl`.
 
 The catalog does not choose the model. Skill `quota-aware-delegation` (or Mixr, when that harness is on) chooses the slug. This skill styles that slug.
 

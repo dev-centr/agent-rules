@@ -1,8 +1,8 @@
 // Canonical project typeface catalog (OFL/OSS + retail metadata only — no font binaries).
-// Sync copy: visual-app-editor/packages/core/lib/catalog/project-typefaces.sdl
+// Sync copy: visual-app-editor/packages/core/lib/catalog/project-typefaces.kdl
 
 catalog "project-typefaces" version "2026.10.20" {
-  source agent_rules "dev-centr/agent-rules/catalogs/project-typefaces.sdl"
+  source agent_rules "dev-centr/agent-rules/catalogs/project-typefaces.kdl"
 
   provider "fontsource" url "https://fontsource.org/" role "default web pin"
   provider "google_fonts" url "https://fonts.google.com/" role "directory not runtime"

@@ -8,9 +8,9 @@ Skill: `config-file-ownership`.
 
 | Book | Question it answers | Where it lives |
 | --- | --- | --- |
-| File ownership | Who is responsible for this file, or for these keys inside a shared file? | `<repo>/.devcentr/file-ownership.sdl` |
-| File roles | What does this conventional name or extension mean, and which glyph should Explorer show? | `dev-centr/agent-rules/catalogs/file-roles.sdl` |
-| UniConfig vocabulary | How do you edit this settings file (glob, format, schema)? | That app's `uniconfig/catalog.sdl` |
+| File ownership | Who is responsible for this file, or for these keys inside a shared file? | `<repo>/.devcentr/file-ownership.kdl` |
+| File roles | What does this conventional name or extension mean, and which glyph should Explorer show? | `dev-centr/agent-rules/catalogs/file-roles.kdl` |
+| UniConfig vocabulary | How do you edit this settings file (glob, format, schema)? | That app's `uniconfig/catalog.kdl` |
 | config-lifecycle | Is this key active, deprecated, or expired? | That tool's key index |
 
 Switchyard (`dev-centr/switchyard`) is the only applier for Windows associations and Explorer icons. It reads the first two files. It stores pointers, not a second copy of the names. `lock-icons` does not apply this yet.
@@ -28,15 +28,15 @@ After the change, the claim is true:
 - The file already existed and was never claimed: add the claim now. A file that looks like noise (`AI-LOCAL-LIBRARY-DOCS.local.json5` is the usual example) stays unmarked until the next edit unless you claim it.
 - The claim already names the same owner, paths, keys, and a role sentence that is still true: leave it. Do not add a second block.
 
-Editing the body of a convention file (`README`, `LICENSE`, `CONTRIBUTING`, `AGENTS.md`, and the other names in `file-roles.sdl`) does not create an ownership claim. Add a role only when you introduce a filename pattern the catalog does not already list.
+Editing the body of a convention file (`README`, `LICENSE`, `CONTRIBUTING`, `AGENTS.md`, and the other names in `file-roles.kdl`) does not create an ownership claim. Add a role only when you introduce a filename pattern the catalog does not already list.
 
 These are not project claims: `harness.md`, `machine.md`, `plan-stack.kdl`, the UniConfig catalog index, and the Switchyard pointer index.
 
 ## Claim shape
 
-Committed at the repo root: `.devcentr/file-ownership.sdl`.
+Committed at the repo root: `.devcentr/file-ownership.kdl`.
 
-```sdl
+```kdl
 catalog "file-ownership" version "1" {
   owner "dev-centr/outdated-code-protocol" {
     repository "https://github.com/dev-centr/agent-rules"
@@ -68,7 +68,7 @@ catalog "file-ownership" version "1" {
 | --- | --- |
 | `owner` | App, tool, or skill id. One block per responsible party. |
 | `repository` | Where that owner is published. |
-| `glyph` / `icon` | Default Explorer mark for this owner's sole-owned files. `icon` is a repo-relative image. `glyph` is an id from `file-roles.sdl`. A `file` block may override either. |
+| `glyph` / `icon` | Default Explorer mark for this owner's sole-owned files. `icon` is a repo-relative image. `glyph` is an id from `file-roles.kdl`. A `file` block may override either. |
 | `file` | Repo-relative path or basename glob. |
 | `scope sole` | This owner is the only writer of that file. |
 | `scope keys` | This owner writes only the named keys. `keys` is required. Other keys stay unclaimed or belong to other `owner` blocks. |
@@ -80,7 +80,7 @@ catalog "file-ownership" version "1" {
 
 ## Roles
 
-`catalogs/file-roles.sdl` is the shared list of convention names and language associations: `README` (home glyph), `LICENSE`, `CONTRIBUTING` and `contributing.*`, `AGENTS.md`, C and C++ headers, `dub.json`, and the other rows in that file.
+`catalogs/file-roles.kdl` is the shared list of convention names and language associations: `README` (home glyph), `LICENSE`, `CONTRIBUTING` and `contributing.*`, `AGENTS.md`, C and C++ headers, `dub.json`, and the other rows in that file.
 
 A role is not an owner. `dub.json` is associated with D developers. It is not a claim that DevCentr writes every `dub.json`.
 

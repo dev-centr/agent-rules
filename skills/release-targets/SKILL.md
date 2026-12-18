@@ -4,7 +4,7 @@ description: >-
   Use when choosing release architectures, build/release target patterns,
   common/desktop/lab/omnibus/all matrices, common/2026, default 2025,
   win/lin/mac/freebsd x64 x86 arm64 defaults, desktop installers and packages,
-  release target patterns, patterns.sdl, ISA catalog, or which triplets to ship
+  release target patterns, patterns.kdl, ISA catalog, or which triplets to ship
   on a GitHub Release.
 ---
 
@@ -12,15 +12,15 @@ description: >-
 
 Which package formats to build per software type: skill `package-formats` (explanation: https://docs.devcentr.org/general-knowledge/explanation/architecture/distribution-and-packaging/package-formats-by-software-type/).
 
-Read [patterns.sdl](patterns.sdl) and [../../general/release-target-patterns.md](../../general/release-target-patterns.md).
+Read [patterns.kdl](patterns.kdl) and [../../general/release-target-patterns.md](../../general/release-target-patterns.md).
 
-Changing `patterns.sdl` loads skill `config-file-ownership`. The claim lives in this repo's `.devcentr/file-ownership.sdl`. Update that claim if the path or the role sentence changes.
+Changing `patterns.kdl` loads skill `config-file-ownership`. The claim lives in this repo's `.devcentr/file-ownership.kdl`. Update that claim if the path or the role sentence changes.
 Docs: https://docs.devcentr.org/general-knowledge/latest/explanation/architecture/release-target-patterns.html
 
 ## Do this
 
 1. Resolve the pattern name:
-   - Bare (`common`, `desktop`, …) → `current_year` block in `patterns.sdl`.
+   - Bare (`common`, `desktop`, …) → `current_year` block in `patterns.kdl`.
    - Dated (`common/2026`, “lab 2025”) → that `year` block only.
    - Unspecified → **`common`** (alias **`default`**) for CLIs/services; **`desktop`** for GUI/desktop apps.
 2. For **`desktop`** apps, ship **installers/packages** (not just raw binaries) across all valid targets unless otherwise restricted or invalid for the app:
@@ -32,7 +32,7 @@ Docs: https://docs.devcentr.org/general-knowledge/latest/explanation/architectur
 4. Expand `triplets` from the pattern. Map each to `github_runs_on` when generating CI (skill `polyglot-ci`).
 5. Empty `github_runs_on` → Cirrus / `vmactions/freebsd-vm` / self-hosted / cross-compile; document “untested on kernel” if cross-only.
 6. **`omnibus` / `all`**: confirm with the user — it is deliberately unusual.
-7. After changing `patterns.sdl`, update the published docs page in `dev-centr/general-knowledge` in the same effort when practical.
+7. After changing `patterns.kdl`, update the published docs page in `dev-centr/general-knowledge` in the same effort when practical.
 
 ## Do not
 

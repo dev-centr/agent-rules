@@ -36,4 +36,4 @@ When Ibex is available: `ibex shim add|remove|list|verify` and `ibex shim emit-t
 
 Shipping a product: also load skills `ship-app` and `package-formats`. Authoring the command itself: skill `freecli-cli`.
 
-Creating or changing a `<command>.shim.kdl` source file in the product repo loads skill `config-file-ownership` and updates that repo's `.devcentr/file-ownership.sdl` in the same change. The installed copy under the shim directory is not a project claim.
+Creating or changing a `<command>.shim.kdl` source file in the product repo loads skill `config-file-ownership` and updates that repo's `.devcentr/file-ownership.kdl` in the same change. The installed copy under the shim directory is not a project claim.

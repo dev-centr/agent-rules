@@ -17,4 +17,4 @@ Any other model: Lead with the result in complete sentences. Match the caller's 
 
 When launching a subagent, set its model slug and begin its brief with the paragraph for that slug. Pass the child its own paragraph, not this parent's. Gemini 4 Neon may receive a prohibition. Other models receive the behavior to use.
 
-Catalog: `catalogs/model-style-profiles.sdl` in agent-rules. Skill: `model-style-profiles`.
+Catalog: `catalogs/model-style-profiles.kdl` in agent-rules. Skill: `model-style-profiles`.

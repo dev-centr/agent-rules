@@ -18,7 +18,7 @@ Agents must **not** invent replacements from memory. Read this catalog (and any 
 
 | File | Contents |
 | --- | --- |
-| [`github-actions-runners.sdl`](github-actions-runners.sdl) | Hosted `runs-on` labels (macOS/Windows/Ubuntu image retirements) |
-| (future) `*.sdl` | Other domains (action majors, language runtimes, …) when they need press-linked retirement tracking |
+| [`github-actions-runners.kdl`](github-actions-runners.kdl) | Hosted `runs-on` labels (macOS/Windows/Ubuntu image retirements) |
+| (future) `*.kdl` | Other domains (action majors, language runtimes, …) when they need press-linked retirement tracking |
 
 Skill: `deprecation-db`. Detail: `general/deprecation-db.md`. CI consumers: skills `polyglot-ci`, `release-targets`.

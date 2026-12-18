@@ -13,4 +13,4 @@ The standard is canonical. Do not copy it here; read it when designing what a co
 
 Cite requirement ids (`CO-n`) in reviews and issues.
 
-Help text is not a string in `main`. It is an authored `help.sdl` rendered by prohelp. Skill `freecli-cli`. Detail: `general/freecli-cli.md`.
+Help text is not a string in `main`. It is an authored `help.kdl` rendered by prohelp. Skill `freecli-cli`. Detail: `general/freecli-cli.md`.

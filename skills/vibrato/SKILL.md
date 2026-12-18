@@ -3,7 +3,7 @@ name: vibrato
 description: >-
   Use when inspecting or driving DevCentr Vibrato from an agent: querying repos,
   detected developer tools, helpersd status/verification, managing the DevCentr
-  Tasks list (`tasks.sdl` / dropin), or opening a repository in Vibrato GUI.
+  Tasks list (`tasks.kdl` / dropin), or opening a repository in Vibrato GUI.
 ---
 
 # DevCentr Vibrato CLI
@@ -19,7 +19,7 @@ vibrato status --json
 # List repositories discovered under CODE_ROOT
 vibrato repos --filter dev-centr --json
 
-# Drive Vibrato's live Tasks panel (writes sessions/devcentr/tasks.sdl atomically)
+# Drive Vibrato's live Tasks panel (writes sessions/devcentr/tasks.kdl atomically)
 vibrato tasks path --json
 vibrato tasks list --json
 vibrato tasks add --id task-1 --title "Verify release" --status open --owner agent --detail "Run installer smoke check" --json
@@ -38,4 +38,4 @@ vibrato open Z:\code\github.com\dev-centr\vibrato
 ## Notes
 
 - Prefer `vibrato --json` commands over running an interactive GUI or bespoke local MCP wrapper.
-- When updating the DevCentr Tasks list from scripts, `vibrato tasks ...` uses the exact same `sessions/devcentr/tasks.sdl` location that `TasksPanel` hot-reloads on modification.
+- When updating the DevCentr Tasks list from scripts, `vibrato tasks ...` uses the exact same `sessions/devcentr/tasks.kdl` location that `TasksPanel` hot-reloads on modification.

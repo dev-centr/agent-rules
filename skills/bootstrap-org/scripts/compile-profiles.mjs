@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Compiles profiles/catalog.sdl + sibling .sdl overlays → catalog.json
- * for the website selector. Author only the .sdl files.
+ * Compiles profiles/catalog.kdl + sibling .kdl overlays → catalog.json
+ * for the website selector. Author only the .kdl files.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -10,14 +10,14 @@ import {
   collectNamed,
   deepMerge,
   nodeToObject,
-  parseSdlDocument,
-} from "./parse-sdl.mjs";
+  parseKdlDocument,
+} from "./parse-kdl.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const profilesDir = process.argv[2]
-  ? dirname(process.argv[2].endsWith(".sdl") ? process.argv[2] : join(process.argv[2], "catalog.sdl"))
+  ? dirname(process.argv[2].endsWith(".kdl") ? process.argv[2] : join(process.argv[2], "catalog.kdl"))
   : join(here, "..", "profiles");
-const catalogSdl = join(profilesDir, "catalog.sdl");
+const catalogKdl = join(profilesDir, "catalog.kdl");
 const outPath = process.argv[3] ?? join(profilesDir, "catalog.json");
 
 function asList(v) {
@@ -26,12 +26,12 @@ function asList(v) {
 }
 
 function loadNodes(path) {
-  return parseSdlDocument(readFileSync(path, "utf8"));
+  return parseKdlDocument(readFileSync(path, "utf8"));
 }
 
-const catalogNodes = loadNodes(catalogSdl);
+const catalogNodes = loadNodes(catalogKdl);
 const defaultsNode = collectNamed(catalogNodes, "defaults")[0];
-if (!defaultsNode) throw new Error("catalog.sdl: missing defaults { }");
+if (!defaultsNode) throw new Error("catalog.kdl: missing defaults { }");
 const defaults = nodeToObject(defaultsNode);
 delete defaults.id;
 

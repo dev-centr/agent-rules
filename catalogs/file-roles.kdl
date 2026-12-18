@@ -1,10 +1,10 @@
 // Filename meaning and Explorer glyph ids.
 // Not ownership. Not a UniConfig schema. Not a config-lifecycle index.
-// Ownership claims live in each repo at .devcentr/file-ownership.sdl.
+// Ownership claims live in each repo at .devcentr/file-ownership.kdl.
 // Skill: config-file-ownership. Detail: general/config-file-ownership.md.
 
 catalog "file-roles" version "2026.12.01" {
-  source "dev-centr/agent-rules/catalogs/file-roles.sdl"
+  source "dev-centr/agent-rules/catalogs/file-roles.kdl"
 
   glyph "home" hint "Repo front door"
   glyph "license" hint "License text"

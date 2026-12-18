@@ -21,10 +21,10 @@ Repository: `https://github.com/dev-centr/app-essentials`
 - **D `dlangui`**:
   - `dev-centr/configui-binders` (`configui-dlangui`): `configui.dlangui.updates_diagnostics.buildDlanguiUpdatesDiagnosticsTab`.
 - **Web / Solid / React / Plain Electron DOM**:
-  - `dev-centr/configui-binders` (`@dev-centr/configui-web`):
-    - `@dev-centr/configui-web/solid/updates` (`UpdatesDiagnosticsPanel` — compatible with Solid 1.9 and 2.0)
-    - `@dev-centr/configui-web/dom` (`mountUpdatesDiagnosticsPanel` — zero-framework Electron/HTML)
-    - `@dev-centr/configui-web/react` (`createReactUpdatesDiagnosticsPanel` — React 18+)
+  - `dev-centr/configui-binders` (`@devcentr/configui-web`):
+    - `@devcentr/configui-web/solid/updates` (`UpdatesDiagnosticsPanel` — compatible with Solid 1.9 and 2.0)
+    - `@devcentr/configui-web/dom` (`mountUpdatesDiagnosticsPanel` — zero-framework Electron/HTML)
+    - `@devcentr/configui-web/react` (`createReactUpdatesDiagnosticsPanel` — React 18+)
 
 ## Standard Policy Environment Variables
 

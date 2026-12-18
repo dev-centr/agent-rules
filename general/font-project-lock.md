@@ -6,8 +6,8 @@ Users may choose **open/OSS** faces, **paid retail** faces, or **mixed** roles (
 
 | Layer | File | Scope |
 | --- | --- | --- |
-| **Catalog** | `catalogs/project-typefaces.sdl` in agent-rules (synced into Visual App Editor core) | Curated faces, providers, Fontsource npm ids, retail checkout links |
-| **Project lock** | `.devcentr/fonts.sdl` at repo root (or path in `devcentr.project.json5`) | This repo’s chosen faces per role |
+| **Catalog** | `catalogs/project-typefaces.kdl` in agent-rules (synced into Visual App Editor core) | Curated faces, providers, Fontsource npm ids, retail checkout links |
+| **Project lock** | `.devcentr/fonts.kdl` at repo root (or path in `devcentr.project.json5`) | This repo’s chosen faces per role |
 
 Suite chrome (DevCentr Appearance) stays separate: OS monos for *DevCentr’s* terminal — see DevCentr spec Appearance. Project lock is for **the product repo** (web app, Flutter app, docs site).
 
@@ -21,9 +21,9 @@ Suite chrome (DevCentr Appearance) stays separate: OS monos for *DevCentr’s* t
 
 Agents still apply **`self-host-fonts`** for web (Fontsource / local `woff2`), never production Google Fonts CDN as the primary path.
 
-## Project lock SDL (`.devcentr/fonts.sdl`)
+## Project lock KDL (`.devcentr/fonts.kdl`)
 
-```sdl
+```kdl
 fonts {
   preference mixed
   role ui_sans face "dm-sans" tier oss
@@ -38,7 +38,7 @@ fonts {
 | --- | --- |
 | `preference` | `oss` \| `retail` \| `mixed` |
 | `role` | `ui_sans`, `ui_mono`, `code`, `text_serif`, `display`, … |
-| `face` | Id from `project-typefaces.sdl` |
+| `face` | Id from `project-typefaces.kdl` |
 | `tier` | Must match catalog `tier` for that face |
 | `install` | `web` (Fontsource/npm), `os` (Scriptbook playbook), `local` (user Dropped licensed files) |
 | `license_ref` | Optional opaque id for retail (account / invoice), not a secret |
@@ -50,8 +50,8 @@ fonts {
 | Vite / Solid / React | `@fontsource*` + CSS import + preload | `font-project-lock` → `self-host-fonts` |
 | Antora / static docs | Fontsource in theme package or supplemental | same |
 | Flutter | `google_fonts` only for dev preview; ship `assets/fonts` + `pubspec` for release | `font-project-lock` |
-| Visual App Editor | `visual_app_editor.sdl` `typography { … }` preview + lock ids | VAE Theme panel |
-| DevCentr | Project wizard reads `.devcentr/fonts.sdl` (panel **later**) | spec `project-typography` |
+| Visual App Editor | `visual_app_editor.kdl` `typography { … }` preview + lock ids | VAE Theme panel |
+| DevCentr | Project wizard reads `.devcentr/fonts.kdl` (panel **later**) | spec `project-typography` |
 | Editor/terminal mono | Scriptbook + equivalence-rules-cli catalog | team-docs font-lock |
 
 Retail: document **foundry_url** / Type Network checkout from catalog; copy `woff2`/`otf` into `assets/fonts/` with license file; CI checks license sibling exists.

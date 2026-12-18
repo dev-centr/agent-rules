@@ -28,12 +28,12 @@ Merge shared → org → personal. Overlays add or override; they do not erase s
 
 ## How to use
 
-1. Read `catalogs/deprecations/README.md` and every `*.sdl` in the shared folder, then the org/personal overlays if present.
+1. Read `catalogs/deprecations/README.md` and every `*.kdl` in the shared folder, then the org/personal overlays if present.
 2. For each workflow `runs-on` / matrix `os` value, match against `labels` in entries with `status` of `retired`, `deprecated`, or past `retired_on`.
 3. Replace with `replacement_arm64` / `replacement_x64` / `replacement` as appropriate. Prefer **pinned** current labels (`macos-15`) over moving aliases (`macos-latest`) unless the project already tracks tip.
 4. When a whole arch dies (Intel Mac after `macos-15-intel` retirement), **drop the matrix row** and document why — do not invent a successor label.
 5. Cite the `press` (or `tracker` / `press_pending`) URL in the changelog or PR body when migrating repos.
-6. When GitHub publishes a new retirement, **add or update an entry** here (with the press URL) in the same effort as updating `polyglot-ci` / `patterns.sdl` templates.
+6. When GitHub publishes a new retirement, **add or update an entry** here (with the press URL) in the same effort as updating `polyglot-ci` / `patterns.kdl` templates.
 
 ## Status values
 
@@ -47,5 +47,5 @@ Merge shared → org → personal. Overlays add or override; they do not erase s
 ## Related
 
 - Skill `polyglot-ci` — workflow templates must not list retired labels
-- Skill `release-targets` — `patterns.sdl` `github_runs_on` must stay inside current entries
+- Skill `release-targets` — `patterns.kdl` `github_runs_on` must stay inside current entries
 - `general/github-actions-versions.md` — action major / Node runtime pins (cross-linked from the `node-20-actions-runtime` entry)

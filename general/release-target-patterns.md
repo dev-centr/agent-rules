@@ -1,12 +1,12 @@
 # Release target patterns
 
 Named **build/release target sets** — which OS×CPU triplets an owned project ships by default.
-Machine-readable catalog: `skills/release-targets/patterns.sdl`. Skill: `release-targets`.
+Machine-readable catalog: `skills/release-targets/patterns.kdl`. Skill: `release-targets`.
 Published: https://docs.devcentr.org/general-knowledge/latest/explanation/architecture/release-target-patterns.html
 
 ## Rule
 
-1. Owned CLIs/services **default to pattern `common`** (alias `default`) for the **current** pattern year in `patterns.sdl`.
+1. Owned CLIs/services **default to pattern `common`** (alias `default`) for the **current** pattern year in `patterns.kdl`.
 2. **Desktop / GUI apps use `desktop`** and ship **platform-native installers/packages** across all major architectures that still work for each platform — **unless restricted or invalid for the app**:
    - **Windows:** installers/packages (Inno Setup / MSI / MSIX + portable archive) for `x64` and `arm64` (32-bit Windows `x86` is heritage only — do not build for desktop).
    - **macOS:** installers/packages (`.dmg` / `.pkg`) built via GitHub Actions runners for all major architectures whose hosted runners still work (e.g. `macos-arm64` on `macos-15`, and `macos-x64` only while `macos-15-intel` works — never schedule retired labels; skill `deprecation-db` / `catalogs/deprecations/`).
@@ -19,13 +19,13 @@ Published: https://docs.devcentr.org/general-knowledge/latest/explanation/archit
 
 ## Drift (Gentoo-like dating)
 
-Bare names (`common`, `desktop`, `lab`) always mean **latest** as defined under `current_year` in `patterns.sdl`.
+Bare names (`common`, `desktop`, `lab`) always mean **latest** as defined under `current_year` in `patterns.kdl`.
 
 Frozen citations:
 
 | Form | Example | Meaning |
 | --- | --- | --- |
-| Slash | `common/2026` | Prefer in SDL, CI comments, AGENTS.md |
+| Slash | `common/2026` | Prefer in KDL, CI comments, AGENTS.md |
 | Prose | “common 2026” | Chat / docs |
 
 If `common` gains POWER in 2027, a 2025-era project that said only “default” still meant **`common/2025`** when reconstructed. Agents reconstructing old pubs must ask or use the dated form.
@@ -46,7 +46,7 @@ Names borrow from Gentoo Portage profiles (`default/linux/amd64/23.0/desktop`), 
 
 ## Agent obligations
 
-- New release workflows: expand the chosen pattern via `patterns.sdl` → GitHub `runs-on` map in skill `polyglot-ci`, and build real installers/packages per `package-formats` for `desktop` apps.
+- New release workflows: expand the chosen pattern via `patterns.kdl` → GitHub `runs-on` map in skill `polyglot-ci`, and build real installers/packages per `package-formats` for `desktop` apps.
 - Prefer Binary Tailor one-download packaging when the skill’s pack job applies (in addition to, not replacing, native desktop installers).
 - macOS runners: consult skill `deprecation-db` before choosing labels; never schedule retired runners (`macos-13`, `macos-14`, …). Drop a macOS arch cleanly once its hosted runner is retired or broken.
 - Platform exclusions: when omitting targets from `desktop` because the target domain, upstream dependency, or toolchain makes them invalid or restricted, document the reason in the repo's README or changelog.

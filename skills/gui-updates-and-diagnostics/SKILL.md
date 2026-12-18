@@ -34,5 +34,5 @@ See [reference.md](reference.md) for package coordinates across every stack.
 4. **Release pipeline feed (`emit-update-feed`)**:
    - Emit canonical `latest.json` (`devcentr.update-feed/v1`) and `SHA256SUMS.txt` using `scripts/emit-update-feed.ps1` or `.mjs` from `app-essentials`.
 5. **Config ownership & theme parity**:
-   - Update `.devcentr/file-ownership.sdl` for config/log claims (`config-file-ownership`).
+   - Update `.devcentr/file-ownership.kdl` for config/log claims (`config-file-ownership`).
    - Verify light and dark modes keep all Updates & Diagnostics cards readable (`ux-defaults`, `view-conformance`).

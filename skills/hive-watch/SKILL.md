@@ -27,7 +27,7 @@ Detail: `general/hive-watch.md`.
 1. Read **Last checked** in `machine.md` (hive-watch block).
 2. If **≤ 24 hours ago**: use `hive-watch.status.json`; pull only repos you will edit that are behind.
 3. If **missing or stale**: ask the user to run the tray app or `hived --fetch` — do not blanket-fetch at chat open.
-4. **Do not** replace skill `sync-agent-rules` (skills/rules install drift) or **rules-manager** (compose agent-rules markdown).
+4. **Do not** replace skill `sync-agent-rules` (skills/rules install drift) or **agent-rules-manager** (`agent-rules` compose/sync).
 
 ## Install
 

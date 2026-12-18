@@ -10,7 +10,17 @@ description: >-
 
 # Harness setup
 
-Probe **this workstation's active harness**, populate **`$CODE_ROOT/harness.md`**, and respect the **template vs machine-local** division in `general/harness-boundary.md`.
+Probe **this workstation's active harness** and session permissions, populate **`$CODE_ROOT/harness.md`**, and respect the **template vs machine-local** division in `general/harness-boundary.md`. Canonical universal bootstrap spec: [`INSTALL-AGENT.md`](../../INSTALL-AGENT.md).
+
+## Session permission probe & filename extrapolation (run first)
+
+1. Check session permissions and choose one of the three modes in `INSTALL-AGENT.md`:
+   - **Mode 1 (Direct host FS):** read `$CODE_ROOT/AGENT-BOOTSTRAP.md`, `$AGENT_RULES_PATH`, personal fork, and org `AGENTS.md` directly.
+   - **Mode 2 (Workspace-jailed FS + shell):** run `agent-rules mount --workspace .` to surface `.agent-rules/{canonical,personal,org,skills}` cleanly inside the workspace (auto-gitignored).
+   - **Mode 3 (Strict sandbox / shell-less):** read via `agent-rules bundle -json`, `agent-rules read <ref> -json`, UTCP `http://127.0.0.1:17355/v1/utcp.json`, Stateless Streamable HTTP MCP `http://127.0.0.1:17355/v1/mcp`, or stdio `agent-rules mcp`.
+2. **Extrapolate rule filenames:** never assume `RULES.md` exists; map to this harness's native surface (`AGENTS.md` for OpenCode/Codex, `CLAUDE.md` for Claude Code, `GEMINI.md` for Antigravity, `.cursor/rules/*.mdc` for Cursor, etc.).
+3. **Incompatibility gate:** if the harness cannot load persistent instructions or access any of Modes 1–3, stop immediately with `AGENT-RULES-INCOMPATIBLE`.
+4. **Non-destructive harness edits:** always inspect before editing (`agent-rules harnesses inspect <id>`), preview unified diff (`agent-rules harnesses diff <id>`), preserve custom user rules outside `<!-- agent-rules:begin --> ... <!-- agent-rules:end -->`, and re-read after writing (`agent-rules harnesses apply <id> --yes`, or output merged text when read-only).
 
 ## When to run
 

@@ -1,16 +1,16 @@
 // Who is responsible for files this repo maintains.
 // Schemas stay in their own catalogs. Key lifecycle stays in config-lifecycle indexes.
-// Switchyard reads this file plus catalogs/file-roles.sdl. It does not keep a third copy.
+// Switchyard reads this file plus catalogs/file-roles.kdl. It does not keep a third copy.
 
 catalog "file-ownership" version "1" {
   owner "dev-centr/config-file-ownership" {
     repository "https://github.com/dev-centr/agent-rules"
     glyph agents
-    file "catalogs/file-roles.sdl" {
+    file "catalogs/file-roles.kdl" {
       scope sole
       role "Shared filename roles and Explorer glyph ids."
     }
-    file ".devcentr/file-ownership.sdl" {
+    file ".devcentr/file-ownership.kdl" {
       scope sole
       role "Ownership claims for files this repo maintains."
     }
@@ -19,16 +19,16 @@ catalog "file-ownership" version "1" {
   owner "dev-centr/font-project-lock" {
     repository "https://github.com/dev-centr/agent-rules"
     glyph agents
-    file "catalogs/project-typefaces.sdl" {
+    file "catalogs/project-typefaces.kdl" {
       scope sole
-      role "Canonical project typeface catalog. Per-repo pins are .devcentr/fonts.sdl in that repo."
+      role "Canonical project typeface catalog. Per-repo pins are .devcentr/fonts.kdl in that repo."
     }
   }
 
   owner "dev-centr/release-targets" {
     repository "https://github.com/dev-centr/agent-rules"
     glyph agents
-    file "skills/release-targets/patterns.sdl" {
+    file "skills/release-targets/patterns.kdl" {
       scope sole
       role "Release architecture patterns."
     }
@@ -76,7 +76,7 @@ catalog "file-ownership" version "1" {
   owner "dev-centr/model-style-profiles" {
     repository "https://github.com/dev-centr/agent-rules"
     glyph agents
-    file "catalogs/model-style-profiles.sdl" {
+    file "catalogs/model-style-profiles.kdl" {
       scope sole
       role "Per-model prose paragraphs. Safety and harness rendering stay outside this file."
     }

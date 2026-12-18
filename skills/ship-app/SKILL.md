@@ -47,11 +47,11 @@ Package format defaults per artifact type (CLI, GUI, library, service, SDK), wit
 
 **CLI registration:** installers and packages that expose a public command register it in the FreeCLI canonical shim directory. They do not append the application's private install folder to `PATH`. Raw `PATH` mutation is a legacy escape hatch only. Skill `cli-shims`; detail `general/cli-shims.md`.
 
-**Config files:** if the app reads or writes config files or config keys, load skill `config-file-ownership` when you create them and when you change them later. Update `.devcentr/file-ownership.sdl` in the same change. Do not keep a second list.
+**Config files:** if the app reads or writes config files or config keys, load skill `config-file-ownership` when you create them and when you change them later. Update `.devcentr/file-ownership.kdl` in the same change. Do not keep a second list.
 
 Stamp build metadata at CI/compile time. About, `--version`, crash headers, and updaters share one version truth (skill `version-source`; detail `general/version-source.md`). Prefer platform-native distribution first; add in-app updaters when the channel needs them. Follow type pages instead of forcing GUI patterns onto libraries or services.
 
-CLI and TUI apps: load skill `freecli-cli` before writing the command, and skill `cli-shims` when the installer or package must put the command on `PATH`. Help is an authored `help.sdl` rendered by prohelp. A new D command uses prohelp-cli and arsd.cli. A service that can run more than once also loads skill `service-manager`. A singleton does not use that id space.
+CLI and TUI apps: load skill `freecli-cli` before writing the command, and skill `cli-shims` when the installer or package must put the command on `PATH`. Help is an authored `help.kdl` rendered by prohelp. A new D command uses prohelp-cli and arsd.cli. A service that can run more than once also loads skill `service-manager`. A singleton does not use that id space.
 
 **Login:** a password, passphrase, or PIN is unfinished until the sign-in surface can reset it. That surface may be a website, an app screen, or a CLI command. Provider-only sign-in with no local password does not add a password reset. Detail: `general/login-reset.md`.
 

@@ -271,12 +271,12 @@ function resolveToken() {
   throw new Error('No GitHub token found. Set GITHUB_TOKEN / GH_TOKEN or sign in with gh auth login.');
 }
 
-function apiHeaders(token) {
+function apiHeaders(token, repo = 'dev-centr/agent-rules') {
   return {
     Accept: 'application/vnd.github+json',
     Authorization: `Bearer ${token}`,
     'X-GitHub-Api-Version': '2022-11-28',
-    'User-Agent': 'dev-centr-agent-rules-release',
+    'User-Agent': `${repo.replace('/', '-')}-release`,
     'Content-Type': 'application/json',
   };
 }
@@ -285,7 +285,7 @@ async function listExistingReleaseTags(repo, token) {
   const existing = new Set();
   for (let page = 1; ; page += 1) {
     const url = `https://api.github.com/repos/${repo}/releases?per_page=100&page=${page}`;
-    const res = await fetch(url, { headers: apiHeaders(token) });
+    const res = await fetch(url, { headers: apiHeaders(token, repo) });
     if (!res.ok) {
       const text = await res.text();
       throw new Error(`GET ${url} failed (${res.status}): ${text}`);
@@ -307,7 +307,7 @@ async function createReleaseWithRetry(repo, token, payload) {
   for (let attempt = 0; attempt <= fallbackBackoffs.length; attempt += 1) {
     const res = await fetch(url, {
       method: 'POST',
-      headers: apiHeaders(token),
+      headers: apiHeaders(token, repo),
       body: JSON.stringify(payload),
     });
 

@@ -59,7 +59,7 @@
         "legal-entity",
         "self-host-chat"
       ],
-      "file": "oss-collective.sdl",
+      "file": "oss-collective.kdl",
       "merged": {
         "forge": "github",
         "package_manager": "pnpm",
@@ -133,7 +133,7 @@
         "self-host-chat",
         "github-private"
       ],
-      "file": "product-org.sdl",
+      "file": "product-org.kdl",
       "merged": {
         "forge": "github",
         "package_manager": "pnpm",
@@ -220,7 +220,7 @@
         "self-host-chat",
         "github-private"
       ],
-      "file": "nonprofit.sdl",
+      "file": "nonprofit.kdl",
       "merged": {
         "forge": "github",
         "package_manager": "pnpm",
@@ -294,7 +294,7 @@
         "org-hub-competing-site",
         "self-host-chat"
       ],
-      "file": "web-app.sdl",
+      "file": "web-app.kdl",
       "merged": {
         "forge": "github",
         "package_manager": "pnpm",
@@ -374,7 +374,7 @@
         "infra",
         "self-host-chat"
       ],
-      "file": "library.sdl",
+      "file": "library.kdl",
       "merged": {
         "forge": "github",
         "package_manager": "pnpm",
@@ -453,7 +453,7 @@
         "infra",
         "self-host-chat"
       ],
-      "file": "cli.sdl",
+      "file": "cli.kdl",
       "merged": {
         "forge": "github",
         "package_manager": "pnpm",
@@ -528,7 +528,7 @@
         "org-hub-competing-site",
         "self-host-chat"
       ],
-      "file": "desktop.sdl",
+      "file": "desktop.kdl",
       "merged": {
         "forge": "github",
         "package_manager": "pnpm",
@@ -609,7 +609,7 @@
         "infra",
         "github-private"
       ],
-      "file": "docs-hub.sdl",
+      "file": "docs-hub.kdl",
       "merged": {
         "forge": "github",
         "package_manager": "pnpm",
@@ -682,7 +682,7 @@
         "github-private",
         "workflow-templates"
       ],
-      "file": "forks-org.sdl",
+      "file": "forks-org.kdl",
       "merged": {
         "forge": "github",
         "package_manager": "pnpm",

@@ -2,7 +2,7 @@
 name: freecli-cli
 description: >-
   Use when creating or changing a CLI, FreeCLI standards, command-line help,
-  help.sdl, prohelp, prohelp-cli, arsd.cli, --help, -help, first-run usage
+  help.kdl, prohelp, prohelp-cli, arsd.cli, --help, -help, first-run usage
   text, a daemon serve command, a hand-written help string, registering a CLI
   on PATH, canonical shim directory, osh-shim, or .shim.kdl. Legacy aliases
   (retired names for FreeCLI, still matched): openshell, OpenShell,
@@ -29,19 +29,19 @@ Read the page that matches the change:
 ## Which library
 
 - A new D command uses [prohelp-cli](https://github.com/FreeCLI/prohelp-cli) and arsd.cli, and depends on [prohelp](https://github.com/FreeCLI/prohelp). The router parses and runs. Prohelp renders help.
-- A D command that already has a parser calls `prohelp.intercept` on the argument list before that parser, with the authored `help.sdl` passed in (`InterceptConfig.fromContent` or `fromFile`). Bare invocation and `?`, `help`, `-h`, and `-help` render that file.
-- Node, or any other language, ships the same `help.sdl` and renders it with the `prohelp` executable (`prohelp -f <file> ?`). It does not keep a `printHelp` string.
+- A D command that already has a parser calls `prohelp.intercept` on the argument list before that parser, with the authored `help.kdl` passed in (`InterceptConfig.fromContent` or `fromFile`). Bare invocation and `?`, `help`, `-h`, and `-help` render that file.
+- Node, or any other language, ships the same `help.kdl` and renders it with the `prohelp` executable (`prohelp -f <file> ?`). It does not keep a `printHelp` string.
 
-`help.sdl` is the only copy of the help. A string in `main` that repeats it is a bug.
+`help.kdl` is the only copy of the help. A string in `main` that repeats it is a bug.
 
 The command's `--version` / `-V` output is read from the project's version source at build time. Do not hard-code a version string in the CLI. Skill `version-source`.
 
-Creating or changing `help.sdl` loads skill `config-file-ownership` and updates `.devcentr/file-ownership.sdl` in the same change.
+Creating or changing `help.kdl` loads skill `config-file-ownership` and updates `.devcentr/file-ownership.kdl` in the same change.
 
 ## Help file
 
-The file is SDL because prohelp reads SDL. The root is `command "<name>"` with `summary`, `description`, and `section` blocks. Each `section` block is a **topic** (help is a directory of topics); a *section* is a labeled zone of the rendered page (the grey divider label). Do not add a `start` topic. The first topic is `examples`: the commands a new person tries first, as `example` lines (the start path from skill `new-user-text`). The tool's commands are children of a `commands` topic, which prohelp lists under a *Commands* label. Order commands by conceptual dependency, least dependent first (skill `conceptual-order-help`), and declare what each builds on with `depends-on "<sibling>"` so prohelp keeps that order and `prohelp check` catches cycles and stale names. Other topics follow the same conceptual order. A service start topic matches the Service Manager card: background by default, the id, the stop command, and `-listen`.
+The file is KDL because prohelp reads KDL. The root is `command "<name>"` with `summary`, `description`, and `section` blocks. Each `section` block is a **topic** (help is a directory of topics); a *section* is a labeled zone of the rendered page (the grey divider label). Do not add a `start` topic. The first topic is `examples`: the commands a new person tries first, as `example` lines (the start path from skill `new-user-text`). The tool's commands are children of a `commands` topic, which prohelp lists under a *Commands* label. Order commands by conceptual dependency, least dependent first (skill `conceptual-order-help`), and declare what each builds on with `depends-on "<sibling>"` so prohelp keeps that order and `prohelp check` catches cycles and stale names. Other topics follow the same conceptual order. A service start topic matches the Service Manager card: background by default, the id, the stop command, and `-listen`.
 
-Help shows the consuming program's version. Pass it from the version source at build time with `InterceptConfig.withVersion(import("VERSION"))` (prohelp 0.6.0+); never write it in `help.sdl`.
+Help shows the consuming program's version. Pass it from the version source at build time with `InterceptConfig.withVersion(import("VERSION"))` (prohelp 0.6.0+); never write it in `help.kdl`.
 
 Cite `CO-n`, `CH-n`, `CD-n`, `SM-n`, and `SH-n` in the change notes. Do not paste those standards into the tool's repository.

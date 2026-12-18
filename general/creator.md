@@ -17,9 +17,8 @@ Do not apply these rules to third-party open-source contributions unless explici
 
 House format default. Apply it only when the current repository belongs to an org this hive initialized (`{org}/agent-rules` overlay) and that org's `AGENTS.md` adopts this section. Someone using this repository as their own rules template does not inherit it. A third-party repository does not inherit it. There is no separate house layer in the schema yet; this section is the conditional. Do not copy it into portable `user.md`.
 
-- When this section applies, author node documents in **KDL** (`.kdl`): rules, contracts, catalogs, and settings whose reader accepts KDL. DUB package `kdl` (`dlang-supplemental/kdl-d`).
-- **SDL (`.sdl`)** stays when the reader cannot accept KDL, including `dub.sdl`, prohelp `help.sdl`, bootstrap profiles, `.devcentr/file-ownership.sdl`, and `.devcentr/fonts.sdl`. A date, a duration, or a binary value is a string. A type annotation such as `(date)` or `(base64)` can mark that string. Give an anonymous node a name. Do not keep a document in SDL for those, and do not add bare date or binary syntax to KDL.
-- When a reader gains a KDL loader, that org may move that reader's documents. Do not convert a file whose reader still speaks only SDL.
+- When this section applies, author node documents in **KDL** (`.kdl`): rules, contracts, catalogs, manifests, help files, profiles, and settings. DUB package `kdl` (`dlang-supplemental/kdl-d`).
+- **SDL (`.sdl`)** stays **only** for `dub.sdl` (where DUB requires `.sdl` alongside `dub.json`). A date, a duration, or a binary value is a string in KDL. A type annotation such as `(date)` or `(base64)` can mark that string. Give an anonymous node a name. Do not keep or author non-`dub.sdl` documents in SDL, and do not add bare date or binary syntax to KDL.
 - JSON5 (`.json5`) when the consumer is in the JSON family. Do **not** adopt Extended SDL/XDL (`newsdlang`).
 - **Ibex installers (org-umbrella only, NOT a general rule):** when this section applies, applications inside the owned **org-umbrella** (`general/org-umbrella.md`) build their installers with [**Ibex**](https://github.com/dev-centr/ibex-install-builder) (`installer.kdl` + `ibex build`), rather than hand-authoring standalone `.iss`/`.nsi` scripts from scratch. Do **not** put this requirement in portable `user.md` for general developers.
 

@@ -25,7 +25,7 @@ Ask two questions first:
    - **Secret-argument prohibition** (model must never hold a secret in argv/context): keep an explicit MCP boundary (`envsafe mcp`).
    - **100+ endpoints or multi-step batch pipelines**: use **Code Mode / Programmatic Tool Calling** (`search` + `execute` / typed SDK in sandbox).
    - **Direct REST/HTTP/WebSocket/GraphQL endpoints**: emit a static **UTCP** JSON manual (`utcp.json`) instead of writing a proxy server.
-   - **Local desktop app or developer CLI**: expose a **FreeCLI CLI** (`--json`, `help.sdl` via `prohelp`, registered shim in `~/.local/bin/`) plus an on-demand **`SKILL.md`**.
+   - **Local desktop app or developer CLI**: expose a **FreeCLI CLI** (`--json`, `help.kdl` via `prohelp`, registered shim in `~/.local/bin/`) plus an on-demand **`SKILL.md`**.
 
 ## 2. Advocate clearly
 
@@ -37,6 +37,6 @@ Before coding:
 
 ## 3. Implementation checklist
 
-- **CLI + Skill path:** deterministic `--json` stdout, non-zero exit codes on error, `help.sdl` via `prohelp`, canonical shim via `cli-shims` / `ibex`, minimal `SKILL.md` with trigger keywords.
+- **CLI + Skill path:** deterministic `--json` stdout, non-zero exit codes on error, `help.kdl` via `prohelp`, canonical shim via `cli-shims` / `ibex`, minimal `SKILL.md` with trigger keywords.
 - **Stateless Streamable HTTP MCP path (`2026-07-28`):** accept `tools/list` and `tools/call` without requiring stateful `initialize` / `Mcp-Session-Id`, support `MCP-Protocol-Version: 2026-07-28` (and `2025-06-18` compat), advertise OAuth 2.0 PKCE + RFC 9728 + RFC 7591 DCR for web chat clients.
 - **Keep `SKILL.md` concise:** describe only the verbs, flags, and `--json` contract so progressive disclosure costs tens of tokens, not thousands.

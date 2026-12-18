@@ -30,9 +30,9 @@ Agents read those artifacts. Run skill **`hive-watch`** when installing or when 
 
 After `harness-setup` on a new machine:
 
-1. Install **hive-watch** from [GitHub Releases](https://github.com/dev-centr/hive-watch/releases) or DevCentr CLI catalog (`hive-watch`); enable **Start at login**. Optional: install [**rules-manager**](https://github.com/dev-centr/rules-manager) for agent-rules compose.
+1. Install **hive-watch** from [GitHub Releases](https://github.com/dev-centr/hive-watch/releases) or DevCentr CLI catalog (`hive-watch`); enable **Start at login**. Optional: install [**agent-rules-manager**](https://github.com/dev-centr/agent-rules-manager) (`agent-rules`) for agent-rules compose, sync, and bootstrap.
 2. Confirm `machine.md` and `hive-watch.status.json` exist under `$CODE_ROOT`.
-3. Optional: install **rules-manager** for compose/watch of agent-rules markdown.
+3. Optional: install **agent-rules-manager** for compose/watch and deterministic harness sync of agent-rules.
 
 The **`hived`** daemon (port 17356) replaces OS cron for fetch duty. Agents must not re-fetch the hive when the stamp is fresh.
 

@@ -10,4 +10,4 @@ TEAM_DOCS = https://team.docs.devcentr.org
 ISSUES_WORKFLOW = optional — often personal ISSUES_REPO in your profile
 ```
 
-Personal fork example: keep portable customizations in your fork; still load org `AGENTS.md` from `dev-centr/agent-rules` (or merge via rules-manager with org winning on conflict).
+Personal fork example: keep portable customizations in your fork; still load org `AGENTS.md` from `dev-centr/agent-rules` (or merge via `agent-rules-manager` with org winning on conflict).
