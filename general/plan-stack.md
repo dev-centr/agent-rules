@@ -14,7 +14,7 @@ Skill: `skills/plan-stack/SKILL.md`.
 
 TickTick and `HUMAN_TASKS_BACKEND` are steps only a person can do (`general/human-task-list.md`). `routine-ledger` is recurring work and upstream watches. Agent work that this chat must resume stays here.
 
-People say "agent-planner" for this list. The command is `agent-coordinator`.
+People say "agent-planner" for this list. The command is `interagent-coordinator`.
 
 ## Chat kind
 
@@ -49,7 +49,7 @@ A standard chat reads each new user message and updates the plan. The message ma
 3. Update the tree. If the message changes an existing outcome, revise that item's title, needs, plan, or status. Do not add a second item for the same outcome. If it is new work, add an item. Do not mark the item underway `dropped`, and do not start a new list.
 4. If the item underway does not depend on the update, leave it `active` and keep working on it. A newly added item stays `open`. A revision of some other item keeps that item's status unless the message changed it.
 5. If the item underway depends on the update, set the blocking item `active` and add its id to the older item's `needs`. The older item stays `open`. When the message revises the item underway, that item stays `active` and the next step is the revised work.
-6. Run `agent-coordinator plan import` when that command is on the path or already built under `dev-centr/coordination`.
+6. Run `interagent-coordinator plan import` when that command is on the path or already built under `dev-centr/interagent-coordinator`.
 7. Say the active item's title in one sentence, then do that item.
 
 ## Where
@@ -87,13 +87,13 @@ powershell -NoProfile -File scripts/plan-stack-locations.ps1 show --chat <id>
 
 ## Not the other plan-stack
 
-`dev-centr/plan-stack` draws schedule columns: estimated waits, and a phase that points at a plan node. This file is the list of outcomes for one chat. The command for both is `agent-coordinator` in `dev-centr/coordination`. `plan` is the tree. `schedule wait` stores the estimate and the live signal. The plan title stays on the node.
+`dev-centr/plan-stack` draws schedule columns: estimated waits, and a phase that points at a plan node. This file is the list of outcomes for one chat. The command for both is `interagent-coordinator` in `dev-centr/interagent-coordinator`. `plan` is the tree. `schedule wait` stores the estimate and the live signal. The plan title stays on the node.
 
 ## Coordination suite
 
-`agent-coordinator serve` on `127.0.0.1:17359` is the local database and the browser. `--public` with a hosted token is the online database Dev-Centr can sell. A workstation token stays on this machine.
+`interagent-coordinator serve` on `127.0.0.1:17359` is the local database and the browser. `--public` with a hosted token is the online database Dev-Centr can sell. A workstation token stays on this machine.
 
-Import this chat's `plan-stack.kdl` and `locations.kdl` with `agent-coordinator plan import`. After a workspace move, `agent-coordinator plan record-move` writes the database. The location file remains the copy a person can read when the database is down. The column process keeps its own JSON files in that case. Those files are not the routine ledger. The git routine ledger remains the copy for recurring work when no machine is up.
+Import this chat's `plan-stack.kdl` and `locations.kdl` with `interagent-coordinator plan import`. After a workspace move, `interagent-coordinator plan record-move` writes the database. The location file remains the copy a person can read when the database is down. The column process keeps its own JSON files in that case. Those files are not the routine ledger. The git routine ledger remains the copy for recurring work when no machine is up.
 
 ## Same record, different stores
 

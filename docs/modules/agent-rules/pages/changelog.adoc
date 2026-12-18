@@ -22,6 +22,12 @@ endif::[]
 
 == 2026-12-18
 
+=== Four-scope changelogs, `repo-org-transfer` skill, and `interagent-coordinator` rename
+
+* Updated `skills/owned-changelog/SKILL.md` to document the 4-scope hub changelog architecture (`org`, `site`, `component`, `satellite`), `@antora-supplemental/changelog-aggregator`, `docs/satellites.yml`, and canonical Antora root stubs.
+* Added `general/repo-org-transfer.md` and `skills/repo-org-transfer/SKILL.md` (`skills/CATALOG.md`) covering docs/changelog merging, satellite registration, playbook cleanup, and dependency rewiring when moving repos across orgs.
+* Updated `user.md`, `general/plan-stack.md`, `skills/plan-stack/SKILL.md`, and `skills/CATALOG.md` from `agent-coordinator` (`dev-centr/coordination`) to `interagent-coordinator` (`dev-centr/interagent-coordinator`).
+
 === Dual-strategy GitHub Releases for `skills-set/*` milestones
 
 * Adopted a dual versioning strategy: local clones keep git SHA (`AGENT_RULES_SYNCED_SHA`) authoritative with zero extra session-start turns or API polling, while immutable `skills-set/YYYY.MM.DD[.N]` milestone tags automatically publish GitHub Releases for external/fork/pasted consumers (`releases/latest`, `/releases.atom`, `git ls-remote`).

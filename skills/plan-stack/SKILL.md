@@ -7,7 +7,7 @@ description: >-
   list, resume the backlog, what was next, keep working on the backlog,
   workspace move, move_agent_to_root, transcript folder, new chat history,
   record-move, plan-stack-locations, link does not resolve,
-  agent-coordinator, agent-planner, schedule wait, interruption, steer,
+  interagent-coordinator, agent-planner, schedule wait, interruption, steer,
   steer without interrupting, new message while work is open, context.kdl,
   chat kind, continue the old work, does not depend, update the plan
   tree, modifying an existing item.
@@ -23,7 +23,7 @@ Use the file when the mode has no stack of its own that can name work in more th
 
 Cursor cloud Projects is one repository in the cloud. It does not cover an org folder of many repos. The in-chat todo widget is session state. Neither one is this stack.
 
-People say "agent-planner" for this list. The command is `agent-coordinator`.
+People say "agent-planner" for this list. The command is `interagent-coordinator`.
 
 ## Chat kind
 
@@ -62,7 +62,7 @@ When the kind is `standard-chat`, or `cloud-project` work spans more than one re
 3. Update the tree. If the message changes an existing outcome, revise that item's title, needs, plan, or status. Do not add a second item for the same outcome. If it is new work, add an item. Do not mark the item underway `dropped`, and do not start a new list.
 4. If the item underway does not depend on the update, leave it `active` and keep working on it. A newly added item stays `open`. A revision of some other item keeps that item's status unless the message changed it.
 5. If the item underway depends on the update, set the blocking item `active` and add its id to the older item's `needs`. The older item stays `open`. When the message revises the item underway, that item stays `active` and the next step is the revised work.
-6. Run `agent-coordinator plan import` when that command is on the path or already built under `dev-centr/coordination`.
+6. Run `interagent-coordinator plan import` when that command is on the path or already built under `dev-centr/interagent-coordinator`.
 7. Say the active item's title in one sentence, then do that item.
 
 Do not use TickTick, a human task file, or `routine-ledger` for items the agent can do. Those stay human steps, team boards, and recurring or upstream watches.
@@ -73,19 +73,19 @@ Do not use TickTick, a human task file, or `routine-ledger` for items the agent 
 
 The first lines are comments a person can read: what the list is, that `plan` may be omitted, and what `status` and `needs` mean.
 
-This skill is not the `dev-centr/plan-stack` column process. Recurring work shared across harnesses stays on the routine ledger (git). The command `agent-coordinator` (`dev-centr/coordination`) is the database: `plan` is the tree, and `schedule wait` points at a node. It does not replace the git ledger. The column process keeps JSON files when that database is down. Those files are not the routine ledger.
+This skill is not the `dev-centr/plan-stack` column process. Recurring work shared across harnesses stays on the routine ledger (git). The command `interagent-coordinator` (`dev-centr/interagent-coordinator`) is the database: `plan` is the tree, and `schedule wait` points at a node. It does not replace the git ledger. The column process keeps JSON files when that database is down. Those files are not the routine ledger.
 
-`agent-coordinator serve` can run more than once: another port, or one copy printing in a terminal and one in the background. Starting it follows skill `service-manager`. The column process on port 17358 is one process per machine. A second start finds that process. It does not get a `server 1` id unless a second copy becomes a real case, and then the same skill applies.
+`interagent-coordinator serve` can run more than once: another port, or one copy printing in a terminal and one in the background. Starting it follows skill `service-manager`. The column process on port 17358 is one process per machine. A second start finds that process. It does not get a `server 1` id unless a second copy becomes a real case, and then the same skill applies.
 
 ## Workspace move
 
 Cursor keeps the old transcript under the old workspace slug and can mint a new chat id. That is still this chat. The session directory stays the first id. Do not start a second `plan-stack.kdl`.
 
-After `move_agent_to_root` succeeds, before the next task, record both folders with `agent-coordinator plan record-move`. The database cannot see the move. That command is the notification. When the command is not built yet, write the same fact with:
+After `move_agent_to_root` succeeds, before the next task, record both folders with `interagent-coordinator plan record-move`. The database cannot see the move. That command is the notification. When the command is not built yet, write the same fact with:
 
 `powershell -NoProfile -File $AGENT_RULES_PATH/scripts/plan-stack-locations.ps1 record-move --canonical <first-id> --from-cursor-chat <old-id> --to-cursor-chat <new-id> --from-project-key <old-slug> --to-project-key <new-slug> --from-root <old-folder> --to-root <new-folder>`
 
-Use `pwsh -NoProfile -File` when PowerShell 7 is installed. The script is the same. `agent-coordinator plan import` reads that file into the database. If the harness prompt names a transcript id that is not the session folder you have been using, the move was not recorded yet. Run `record-move`, then keep reading the stack from the canonical session.
+Use `pwsh -NoProfile -File` when PowerShell 7 is installed. The script is the same. `interagent-coordinator plan import` reads that file into the database. If the harness prompt names a transcript id that is not the session folder you have been using, the move was not recorded yet. Run `record-move`, then keep reading the stack from the canonical session.
 
 A link that does not open is a `resolve` miss. Show its `hint`. `workspace-fragmented` means the chat has more than one folder. `never-recorded` means `record-move` has not been run. `file-missing` means the recorded folder is gone. None of those mean the chat was deleted.
 
