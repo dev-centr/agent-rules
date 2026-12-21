@@ -71,6 +71,8 @@ A **second Antora build** is allowed when it is **access-controlled** and does n
 |-----|------------|-------------------|
 | `dev-centr` | https://docs.devcentr.org | https://team.docs.devcentr.org (`dev-centr/team-docs`) |
 
+**Preferred namespace for new orgs and migrations:** use depth-1 audience-scoped origins with surface endpoints (`<domain>/docs` + `<domain>/wiki` for public; `team.<domain>/docs` + `team.<domain>/wiki` for private behind one Access/OIDC gate, keeping `docs.<domain>` / `wiki.<domain>` as `301` shortcuts) instead of depth-2 `team.docs.<domain>` or `wiki.docs.<domain>` (which break Universal SSL wildcards). See `general-knowledge` `explanation/infrastructure/org-web-surface-architecture.adoc` and skill `org-wiki-hybrid`.
+
 Rules:
 
 1. Keep the sister playbook in a **private** repository (`team-docs` aggregator).

@@ -26,3 +26,10 @@ House format default. Apply it only when the current repository belongs to an or
 
 - Every **owned** project records **functional** changes. Match an existing changelog’s style when one exists.
 - How to create, backfill, and wire: skill **`owned-changelog`** (`skills/owned-changelog/`).
+
+## Docs, Wiki, and Design System (org-umbrella)
+
+- **Signalled docs hub rebuilds:** every content-source repo in an owned org ships `.github/workflows/notify-docs-hub.yml` calling `antora-supplemental/.github/.github/workflows/docs-hub-source-dispatch.yml@main` (`DOCS_DISPATCH_TOKEN` org-level for public repos, repo-level for private repos on GitHub Free). Every org docs hub (`{org}/docs`, `{org}/team-docs`) subscribes to `repository_dispatch` (`docs-source-updated`, `extension-updated`, `link-cache-invalidate`) and allows deploy on `repository_dispatch`. Skill **`subscribe-docs-hub-rebuild`**.
+- **Hybrid living wiki:** offload fast-moving reference tables, templates, and collaborative notes outside the Antora compile pipeline onto the shared multi-tenant `antora-wiki` service (`@antora-supplemental/wiki-bridge`, public and private tenants, Domain Connect for subdomain onboarding). Skill **`org-wiki-hybrid`**.
+- **Decoupled design-system sync:** keep docs CI separate from marketing CI; publish machine-readable `public/.well-known/design-system.kdl` beside `/.well-known/identity.json` and consume it automatically via `@antora-supplemental/design-system` (Antora) and `antora-wiki` tenants. Watch `public/.well-known/design-system.kdl` in the marketing site's `notify-docs-hub.yml`.
+- **Origin namespace:** prefer depth-1 audience origins (`<domain>/docs`, `<domain>/wiki`, `team.<domain>/docs`, `team.<domain>/wiki`) over depth-2 `team.docs.<domain>` / `wiki.docs.<domain>` for new orgs and migrations (`general-knowledge` `explanation/infrastructure/org-web-surface-architecture.adoc`).

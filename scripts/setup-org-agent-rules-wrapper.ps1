@@ -1,4 +1,4 @@
-# Create {org}/agent-rules wrapper (pointer README + overlay, no submodule) for a NEW org.
+﻿# Create {org}/agent-rules wrapper (pointer README + overlay, no submodule) for a NEW org.
 # Safe to re-run: existing README.md / AGENTS.md / .github AGENT-RULES.md are never overwritten;
 # only missing sections (e.g. "## Org settings") are appended. Re-runs happen when repairing an
 # older wrapper (legacy template submodule) or picking up a new template section.
@@ -94,9 +94,15 @@ When assembling context for this org's repos, resolve:
 - Suggested default unless intake chose another URL. Do not paste the template body here.
 - When you apply this template, or when someone asks what this org's docs rules are, link the template file in chat (workspace-relative markdown link when the canonical clone is in the workspace; otherwise the URL above).
 
+## Docs & Wiki
+
+- Rebuild triggers: every content-source repo calls `antora-supplemental/.github/.github/workflows/docs-hub-source-dispatch.yml@main` from `.github/workflows/notify-docs-hub.yml` (skill `subscribe-docs-hub-rebuild`).
+- Living wiki: offload fast-moving reference catalogs outside the Antora compile loop to the shared multi-tenant `antora-wiki` service (skill `org-wiki-hybrid`).
+- Design system: publish `/.well-known/design-system.kdl` on the org site and pull it from Antora via `@antora-supplemental/design-system` (depth-1 origins `<domain>/docs`, `<domain>/wiki`, `team.<domain>/docs`, `team.<domain>/wiki`).
+
 Shared changes: PR `dev-centr/agent-rules`. Org-only: commit here.
 '@ -f $orgName, $docsUrl
-    Write-IfMissing (Join-Path $path 'AGENTS.md') $text @('## Org settings', '## Docs template')
+    Write-IfMissing (Join-Path $path 'AGENTS.md') $text @('## Org settings', '## Docs template', '## Docs & Wiki')
 }
 
 function Write-DotGithubPointer($path, $orgName, $docsUrl) {

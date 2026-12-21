@@ -71,11 +71,36 @@ Optional: resolve `github.event.client_payload.ref` for checkout when dispatch c
 
 **Preferred:** let **GitHub Actions** detect docs pushes and trigger the hub automatically via `repository_dispatch` (`notify-docs-hub.yml` + org/repo secret `DOCS_DISPATCH_TOKEN` or `DOCS_HUB_DISPATCH_TOKEN`) instead of relying on agents to redeploy hubs manually.
 
-1. Copy from https://github.com/antora-supplemental/antora-workflow-templates (or call the org reusable workflow in `{org}/.github`):
-   * **`notify-docs-hub.yml`** — content repos (`docs-source-updated`, usually `docs/**` paths)
-   * **`notify-docs-hub-extension.yml`** — extensions/themes/packs (`extension-updated`)
-2. Bulk install on many extension repos: `node scripts/install-notify-docs-hub-extension.mjs` (manifest `notify-extension-repos.json` in that repo).
-3. Org (or repo) secret **`DOCS_DISPATCH_TOKEN`** (or **`DOCS_HUB_DISPATCH_TOKEN`** for link-cache invalidation): fine-grained PAT or GitHub App token with `contents: write` / `repository_dispatch` permission on the hub. If unset, notify workflows log and exit 0 (safe for forks).
+1. **Canonical reusable caller (standard across all owned orgs):** copy a thin `.github/workflows/notify-docs-hub.yml` into every content-source repo calling `antora-supplemental/.github/.github/workflows/docs-hub-source-dispatch.yml@main` (template: https://github.com/antora-supplemental/antora-workflow-templates).
+   ```yaml
+   name: Notify docs hub
+
+   on:
+     push:
+       branches: [main]
+       paths:
+         - "docs/**"
+         - "antora.yml"
+     workflow_dispatch:
+
+   permissions:
+     contents: read
+
+   jobs:
+     notify:
+       uses: antora-supplemental/.github/.github/workflows/docs-hub-source-dispatch.yml@main
+       # Optional: override target hub(s) (space-separated). Defaults to "${github.repository_owner}/docs".
+       # with:
+       #   hubs: "dev-centr/docs dev-centr/team-docs"
+       secrets:
+         DOCS_DISPATCH_TOKEN: ${{ secrets.DOCS_DISPATCH_TOKEN }}
+   ```
+   * **Multi-hub or team-only sources:** pass `with: hubs: "org/docs org/team-docs"` (space-separated).
+   * **Core marketing sites publishing `design-system.kdl`:** add `"public/.well-known/design-system.kdl"` to `paths:` so brand token changes automatically rebuild docs.
+   * **Ref semantics:** the reusable workflow always sends `client_payload[ref]=main` (the **hub** checkout ref) and records the source branch as `client_payload[source_ref]=${GITHUB_REF}`.
+   * **Extensions/themes/packs:** continue using `notify-docs-hub-extension.yml` (`extension-updated`).
+2. Bulk install across all umbrella orgs: `pwsh $AGENT_RULES_PATH/scripts/wire-docs-hub-notify.ps1` (scans every org's `docs/` and `team-docs/` playbooks; uses detached worktrees when a repo is behind+dirty).
+3. **Secret placement (`DOCS_DISPATCH_TOKEN`):** fine-grained PAT or GitHub App token with `contents: write` / `repository_dispatch` permission on target hub(s). **GitHub Free caveat:** org-level Actions secrets are only exposed to **public** repos — set a **repo-level** secret (`gh secret set DOCS_DISPATCH_TOKEN --repo owner/repo`) on private content-source repos. If unset, the reusable workflow warns in the summary and exits 0 (safe for forks).
 
 **Quiet agent fallback (until GitHub CI auto-notify is active):** when an agent pushes `docs/**` changes to a content-source repo whose dependent docs hub is **not** yet auto-triggered by GitHub Actions (notify workflow missing, or `DOCS_DISPATCH_TOKEN` / `DOCS_HUB_DISPATCH_TOKEN` unset on org/repo):
 

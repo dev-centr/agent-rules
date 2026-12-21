@@ -16,6 +16,7 @@ defaults {
         news "/news/"
         blog "/blog/"
         cta "Explore the docs »"
+        design_system ".well-known/design-system.kdl"
     }
     docs {
         generator antora
@@ -23,6 +24,7 @@ defaults {
         pin v2
         one_site_per_org #true
         math #true
+        dispatch_workflow "antora-supplemental/.github/.github/workflows/docs-hub-source-dispatch.yml@main"
     }
     github_profile {
         public #true

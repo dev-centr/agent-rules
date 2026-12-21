@@ -103,7 +103,7 @@ Org bootstrap (kind org):
 - [ ] 2 Logo + 256px avatar asset
 - [ ] 3 Public .github profile
 - [ ] 3a Agent-rules overlay (house workflow - pointer repo, not a submodule)
-- [ ] 3b Org CI secrets (D orgs: init DUB_REGISTRY_USER / DUB_REGISTRY_PASSWORD once at the org; skill `publish-to-dub`)
+- [ ] 3b Org CI secrets (D orgs: `DUB_REGISTRY_USER` / `DUB_REGISTRY_PASSWORD`; docs hubs: `DOCS_DISPATCH_TOKEN` org-level for public repos, repo-level for private repos on GitHub Free — skill `subscribe-docs-hub-rebuild`)
 - [ ] 4 Public website
 - [ ] 5 Docs hub (one per org)
 - [ ] 6 News vs blog (split)
@@ -114,7 +114,7 @@ Project bootstrap (kind project):
 - [ ] 0 Profile + intake
 - [ ] 1 Repo identity (About / homepage / license)
 - [ ] 2 Scaffold per profile (library / cli / desktop / web-app)
-- [ ] 2a Repo essentials: encoding-guard caller workflow + `.github/dependabot.yml` (github-actions, grouped, monthly)
+- [ ] 2a Repo essentials: encoding-guard caller workflow + `.github/dependabot.yml` (github-actions, grouped, monthly) + `.github/workflows/notify-docs-hub.yml` (when repo has `docs/` or `public/.well-known/design-system.kdl`, calling `antora-supplemental/.github/.github/workflows/docs-hub-source-dispatch.yml@main`)
 - [ ] 3 SolidStart static marketing site only if this project has no homepage on any host
 - [ ] 4 Docs contribute to the org hub (no second public docs site)
 - [ ] 5 Product Essentials Band A for that artifact type
@@ -199,6 +199,10 @@ Use the loaded profile’s `site { }` for stack and host **when** a site is gene
 **One public docs site per org.** Product repos contribute `docs/`; they do not each publish a second public docs site.
 
 Use the loaded profile’s `docs { }`. House default is one Antora hub (`{org}/docs`) with Valentus **v2** (not a stray `2.0.0` tag). Playbook start paths must exist on each source’s default branch.
+
+- **Rebuild triggers (required):** the hub workflow must subscribe to `repository_dispatch` (`docs-source-updated`, `extension-updated`, `link-cache-invalidate`) and allow deploy on `repository_dispatch`. Every content-source repo gets `.github/workflows/notify-docs-hub.yml` calling `antora-supplemental/.github/.github/workflows/docs-hub-source-dispatch.yml@main` (skill `subscribe-docs-hub-rebuild`).
+- **Decoupled design system:** publish `public/.well-known/design-system.kdl` on the org marketing site (watching it in `notify-docs-hub.yml`) and consume it from the Antora hub via `@antora-supplemental/design-system` instead of coupling docs builds to the marketing build.
+- **Living wiki companion (optional):** offload fast-moving reference tables and collaborative catalogs to the shared multi-tenant `antora-wiki` service via skill `org-wiki-hybrid` (depth-1 `<domain>/wiki` or `wiki.<domain>`, plus `team.<domain>/wiki` for private collaborative wikis).
 
 Private sources cannot be cloned with `GITHUB_TOKEN` from another repo — need a PAT / org token.
 
