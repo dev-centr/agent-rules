@@ -36,3 +36,5 @@ See [reference.md](reference.md) for package coordinates across every stack.
 5. **Config ownership & theme parity**:
    - Update `.devcentr/file-ownership.kdl` for config/log claims (`config-file-ownership`).
    - Verify light and dark modes keep all Updates & Diagnostics cards readable (`ux-defaults`, `view-conformance`).
+6. **In-app changelog (What's new)**:
+   - Pair Settings **Updates & Diagnostics** with a revisitable **What's new** changelog per skill `in-app-changelog` (`general/in-app-changelog.md`), baseline shown once on next launch after an update.

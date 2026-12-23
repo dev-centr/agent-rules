@@ -51,3 +51,4 @@ Mount the view directly inside the app's **Settings** surface (as an **Updates &
 - **Silent helper execution**: child processes (`powershell.exe`, clipboard helpers, external openers, daemon handoff scripts) always run headlessly (`CREATE_NO_WINDOW` / `Config.suppressConsole` / `windowsHide: true`).
 - **Daemon handoff**: apps backed by a resident daemon/service drain/checkpoint active sessions cleanly before swapping the daemon binary (`app_essentials.handoff`).
 - **Light & dark modes**: diagnostics cards and controls must remain legible in both light and dark themes (`ux-defaults`).
+- **In-app changelog pairing**: pair Settings **Updates & Diagnostics** with a revisitable **What's new** in-app changelog (shown once on next launch after update, with curated cards, `Open this setting` links, and a link to full release notes) per skill `in-app-changelog` (`general/in-app-changelog.md`).

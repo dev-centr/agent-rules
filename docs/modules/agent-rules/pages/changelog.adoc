@@ -4,7 +4,7 @@
 :page-usage-context: Timeline index on the docs hub; detail pages under `changelog-details/` inherit this audience unless scoped narrower
 :page-orig-author: Ryan Johnson
 :page-last-author: name=Ryan Johnson; harness=antigravity; model=gemini-4-neon
-:page-last-edited: 2026-12-18
+:page-last-edited: 2026-12-22
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -19,6 +19,13 @@ Latest contributor:: {page-last-author}
 Last updated:: {page-last-edited}
 ****
 endif::[]
+
+== 2026-12-22
+
+=== In-app changelog rule and skill
+
+* Added `general/in-app-changelog.md`, skill `in-app-changelog` (`skills/in-app-changelog/SKILL.md`), and element-by-element authoring prompts (`skills/in-app-changelog/prompts.md`) requiring a revisitable **What's new** in-app changelog modeled on `rustyfiles` (baseline in Settings + shown once on next launch after update, with freedom for richer app-native surfaces).
+* Cross-linked from `user.md`, `AGENTS.md`, `skills/CATALOG.md`, `skills/BOOTSTRAP.md`, `skills/ship-app/`, `skills/gui-updates-and-diagnostics/`, `general/gui-updates-and-diagnostics.md`, `skills/owned-changelog/`, and `docs/modules/agent-rules/pages/skills-catalog.adoc`.
 
 == 2026-12-18
 

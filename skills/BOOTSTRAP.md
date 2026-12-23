@@ -59,6 +59,7 @@ Attach source notes or an export. Same end state as on-ramp A.
 - **Authoring a skill / `SKILL.md` / skill `description`** → skill `write-a-skill` (`skills/write-a-skill/`).
 - **Ship an app** → skill `ship-app` (`skills/ship-app/`).
 - **GUI Updates & Diagnostics (required for GUI apps)** → skill `gui-updates-and-diagnostics` (`skills/gui-updates-and-diagnostics/`).
+- **In-app changelog (required for end-user apps)** → skill `in-app-changelog` (`skills/in-app-changelog/`).
 - **Antora / org docs hub** → skill `antora-org-site` (`skills/antora-org-site/`).
 - **Update consumers / recursive fan-out (any lib)** → skill `update-consumers` (`skills/update-consumers/`).
 - **Antora extension topics / pins** → skill `antora-extension-consumers` (`skills/antora-extension-consumers/`; specialization of `update-consumers`).

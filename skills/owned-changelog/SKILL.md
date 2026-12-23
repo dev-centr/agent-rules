@@ -12,7 +12,7 @@ description: >-
 
 # Owned-project changelog
 
-Applies to repositories the user **owns or created**, not third-party contributions unless they ask.
+Applies to repositories the user **owns or created**, not third-party contributions unless they ask. For curated, revisitable **in-app** release highlights inside an app ("What's new"), use skill `in-app-changelog` (`general/in-app-changelog.md`) — the footer link points to the full changelog maintained here.
 
 If the repo already has a changelog, **match that style** (layout, tense, headings). The structure below is the house default when you are creating or repairing one.
 

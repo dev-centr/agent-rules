@@ -34,6 +34,7 @@ Treat these as required or adapted per the delivery-class matrix **before** call
 
 - About / version + build id
 - Help
+- In-app changelog (What's new — revisitable; skill `in-app-changelog`)
 - Debug dump (redacted)
 - Update path
 - Installer / package
@@ -55,7 +56,7 @@ CLI and TUI apps: load skill `freecli-cli` before writing the command, and skill
 
 **Login:** a password, passphrase, or PIN is unfinished until the sign-in surface can reset it. That surface may be a website, an app screen, or a CLI command. Provider-only sign-in with no local password does not add a password reset. Detail: `general/login-reset.md`.
 
-Functional shipping notes: skill `owned-changelog`. Version tags: skill `tag-release`. Docs hub: skill `antora-org-site`.
+Functional shipping notes: skill `owned-changelog`. Revisitable in-app What's new changelog: skill `in-app-changelog` (`general/in-app-changelog.md`, `explanation/architecture/in-app-changelog.adoc` in `general-knowledge`). Version tags: skill `tag-release`. Docs hub: skill `antora-org-site`.
 
 Public web apps and sites: load skill `web-crawlability`. Content-first routes need meaningful raw HTML, generated sitemap/robots artifacts, and Schema.org JSON-LD that matches the visible page. Hydration and transitions remain client enhancements.
 

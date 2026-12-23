@@ -4,8 +4,8 @@
 :page-audience: Maintainers and adopters choosing or reviewing which skills exist
 :page-usage-context: Docs-hub reference / inventory (may be used as a lookup page). Living source of truth remains `skills/CATALOG.md` in the repo
 :page-orig-author: Ryan Johnson
-:page-last-author: name=Ryan Johnson; harness=grok-bot; model=unknown
-:page-last-edited: 2026-12-05
+:page-last-author: name=Ryan Johnson; harness=antigravity; model=gemini-4-neon
+:page-last-edited: 2026-12-22
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -141,6 +141,9 @@ xref:harness-neutral.adoc[Harness-neutral architecture]
 
 | `vibrato`
 | Drive DevCentr Vibrato (`status`, `repos`, `tasks`, `tools`, `helpers`, `open`) via CLI `--json` without MCP
+
+| `in-app-changelog`
+| Revisitable in-app **What's new** changelog (`rustyfiles`-style cards, `Open this setting` buttons, post-update display, element authoring prompts)
 |===
 
 == Install
