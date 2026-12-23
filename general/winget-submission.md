@@ -22,3 +22,5 @@ When releasing or configuring package manager distribution for a shippable deskt
 
 - **Org/project Homebrew tap (`{org}/homebrew-tap`):** automatically wire formula updates (`Formula/<app>.rb`) into release CI from `SHA256SUMS` whenever Winget or package manager distribution is configured (and vice versa).
 - **Upstream curated registries (`homebrew-core`, AUR, `nixpkgs`):** open PRs/submissions when package manager distribution or initial release asks for them, then return the fetched URL.
+
+See also: `general/org-package-publishing.md` and `skills/org-package-publishing/SKILL.md` for multi-org tap hygiene and `pkgpublish` tracking.

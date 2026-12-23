@@ -30,4 +30,4 @@ Architectures come from skill `release-targets`. CI wiring comes from skill `pol
 - A missing tap-push token warns and documents the manual bump; it never fails the release.
 - Never move a tag. If a release run fails after tagging, fix it and cut the next patch version.
 
-Reference implementation: `dev-centr/envsafe` (`packaging/`, `.github/workflows/release.yml`, `flake.nix`) and `dev-centr/homebrew-tap`.
+Reference implementation: `dev-centr/envsafe` (`packaging/`, `.github/workflows/release.yml`, `flake.nix`) and `dev-centr/homebrew-tap`. For multi-org Homebrew tap setup, WinGet PR sweeps, and `pkgpublish` tracking, load skill `org-package-publishing` (`general/org-package-publishing.md`).
