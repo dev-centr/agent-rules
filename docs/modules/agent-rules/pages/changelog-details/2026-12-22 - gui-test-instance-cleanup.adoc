@@ -1,0 +1,12 @@
+= 2026-12-22
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== GUI test-instance cleanup rule
+
+Agents launching GUI apps for screenshots, self-tests and smoke tests left the windows running on the user's desktop. On 2026-12-22 this reached about 20 unresponsive windows overnight, and later four copies of one app, and the machine became very slow. No rule required an agent to track or close the GUI processes it started.
+
+* `general/silent-test-shells.md` gains a binding "GUI test instances" section: at most one instance of a GUI app under test at a time, with a check for an existing agent-launched instance before starting another; the PID of every launched process is recorded and the whole process tree, children included, is killed right after the screenshot or check inside `try`/`finally`, so cleanup also runs on failure or timeout; self-tests and screenshot waits get timeouts so hung windows are killed; before the run ends, leftover processes the agent started are swept, matched only by recorded PID or by the agent's worktree, `dist` or build path, never by process name alone, so instances the user started are never killed.
+* Skill `silent-test-shells` gets the same items as a checklist, two anti-patterns, and trigger words for screenshots, self-tests and leftover windows.
+* `user.md` (silent-test bullet), `general/app-icon.md` (rule 5), `skills/app-icon/SKILL.md` (step 7) and `skills/ship-app/reference.md` (App icon item) point at the new section.

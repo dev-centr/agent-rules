@@ -24,6 +24,18 @@ When running tests, smoke scripts, benchmarks, or verification suites across a s
 5. **Run GUI and browser tests headless by default.**
    Only open a visible GUI or browser window when the user explicitly requests visual inspection or interactive debugging.
 
+## GUI test instances: launch, track, and always close (binding)
+
+Agents that launch a GUI app for screenshots, self-tests, smoke tests, UI checks, or icon proof shots have left windows running on the user's desktop. Leftover windows pile up (dozens of unresponsive windows, several copies of one app) and make the machine very slow. These rules are binding for every launch of a GUI app, browser window, or installer UI that the user did not ask to keep open.
+
+1. **One instance at a time.** Run at most one instance of a GUI app under test at a time. Before starting another, check for an existing agent-launched instance of that app (the PIDs you recorded, or a process whose executable path is under your worktree, `dist`, or build output). If one is still running, reuse it or close it first. Never start a second copy while an earlier one is alive.
+2. **Record the PID, and close the whole tree in `try`/`finally`.** Record the PID of every process you launch, plus its executable path and start time, in a per-run list (for example a scratch file under `$AGENT_TEMP_ROOT/scratch/`). Close it right after the screenshot or check, inside `try`/`finally` (or the language or shell equivalent), so the close also happens on failure, exception, or timeout. Close the whole process tree, including child processes and helper or renderer processes: Windows `taskkill /PID <pid> /T /F`; POSIX kill the process group (`kill -- -<pgid>`) or walk the children. A plain `Stop-Process -Id <pid>` leaves children behind.
+3. **Use timeouts.** Put a timeout on every self-test, smoke launch, and screenshot wait (for example `Start-Process -PassThru` followed by `Wait-Process -Timeout`, or a wrapper with a deadline). When the timeout fires, kill the tree and report the hang. A hung or "not responding" window is never left open for the next step.
+4. **Sweep before ending the run.** Before the run ends, whether it finished, failed, or was cut short, sweep for processes you started that are still running and kill their trees. Match only by the PIDs you recorded (confirm the start time, so a recycled PID is not hit) or by the executable path under your own worktree, `dist`, or build output. Never kill instances the user started themselves: never kill by process or window name alone, and never touch an installed copy under `Program Files` or the user's own install path unless you recorded that PID yourself.
+5. **Verify.** After cleanup, confirm that none of the recorded PIDs and none of the processes under your build paths are still running, and say so in the hand-off when GUI launches were part of the work.
+
+Prefer headless or offscreen capture where the toolkit supports it, so no window appears at all (requirement 5 above). A GUI session the user asked to open and use is not a test instance: leave it open.
+
 ## Exceptions
 
 - Interactive debugging explicitly requested by the user (e.g., attaching a visible console or launching an interactive browser session).
@@ -32,4 +44,5 @@ When running tests, smoke scripts, benchmarks, or verification suites across a s
 ## Related
 
 - Skill: `silent-test-shells` (`skills/silent-test-shells/SKILL.md`)
+- App icon proof screenshots: `general/app-icon.md` (rule 5)
 - Windows environment: `general/windows.md`

@@ -22,6 +22,12 @@ endif::[]
 
 == 2026-12-22
 
+=== GUI test-instance cleanup rule
+
+* Added a binding "GUI test instances" section to `general/silent-test-shells.md` and matching checklist items in skill `silent-test-shells`. Agents that launch a GUI app for screenshots, self-tests or smoke tests run at most one instance at a time, record each launched PID, kill the whole process tree right after the check in `try`/`finally`, use timeouts on self-tests, and sweep leftover agent-launched processes before ending the run, matched only by recorded PID or the agent's worktree or build path.
+* Pointer added to the silent-test bullet in `user.md`, to the screenshot steps in `general/app-icon.md`, `skills/app-icon/SKILL.md` and `skills/ship-app/reference.md`, and to the skill's trigger words in `skills/CATALOG.md`.
+* Detail: xref:changelog-details/2026-12-22 - gui-test-instance-cleanup.adoc[GUI test-instance cleanup rule].
+
 === App icon is required for every new app
 
 * Added `general/app-icon.md`, skill `app-icon` (`skills/app-icon/SKILL.md`) and the gate script `skills/app-icon/check-app-icon.mjs`. A new GUI app, CLI with an executable, installer, or web app gets a designed icon at scaffold time, wired into the exe resource, window and taskbar, Start-menu shortcut, installer, and web favicon.

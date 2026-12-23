@@ -35,7 +35,7 @@ An existing app that has no icon gets one in the next change that touches it, in
 | Mobile | Launcher and adaptive icons for each platform. |
 
 4. **Keep it reproducible.** Commit a script that rebuilds the `.ico` and resource from the SVGs (for example `tools/make-icon.ps1`). Use the tile-less glyph for the 16 and 24 px frames so they stay readable.
-5. **Prove it.** For a GUI, save a screenshot showing the title bar and taskbar icon. For an installer, show the Start-menu shortcut and the installer window. Describe what you saw in the hand-off.
+5. **Prove it.** For a GUI, save a screenshot showing the title bar and taskbar icon. For an installer, show the Start-menu shortcut and the installer window. Describe what you saw in the hand-off. Launching the app for these screenshots follows the GUI test-instance rules in `general/silent-test-shells.md`: one instance at a time, record the PID, and kill the whole process tree right after the capture in `try`/`finally`, so no test window is left on the user's desktop.
 
 ## Shipping gate
 

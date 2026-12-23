@@ -30,7 +30,7 @@ Libraries, docs-only repos and scripts skip this skill.
 4. **Set the window icon at runtime** for GUIs: load resource 1 with `LoadImageW` and send `WM_SETICON` (big and small), or the toolkit's own call.
 5. **Installer, shortcut and package.** Give the installer, uninstall entry and Start-menu shortcut the icon; for MSIX add the logo assets. macOS `.icns` and Linux hicolor PNGs with `Icon=` when those targets exist.
 6. **Web apps.** `favicon.ico`, SVG icon, `apple-touch-icon`, `<link rel="icon">`, manifest `icons`.
-7. **Run the gate** (below) and take the screenshots: title bar and taskbar for a GUI, Start-menu shortcut and installer window for an installer. Report what you saw.
+7. **Run the gate** (below) and take the screenshots: title bar and taskbar for a GUI, Start-menu shortcut and installer window for an installer. Report what you saw. Launch the app for those screenshots under the GUI test-instance rules in skill `silent-test-shells` (`general/silent-test-shells.md`): one instance at a time, record the PID, and kill the whole process tree right after the capture in `try`/`finally`.
 
 ## Gate
 
