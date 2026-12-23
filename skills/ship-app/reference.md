@@ -22,6 +22,7 @@ If the local clone is missing, clone `https://github.com/dev-centr/general-knowl
 
 ## Obligations when building apps
 
+- **App icon (blocking):** a new app gets a designed icon at scaffold time (skills `logo-svg-marks`, then `app-icon`; rule `general/app-icon.md`), wired into the exe resource, window and taskbar icon, Start-menu shortcut, installer, and web favicon. Add it to the project's shipping checklist as an unchecked item that only `node $AGENT_RULES_PATH/skills/app-icon/check-app-icon.mjs <repo>` (exit 0) plus the title-bar, taskbar and shortcut screenshots can check off. Do not tag, release or call 1.0 while it is unchecked.
 - Treat **About / version + build id**, **Help**, **debug dump** (redacted), **update path**, **installer/package**, and **CI release pipeline** as core features—not polish—for the artifact types where the matrix marks them required or adapted.
 - Copy the matching **delivery-class** auxiliary matrix (desktop / web / mobile) into the project plan; ship Band A before calling 1.0.
 - On **Windows GUI apps**, plan MSI/MSIX or winget-friendly installers and auto-update (or Store/winget updates) before calling 1.0 done.

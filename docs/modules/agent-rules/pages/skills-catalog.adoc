@@ -82,6 +82,9 @@ xref:harness-neutral.adoc[Harness-neutral architecture]
 | `ship-app`
 | Scaffold/ship a GUI, CLI, TUI, library, game, or service
 
+| `app-icon`
+| New app, scaffold app, installer; icon wired into exe, window, shortcut, installer, favicon; shipping gate
+
 | `antora-org-site`
 | Antora site or docs hub; Lunr; one public site per org
 

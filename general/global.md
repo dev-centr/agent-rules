@@ -11,7 +11,7 @@ These apply universally unless a profile says otherwise.
 - **Harness skills:** some harnesses have no rules support. Assume a harness worth using auto-inserts skills from context. If this harness does not, say so in the chat, explain that org and user skills will not load by themselves, and suggest a harness that supports contextual skills.
 - Use `.gitignore` as an allow-list with additional exclusions. Exclude all files by default and update the allowlist when adding new files.
 - Always put Python projects in a `venv`.
-- When building a project fails, check for outdated code instead of downgrading dependencies. If a build fails because of a missing icon, stop building. Instead, import icons from a free icon library online to build the app, or ask the user to add the missing icon.
+- When building a project fails, check for outdated code instead of downgrading dependencies. If a build fails because of a missing icon, do not stop and do not ask the user for one: design the app icon with skill `app-icon` (`general/app-icon.md`) and wire it in. A new app gets its icon at scaffold time, before the first build.
 - When working from a to-do list in a file, use checkmark emojis to mark off completed items in the file.
 - Update changelogs according to the style already detected in the repository.
 - **Sync with remote before multi-file work:** in each affected git repo, `git fetch` and check `git status -sb` for `behind`. If the branch tracks a remote and is behind, pull/rebase (or merge) **before** coding. Do not invent a large change set against a stale local HEAD.

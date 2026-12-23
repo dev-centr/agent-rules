@@ -1,7 +1,7 @@
 ---
 name: ship-app
 description: >-
-  Use when scaffolding, building, shipping, packaging, or maintaining an
+  Use when scaffolding (new app, scaffold app), building, shipping, packaging, or maintaining an
   application, GUI, CLI, TUI, library, game client, or service; login,
   password reset, forgot password; Software
   Product Essentials; About dialog; Help; debug dump; auto-update; installer;
@@ -38,6 +38,7 @@ Treat these as required or adapted per the delivery-class matrix **before** call
 - Debug dump (redacted)
 - Update path
 - Installer / package
+- **App icon (blocking):** a designed logo wired into the exe resource, window and taskbar, Start-menu shortcut, installer, and web favicon. Skill `app-icon`; `node $AGENT_RULES_PATH/skills/app-icon/check-app-icon.mjs <repo>` must pass. The shipping checklist fails, and the app is not tagged, released or called 1.0, while it does not.
 - CI release pipeline (current action majors per `general/github-actions-versions.md`; `.github/dependabot.yml` for github-actions, grouped, monthly; split fast artifact-free CI from tag/`workflow_dispatch` packaging, and set `retention-days` on every upload — `general/ci-artifact-retention.md`, skill `polyglot-ci`)
 
 Copy the matching **delivery-class** auxiliary matrix (desktop / web / mobile) into the project plan; ship Band A first.
@@ -62,4 +63,4 @@ Public web apps and sites: load skill `web-crawlability`. Content-first routes n
 
 All web sites and apps (Web Band A): load skill `agent-operable-web-ui` to ship mandatory feature-detected WebMCP (`document.modelContext`)—entry-point/navigation and declarative form tools on marketing, landing, and docs sites, plus domain tools or a structured UI bridge (e.g. Vercel UI SDK / shadcn UI SDK, beta reference) on interactive apps, with `allow` safety gates and server authz intact. SolidJS / SolidStart web projects MUST target **SolidJS v2.0+ (`solid-js >=2.0.0 <3`, `@solidjs/web >=2.0.0 <3`)** for `@ui-sdk/solid` compatibility (never Solid 1.x).
 
-**Product SVG logo / app glyph:** when the app needs an icon or mark family, load skill **`logo-svg-marks` on the first brand pass** (Opus design subagent; glyph + tile + mono) — do not ship a parent-authored placeholder SVG and wait for rejection.
+**App icon (required, new apps):** design the icon at scaffold time, before the first build, and never ask the user for it later. Load skill **`logo-svg-marks` on the first brand pass** (Opus design subagent; glyph + tile + mono; no parent-authored placeholder SVG), then skill **`app-icon`** to wire it into every surface and run its gate. Rule: `general/app-icon.md`.

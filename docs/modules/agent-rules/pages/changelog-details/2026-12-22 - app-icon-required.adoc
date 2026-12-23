@@ -1,0 +1,14 @@
+= 2026-12-22
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== App icon is required for every new app
+
+Before this change, skill `logo-svg-marks` only ran when someone asked for a logo, and `user.md` and `general/global.md` told agents to stop the build or ask the user when an icon was missing. New apps shipped with the generic icon and the user had to ask for it afterwards.
+
+* `general/app-icon.md` makes it binding. Any new GUI app, CLI or TUI with an executable, installer or package, or web app gets a designed icon in the scaffold run, before the first build.
+* The icon is wired into every surface: multi-size `.ico` compiled into the exe (resource ID 1), the runtime window and taskbar icon, the Start-menu shortcut, the installer and Add or remove programs entry, `.icns` and hicolor PNGs on macOS and Linux, and favicon plus manifest icons on the web.
+* Skill `app-icon` carries the steps and loads on "new app", "scaffold app", "installer", "exe icon", "taskbar icon", "missing icon" and similar. Skills `logo-svg-marks` and `ship-app` point at it and load on the same phrases.
+* `skills/app-icon/check-app-icon.mjs <repo>` checks the files (logo SVG family, `.ico` frames at 16, 32, 48 and 256 px, exe icon resource, installer, `.desktop`, `Info.plist`, web favicon) and exits 1 on any gap. The `ship-app` checklist has a blocking App icon item that only passes with exit 0 and the title-bar, taskbar and shortcut screenshots.
+* `user.md` and `general/global.md` no longer say to stop or ask when an icon is missing.

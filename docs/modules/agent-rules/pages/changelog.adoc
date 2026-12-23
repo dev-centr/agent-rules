@@ -22,6 +22,13 @@ endif::[]
 
 == 2026-12-22
 
+=== App icon is required for every new app
+
+* Added `general/app-icon.md`, skill `app-icon` (`skills/app-icon/SKILL.md`) and the gate script `skills/app-icon/check-app-icon.mjs`. A new GUI app, CLI with an executable, installer, or web app gets a designed icon at scaffold time, wired into the exe resource, window and taskbar, Start-menu shortcut, installer, and web favicon.
+* The `ship-app` shipping checklist now has a blocking App icon item; the app is not tagged, released or called 1.0 while `check-app-icon.mjs` fails.
+* The old "missing icon: stop and ask or use a free-library icon" lines in `user.md` and `general/global.md` are replaced. Skill `logo-svg-marks` and `ship-app` load on "new app", "scaffold app" and "installer".
+* Detail: xref:changelog-details/2026-12-22 - app-icon-required.adoc[App icon is required for every new app].
+
 === In-app changelog rule and skill
 
 * Added `general/in-app-changelog.md`, skill `in-app-changelog` (`skills/in-app-changelog/SKILL.md`), and element-by-element authoring prompts (`skills/in-app-changelog/prompts.md`) requiring a revisitable **What's new** in-app changelog modeled on `rustyfiles` (baseline in Settings + shown once on next launch after update, with freedom for richer app-native surfaces).

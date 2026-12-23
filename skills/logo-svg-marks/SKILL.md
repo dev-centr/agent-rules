@@ -2,12 +2,13 @@
 name: logo-svg-marks
 description: >-
   Use when creating a product logo, SVG mark, app icon, favicon, brand glyph,
-  or icon set on first scaffold or first brand pass — new app, new project,
-  ship-app icon, assets/icons, *-glyph.svg, *-mark.svg, *-glyph-mono.svg,
+  or icon set on first scaffold or first brand pass — new app, scaffold app,
+  new project, installer, ship-app icon, assets/icons, *-glyph.svg, *-mark.svg, *-glyph-mono.svg,
   app tile SVG, mono badge, currentColor icon; also when redrawing, "redo the
   logo", "SVG looks bad", or "hideous icon"; when an org logo must also be
   copied into `{org}/.github` `profile/assets`. Default path is first try, not
-  only after rejection.
+  only after rejection. A new app always needs this first; wiring the result
+  into exe, window, installer and favicon is skill app-icon.
 ---
 
 # Logo SVG marks (first-pass design-subagent)
@@ -25,6 +26,10 @@ When a product needs an SVG logo / app glyph / favicon mark family:
 3. Parent wires paths, README, and commits; subagent owns the SVG craft.
 
 Redo / “hideous icon” cases use the same pipeline (add a rejection list to the brief).
+
+## New apps always need a mark
+
+When an agent scaffolds a new app (GUI, CLI with an exe, installer, web app), this skill runs in the same run, before the first build. After the SVGs exist, load skill `app-icon` to turn them into the `.ico`, the exe resource, the window and taskbar icon, the shortcut, the installer icon and the favicon. The `ship-app` checklist fails without that. Rule: `general/app-icon.md`.
 
 ## When to load (auto)
 
@@ -98,6 +103,7 @@ Prefer product-repo paths like `assets/icons/` unless the org standard says `pro
 - [ ] Sync to site/demos/profile assets when those surfaces exist
 - [ ] An org mark is also written into `{org}/.github/profile/assets/` (live files plus `brand/<revision>/` and `SOURCE.txt`), committed and pushed, and the raw GitHub files were checked. The website is not the only copy; the task is not done until this is. Skill `github-profile-assets`.
 - [ ] The user was told to re-upload the org avatar (`logo-mark-256.png`) in GitHub org settings
+- [ ] For a new app, skill `app-icon` ran next and `check-app-icon.mjs` passes
 - [ ] Commit + push per end-of-run
 
 ## Anti-patterns

@@ -58,7 +58,7 @@ Optional heavy curricula are **agent skills** under `skills/` (not MAIN assembly
 - Treat `.gitignore` as an allow-list unless the project says otherwise (exclude `*` then allow specific).
 - **Sync with remote before multi-file work:** in each affected git repo, `git fetch` and check `git status -sb` for `behind`. If the branch tracks a remote and is behind, pull/rebase (or merge) **before** coding. Do not invent a large change set against a stale local HEAD.
 - For Python, use a `venv`; prefer `uv` over `pip`; install `uv` in scripts if missing.
-- When builds fail, prefer fixing outdated project code over downgrading dependencies. If failure is due to a missing icon, stop the rebuild loop; use a placeholder or ask the user.
+- When builds fail, prefer fixing outdated project code over downgrading dependencies. If failure is due to a missing icon, do not stop or ask: design the app icon with skill `app-icon` (`general/app-icon.md`) and wire it in.
 - For dependencies whose APIs are stale in memory, use Context7 MCP when `MCP_CONTEXT7 = available` in `$HARNESS`; if not, direct the user to <https://context7.com/> or skill `outdated-code-protocol`.
 
 ## Dev-Centr product scope

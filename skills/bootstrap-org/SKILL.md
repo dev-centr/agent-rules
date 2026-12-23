@@ -143,6 +143,8 @@ SVG mark in `.github` **`profile/assets/`** (and later site/docs). Export a **25
 
 If a logo already exists, copy all variants — do not redesign unless asked.
 
+A new product app (GUI, CLI with an exe, installer, web app) also needs its own app icon from the first scaffold: skill `app-icon` (`general/app-icon.md`).
+
 ### 3. Public `.github` profile
 
 Create **`{org}/.github` as a public repo**. GitHub renders only `profile/README.md` (Markdown). Repo-root `README.md` is for maintainers.
