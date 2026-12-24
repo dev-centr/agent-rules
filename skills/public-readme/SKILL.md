@@ -63,3 +63,7 @@ The root is the repo face: README, LICENSE, contributor guides (`CONTRIBUTING`, 
 | User-facing / downstream | Full chrome |
 | Internal / non-downstream | Simplified shields + About + install/usage + License/Contact |
 | Skip | School, org `.github` profiles, archived, tap/registry-instruction-only, empty repos |
+
+## Internationalized READMEs (`README.<locale>.<ext>`)
+
+Keep root `README.<ext>` as the forge default. Place translations in `readme/README.<locale>.<ext>` (recommended for 3+ locales, following `Ray-lea/Argus`) or root `README.<locale>.<ext>` (for 1–2 locales), using canonical BCP 47 tags with valid ISO 639 primary subtags (so `README.dev.md` or `README.old.md` are never misclassified). Optionally declare the root default's language with `<!-- readme-locale: <tag> -->` (Markdown/CentrMark) or `:lang: <tag>` (AsciiDoc). Wrap any GitHub hand-linked language switcher in `<!-- readme-i18n:start -->` / `<!-- readme-i18n:end -->` so conforming viewers (DevCentr Projects, DevCentr Home, PackageHub) strip the duplicate bar when rendering their native switcher. Full spec: https://docs.devcentr.org/general-knowledge/reference/readme-internationalization/.

@@ -197,6 +197,29 @@ Org/user profile fields for that owner. Omit empty social. Do not invent LinkedI
 
 Keep install one-liners near the top. Light Contact/License only; do not bury registry-critical commands under marketing chrome.
 
+## Internationalized READMEs (`README.<locale>.<ext>`)
+
+Canonical specification: https://docs.devcentr.org/general-knowledge/reference/readme-internationalization/.
+
+- Keep root `README.<ext>` as the default face shown by GitHub and other forges without native switching.
+- For **3+ translations**, place translated files in `readme/README.<locale>.<ext>` (matching `Ray-lea/Argus`). For **1–2 translations**, flat root `README.<locale>.<ext>` is also conformant; root takes precedence if both exist for the same locale.
+- Use valid BCP 47 tags (`en`, `zh-CN`, `zh-TW`, `pt-BR`, `ja`, `ko`, `ar`, etc.) with real ISO 639 primary subtags. Non-locale suffixes (`README.dev.md`, `README.old.md`) are rejected by conforming parsers.
+- Optionally declare the default `README.<ext>` language in the first 25 lines:
+  - Markdown/CentrMark/HTML: `<!-- readme-locale: zh-CN -->`
+  - AsciiDoc: `:lang: zh-CN` or `// readme-locale: zh-CN`
+- Wrap any manual forge language-switcher links in bounded comments so conforming viewers (DevCentr Projects, DevCentr Home, PackageHub) hide the duplicate bar:
+
+```markdown
+<!-- readme-i18n:start -->
+<p align="center">
+  <a href="../README.md">简体中文</a> &middot;
+  <a href="README.en.md">English</a>
+</p>
+<!-- readme-i18n:end -->
+```
+
+- Resolve relative links and image paths inside `readme/README.<locale>.<ext>` relative to `readme/` (for example `../resources/logo.svg`).
+
 ## Relation to Diátaxis / Antora
 
 The README is the entry point and stands alone: what this is, who it is for, and the first action. Preserve the useful README body. Deep product docs stay in `docs/`. When a longer doc is the real entry, the top of the README says so and links the in-repo source and the published URL. Do not write it as a sequel to a page the reader has not opened. See also `general/documentation.md`.
