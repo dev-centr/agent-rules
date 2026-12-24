@@ -2,7 +2,7 @@
 
 Load skill **`ux-defaults`** when designing or reviewing a web or UI surface, including color themes, auth pages, phone headers, or footers.
 
-**Light and dark themes** (below) are required. The auth, phone-header, and footer patterns that follow are **advisory product defaults**, not hard layout rules. They are `advisory`-tier `ui-check` checks (shown only with `--advisory`; they never fail). A product may set those advisory defaults aside when it has a reason. The automated view rules stay in [`general/view-conformance.md`](./view-conformance.md) and HCI Nerdz **View conformance**; the human write-up for the advisory defaults is HCI Nerdz **UX defaults** (`$CODE_ROOT/github.com/HCI-Nerdz/docs/docs/modules/ROOT/pages/ux-defaults.adoc`).
+**Light and dark themes** and **Stable dialog height across option switches** (below) are required. The auth, phone-header, and footer patterns that follow are **advisory product defaults**, not hard layout rules. They are `advisory`-tier `ui-check` checks (shown only with `--advisory`; they never fail). A product may set those advisory defaults aside when it has a reason. The automated view rules stay in [`general/view-conformance.md`](./view-conformance.md) and HCI Nerdz **View conformance**; the human write-up for the advisory defaults is HCI Nerdz **UX defaults** (`$CODE_ROOT/github.com/HCI-Nerdz/docs/docs/modules/ROOT/pages/ux-defaults.adoc`).
 
 Those patterns are already `advisory` rules in `dev-centr/ui-check` (`auth-tabbed-switcher`, `phone-header-single-row`, `footer-nav-hierarchy`). A missing tabbed auth switcher, a two-row phone header, or a resting underline on footer nav links is not a checker failure.
 
@@ -15,6 +15,16 @@ Every web or UI design includes both a light mode and a dark mode.
 - Do not add an explicit "System" setting. When the OS theme changes, clear any manual override so the UI follows the new system theme.
 
 After designing a page, load skill **`view-conformance`** and run `dev-centr/ui-check` in light and dark until it passes. See that rule for the intentional-exception carve-out and the suppressions file.
+
+## Stable dialog height across option switches (required)
+
+A modal or pop-up dialog containing mutually exclusive option views (tabs, segmented controls, mode switchers, filter toggles) must hold its outer minimum height at the clamped height of its fullest option: `min(max_i H_dialog(i), H_max)`.
+
+- **No jumping controls or jolting frames:** switching between options must not move the tab bar or switcher under the pointer, and must not shrink or grow the modal frame.
+- **Clamping without ghost scrollbars:** when the tallest option exceeds the dialog's maximum height `H_max` and scrolls inside the body, shorter options stay at the exact clamped outer height `H_max` without showing a scrollbar. Only the active option remains in scroll flow. Because CSS `min-height` overrides `max-height`, emit explicit clamping: `min-height: min(<target>, <max-height>)` (and cap against the container's computed `max-height`).
+- **Stabilize variable chrome above the switcher:** any dynamic text or chrome placed above the option switcher (such as per-tab description text) must reserve the height of its tallest variant (e.g., stacking variants in a single grid cell with inactive ones `visibility: hidden`) so the switcher's vertical position stays fixed.
+- **Decision-flow exception:** progressive disclosure or decision flows that insert new sections (multi-step builders, dynamic row lists, confirmation boxes, async status banners) may expand the dialog past its baseline minimum up to `H_max` and scroll. While that inserted section stays active, switching sibling options still holds the current clamped maximum rather than collapsing; when the inserted section is dismissed, the minimum reverts cleanly without ratcheting.
+- **General calculation method:** let the host layout engine measure every option at the dialog's live width instead of hardcoding pixel heights or manually summing descendant paddings. Keep inactive option panels mounted once inside zero-height clipped out-of-flow `inert` wrappers (`position: absolute; inset-inline: 0; top: 0; height: 0; overflow: hidden; visibility: hidden; aria-hidden="true"`), and read the pre-transform `offsetHeight` plus vertical margins of each panel's `flow-root` inner box (so open zoom/scale animations never skew the reading). Wrap the scrollable body in an unstretched auto-height inner container so `min-height` never ratchets, compute `H_dialog(k) = H_current_natural + sum_r (h_{r,k} - h_{r,active})` across coupled vertical regions `r` in each scope (ignoring horizontal-only grid cells until they stack), take `max_k`, clamp to `H_max` on the outer dialog container, and recompute via `ResizeObserver` on width, viewport, zoom, or content changes.
 
 ## Auth pages use a tabbed switcher
 
