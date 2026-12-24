@@ -1,17 +1,20 @@
 ---
 name: service-manager
 description: >-
-  Use when starting any server, dev server, app server, preview server, or
-  other listener; "start the server", "run the dev server", astro dev,
-  pnpm exec astro, pnpm dev, npm start, vite, vinxi, next dev, next start,
-  rundock, rundock ensure, rundock serve, detach the server, do not run the
-  server in the terminal, background server, registry.json, Live Output,
+  Use when starting, checking, or reusing any server, dev server, app server,
+  mock server, preview server, localhost listener, or port; "start the server",
+  "run the dev server", "reuse existing server", "check running servers",
+  "query rundock", "probe rundock", astro dev, pnpm exec astro, pnpm dev,
+  npm start, vite, vinxi, next dev, next start, wrangler dev, workerd,
+  node server, dub run, flutter run, cargo run, uvicorn, gunicorn, http.server,
+  bun run, rundock, rundock ensure, rundock serve, detach the server, do not run
+  the server in the terminal, background server, registry.json, Live Output,
   -listen, server 1, stop an instance, SM-1.
 ---
 
 # Service manager
 
-Every server an agent starts on this machine goes through Rundock and stays detached. Do not run `pnpm dev`, `astro dev`, vite, next, or `npm start` in the agent terminal, and **never spawn a duplicate Rundock server card** when a matching running **or stopped** server card already exists. A card with `observed: true` was found after a bare start. Stop it and `ensure` again so the card has a log.
+Every server an agent starts on this machine goes through Rundock and stays detached. Do not run `pnpm dev`, `astro dev`, `vite`, `next`, `npm start`, `wrangler dev`, `workerd`, `node <server/mock script>`, `dub run`, `flutter run`, `cargo run`, `uvicorn`, `gunicorn`, `http.server`, or `bun run` in the agent terminal, and **never spawn a duplicate Rundock server card** when a matching running **or stopped** server card already exists (including helper/mock servers alongside a main dev server in the same worktree — e.g. `wrangler dev` + `node scripts/mock-*.mjs`). A card with `observed: true` was found after a bare start. Stop it and `ensure` again so the card has a log.
 
 A service that can have more than one process on one machine follows the FreeCLI Service Manager standard. That page is the rule. Do not copy it into the tool's docs. Cite `SM-n`.
 

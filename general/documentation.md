@@ -64,7 +64,7 @@ Audience role selects **which role’s permissions and expectations apply**; the
 
 Humans often **skip** the Audience role / Usage context lead table. Setting `page-audience` does **not** finish orientation for the body.
 
-**Title + first paragraph must orient without the metadata table.** Echo the role in the prose when it helps (“Developers pass…”, “Administrators configure…”) *or* name the situation (“When you list files under a context bar selection…”). Pure imperative step-zero (“Pass context dimensions when listing…”) fails when the table is the only place the role appears — readers who skip chrome never adopt the permissions/expectations the page assumes.
+**Title + first paragraph must orient without the metadata table.** Echo the role in the prose when it helps (“Developers pass…”, “Administrators configure…”) *or* name the situation (“When you list files under a context bar selection…”). Lead READMEs, summaries, and concept pages with a **concrete, accessible description** of what the software visibly does for a user, blended with precise technical terms defined on first use — avoid abstract buzzword openings that obscure the actual tool. Pure imperative step-zero (“Pass context dimensions when listing…”) fails when the table is the only place the role appears — readers who skip chrome never adopt the permissions/expectations the page assumes.
 
 Metadata and lede are **both** required: attrs for agents / Facto chrome / skimmers who read the table; lede for everyone else. Re-run `agents/editorial/titles.md` on the opening after draft — title doctrine ≠ body doctrine.
 
