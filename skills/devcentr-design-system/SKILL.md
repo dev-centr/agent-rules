@@ -16,6 +16,8 @@ Canonical specs live in `dev-centr/devcentr-ui`:
 - `design.md` (Markdown)
 - `design.cmk` (CentrMark)
 
+> **Scope:** This skill covers DevCentr **desktop / GUI apps**. For DevCentr **websites and marketing pages** (e.g. `devcentr.org`), read `devcentr.org/DESIGN.md`, `src/styles/design-system.css`, and `public/.well-known/design-system.kdl`, and use skill **`web-design-system`**.
+
 ## Mandatory Workflow
 
 1. **Read the design spec before UI work:** Load `design.md` (and `design.cmk` when checking CentrMark parity) from the `dev-centr/devcentr-ui` repository before designing, editing, or reviewing any DevCentr GUI.

@@ -9,7 +9,7 @@ Open-ended design prompts cause models to regress to repetitive defaults (purple
 ## Where the catalog lives
 
 - Curated reference list: `general-knowledge` -> `docs/modules/ROOT/pages/reference/notable-web-ui-designs.adoc` (published under `/general-knowledge/reference/notable-web-ui-designs/`).
-- Companion design contract: `reference/ai-site-design-contract.adoc`, `explanation/constrained-ai-web-design.adoc`, and `how-to/tighten-an-ai-built-site.adoc`.
+- Companion design contract: `reference/ai-site-design-contract.adoc`, `how-to/bootstrap-a-web-design-system-with-ai.adoc` (skill `web-design-system`), `explanation/constrained-ai-web-design.adoc`, and `how-to/tighten-an-ai-built-site.adoc`.
 
 ## Recording entries
 

@@ -4,7 +4,7 @@
 :page-usage-context: Timeline index on the docs hub; detail pages under `changelog-details/` inherit this audience unless scoped narrower
 :page-orig-author: Ryan Johnson
 :page-last-author: name=Ryan Johnson; harness=antigravity; model=gemini-4-neon
-:page-last-edited: 2026-12-22
+:page-last-edited: 2026-12-24
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -19,6 +19,14 @@ Latest contributor:: {page-last-author}
 Last updated:: {page-last-edited}
 ****
 endif::[]
+
+== 2026-12-24
+
+=== Domain-driven web design system rule and skill (`web-design-system`)
+
+* Added `general/web-design-system.md` and skill `web-design-system` (`skills/web-design-system/SKILL.md`), baking in the four canonical complexity tiers (`minimal`, `editorial`, `expressive`, `system`), the mandatory user confirmation gate, bounded light/dark WCAG AA swatch generation, single anchor-slice stress testing, role inference, and synchronized CSS + `DESIGN.md` (+ optional `public/.well-known/design-system.kdl`) codification.
+* Wired pointers in `user.md`, `AGENTS.md`, `skills/CATALOG.md`, `docs/modules/agent-rules/pages/skills-catalog.adoc`, `skills/web-ui-design-references/SKILL.md`, `general/web-ui-design-references.md`, `skills/devcentr-design-system/SKILL.md`, and `agents/design-system.md`.
+* Detail: xref:changelog-details/2026-12-24 - web-design-system-skill.adoc[Domain-driven web design system rule and skill].
 
 == 2026-12-22
 

@@ -18,7 +18,8 @@ AI models regress toward narrow defaults when asked for a "nice" or "modern" pag
    - Local checkout: `$CODE_ROOT/github.com/dev-centr/general-knowledge/docs/modules/ROOT/pages/reference/notable-web-ui-designs.adoc`
    - Published hub: `https://docs.devcentr.org/general-knowledge/reference/notable-web-ui-designs/`
 2. **Pair with the visual contract:**
-   - `$CODE_ROOT/github.com/dev-centr/general-knowledge/docs/modules/ROOT/pages/reference/ai-site-design-contract.adoc` (semantic tokens, banned generated defaults, prompt shapes)
+   - `$CODE_ROOT/github.com/dev-centr/general-knowledge/docs/modules/ROOT/pages/reference/ai-site-design-contract.adoc` (semantic tokens, complexity tiers, banned generated defaults, prompt shapes)
+   - `$CODE_ROOT/github.com/dev-centr/general-knowledge/docs/modules/ROOT/pages/how-to/bootstrap-a-web-design-system-with-ai.adoc` (greenfield workflow — pair with skill **`web-design-system`**)
    - `$CODE_ROOT/github.com/dev-centr/general-knowledge/docs/modules/ROOT/pages/explanation/constrained-ai-web-design.adoc` (why hierarchy and taste are locked before implementation)
    - `$CODE_ROOT/github.com/dev-centr/general-knowledge/docs/modules/ROOT/pages/how-to/tighten-an-ai-built-site.adoc` (when polishing an existing site)
 3. **Check the era via the archive link:**

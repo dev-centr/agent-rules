@@ -1,0 +1,8 @@
+= Domain-driven web design system rule and skill
+:page-last-author: name=Ryan Johnson; harness=antigravity; model=gemini-4-neon
+:page-last-edited: 2026-12-24
+
+Added portable guidance and a single-job skill for locking coherent web design systems before fanning out marketing pages:
+
+* `general/web-design-system.md` and `skills/web-design-system/SKILL.md` define the four canonical complexity tiers (`minimal`, `editorial`, `expressive`, `system`) and the five-step loop: evaluate domain and propose a tier (user confirmation gate), generate bounded light/dark WCAG AA swatches, stress-test one anchor slice, infer utility roles while pruning unused swatches, and codify `src/styles/design-system.css`, `DESIGN.md`, and optional `public/.well-known/design-system.kdl`.
+* Added pointers and scope disambiguation across `user.md`, `AGENTS.md`, `skills/CATALOG.md`, `docs/modules/agent-rules/pages/skills-catalog.adoc`, `web-ui-design-references`, and `devcentr-design-system` (keeping desktop GUI specs in `devcentr-ui/design.md` distinct from website specs in `devcentr.org/DESIGN.md`).
