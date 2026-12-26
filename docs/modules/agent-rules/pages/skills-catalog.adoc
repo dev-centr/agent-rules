@@ -162,7 +162,7 @@ Install method is **machine-specific** — record in `$CODE_ROOT/harness.md`. Ex
 [source,powershell]
 ----
 cmd /c mklink /J "$env:USERPROFILE\.cursor\skills\writing-news" `
-  "$env:code\github.com\dev-centr\agent-rules\skills\writing-news"
+  "$env:CODE_ROOT\github.com\dev-centr\agent-rules\skills\writing-news"
 ----
 
 See xref:bootstrap.adoc[Bootstrap agent skills] and `skills/BOOTSTRAP.md` in the repo.

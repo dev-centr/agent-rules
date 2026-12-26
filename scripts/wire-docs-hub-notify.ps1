@@ -6,7 +6,7 @@
 # <org>/.worktrees/<repo>-notify-dispatch whenever a repo is behind origin or has conflicts.
 
 param(
-    [string]$CodeRoot = $(if ($env:code) { Join-Path $env:code 'github.com' } elseif ($env:CODE_ROOT) { Join-Path $env:CODE_ROOT 'github.com' } else { 'Z:\code\github.com' }),
+    [string]$CodeRoot = $(if ($env:CODE_ROOT) { Join-Path $env:CODE_ROOT 'github.com' } else { 'Z:\code\github.com' }),
     [string[]]$Orgs = @(
         'antora-supplemental',
         'connectome-fs',

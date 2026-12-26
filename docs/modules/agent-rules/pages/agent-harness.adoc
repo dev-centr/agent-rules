@@ -82,7 +82,7 @@ Reference runtime: link:https://github.com/dev-centr/harness[`dev-centr/harness`
 |===
 
 ```powershell
-cd $env:code\github.com\dev-centr\harness
+cd $env:CODE_ROOT\github.com\dev-centr\harness
 dub build
 .\harness.exe init .\my-chat
 .\harness.exe serve .\my-chat --port 8765

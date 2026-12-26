@@ -33,7 +33,7 @@ Probe **this workstation's active harness** and session permissions, populate **
 
 Read the active machine profile in the user's fork (`profiles/<machine>.md`) or probe:
 
-- Windows: `$env:code`, `$env:CODE_ROOT`
+- Windows: `$env:CODE_ROOT`
 - Else: common hive roots the user mentions
 
 If unknown, ask once; then record in the fork profile **and** reference from `harness.md` — not in upstream templates.

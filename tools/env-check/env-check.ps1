@@ -91,7 +91,7 @@ if ($Hook) {
 # ---- summary mode
 $caller = $(if ($Caller) { $Caller } else { 'unknown (run via the env-check command for caller detection)' })
 $osv = [Environment]::OSVersion.Version
-$code = $(if ($env:CODE_ROOT) { $env:CODE_ROOT } else { $env:code })
+$code = $env:CODE_ROOT
 $hints = @(Get-ChildItem Env: | Where-Object { $_.Name -match $hintPattern -and $_.Name -notmatch 'KEY|TOKEN|SECRET|PASS' } | ForEach-Object { $_.Name })
 function Ver([string]$exe) { $c = Get-Command $exe -ErrorAction SilentlyContinue; if (-not $c) { return '-' }; if ($exe -in 'git','node') { return (& $exe --version 2>$null | Select-Object -First 1) -replace '^(git version |v)','' }; return 'yes' }
 $tools = (@('git','node','gh','python','bw','pwsh','dub') | ForEach-Object { $_ + '=' + (Ver $_) }) -join ' '

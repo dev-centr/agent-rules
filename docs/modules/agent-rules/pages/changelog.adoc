@@ -22,6 +22,11 @@ endif::[]
 
 == 2026-12-25
 
+=== Hive root env is CODE_ROOT only
+
+* Scripts and skills resolve the hive from `CODE_ROOT` only. The Windows alias `code` is no longer a second User env name.
+* Detail: xref:changelog-details/2026-12-25 - hive-root-code-root-only.adoc[Hive root env is CODE_ROOT only].
+
 === Release channels rule and skill (`release-channels`)
 
 * Added `general/release-channels.md` and skill `release-channels` (`skills/release-channels/SKILL.md`): nightly → alpha → beta → rc → stable; RC is the last candidate for stable; stable-only until the owner asks or the repo already ships a pre-release; promotion inferred from feedback; GitHub `releases/latest` stays on stable.

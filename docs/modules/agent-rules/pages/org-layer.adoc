@@ -84,8 +84,8 @@ Rationale: one obvious place per org, one live canonical tree (`git pull`), no d
 
 [source,powershell]
 ----
-cmd /c mklink /J "$env:code\github.com\dev-centr\AGENTS.md" `
-  "$env:code\github.com\dev-centr\agent-rules\AGENTS.md"
+cmd /c mklink /J "$env:CODE_ROOT\github.com\dev-centr\AGENTS.md" `
+  "$env:CODE_ROOT\github.com\dev-centr\agent-rules\AGENTS.md"
 ----
 
 == See also

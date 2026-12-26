@@ -34,7 +34,7 @@ Verify with `gh api repos/<owner>/<repo> --jq '{fork:.fork,parent:.parent.full_n
 
 ## Clone missing repos
 
-1. Resolve `$CODE_ROOT` from profile / `$env:code`.
+1. Resolve `$CODE_ROOT` from profile / `$env:CODE_ROOT`.
 2. For each target repo, run `gh api` fork check above.
 3. Clone to the path from the table — **never** default forks to `<owner>/<repo>`.
 

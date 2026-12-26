@@ -1,7 +1,7 @@
 param(
     [Parameter(Mandatory = $true)]
     [string]$CmkPath,
-    [string]$CentrMarkRepo = (Join-Path ($env:CODE_ROOT, "Z:\code" | Where-Object { $_ } | Select-Object -First 1) "github.com\dev-centr\centrmark")
+    [string]$CentrMarkRepo = (Join-Path $(if ($env:CODE_ROOT) { $env:CODE_ROOT } else { "Z:\code" }) "github.com\dev-centr\centrmark")
 )
 
 $ErrorActionPreference = "Stop"

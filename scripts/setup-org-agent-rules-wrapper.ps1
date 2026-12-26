@@ -9,7 +9,7 @@
 param(
     [Parameter(Mandatory = $true)]
     [string]$Org,
-    [string]$CodeRoot = $(if ($env:code) { $env:code + '\github.com' } elseif ($env:CODE_ROOT) { $env:CODE_ROOT + '\github.com' } else { 'Z:\code\github.com' }),
+    [string]$CodeRoot = $(if ($env:CODE_ROOT) { $env:CODE_ROOT + '\github.com' } else { 'Z:\code\github.com' }),
     [string]$CanonicalUrl = 'https://github.com/dev-centr/agent-rules',
     [string]$DocsTemplateUrl = 'https://github.com/dev-centr/agent-rules/blob/main/templates/docs-default.md'
 )

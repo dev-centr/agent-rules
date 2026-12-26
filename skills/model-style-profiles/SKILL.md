@@ -70,7 +70,7 @@ On Windows the script calls the newest `%LOCALAPPDATA%\cursor-agent\versions\<bu
 
 ## agent-bus (the DevCentr harness interconnect)
 
-`agent-bus submit` takes `--model SLUG` and `--style MODE` (`--style none` sends no brief). It reads the same catalog (lookup `AGENT_RULES_PATH`, then `CODE_ROOT` or `code`, then an embedded copy) and puts the brief ahead of `--text` on every door.
+`agent-bus submit` takes `--model SLUG` and `--style MODE` (`--style none` sends no brief). It reads the same catalog (lookup `AGENT_RULES_PATH`, then `CODE_ROOT`, then an embedded copy) and puts the brief ahead of `--text` on every door.
 
 - ACP doors: after `session/new` or `session/load`, agent-bus picks the matching id from the session's `models.availableModels` and calls `session/set_model`. Cursor accepts only those exact ids (for example `gemini-4-neon[context=300k,reasoning_effort=high]`), so a CLI slug such as `gemini-4-neon-high` maps to its family entry and the agent keeps that entry's effort setting.
 - CLI doors: the profile's `model_args` (Cursor: `--model {model}`) go right after the command.
@@ -85,4 +85,4 @@ agent-bus --profiles Z:\code\github.com\dev-centr\agent-bus\profiles submit --ap
 
 `harness spawn` and session `spawn` take `model` and `styleMode`. The node stores `styleProfile`, `styleMode`, and `stylePolarity`. The child transcript gets the brief as a system line, after the git close-out line. Mixr may pick the model first. An explicit `model` replaces that pick and is the id the catalog matches.
 
-Lookup order for the catalog file: `AGENT_RULES_PATH`, then `CODE_ROOT` or `code` plus `github.com/dev-centr/agent-rules`. The binary embeds a fallback copy. The agent-rules file wins when it is present. Keep the fallback copy in step with the catalog; the harness unit test compares them.
+Lookup order for the catalog file: `AGENT_RULES_PATH`, then `CODE_ROOT` plus `github.com/dev-centr/agent-rules`. The binary embeds a fallback copy. The agent-rules file wins when it is present. Keep the fallback copy in step with the catalog; the harness unit test compares them.

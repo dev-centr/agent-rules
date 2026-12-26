@@ -1,0 +1,9 @@
+= 2026-12-25
+:page-audience: Maintainers and agents resolving the local code hive
+:page-usage-context: Changelog detail for the CODE_ROOT-only hive env
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Hive root env is CODE_ROOT only
+
+The hive path is `CODE_ROOT`. Windows used to also set a User env named `code` with the same value, and scripts disagreed on which name to read first. Setup scripts, `env-check`, hive skills, and the docs examples now read `CODE_ROOT` only.
