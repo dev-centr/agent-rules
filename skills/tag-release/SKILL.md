@@ -77,7 +77,7 @@ From commits since the last `vX.Y.Z`:
 3. **PATCH** — fix; no contract change. Also a **new artifact** that only rebuilds against a peer (registries ignore `+`, so they need a new PATCH). Update the `+dep.N` label. Do **not** bump product MAJOR solely because the peer major moved.
 4. Never retag a shipped `vX.Y.Z`. Consumers on rolling `v2` / `^2` inherit the new PATCH without changing their pin.
 
-Prerelease (`v1.2.3-rc.1`): only when they asked for a pre. Do not use GitHub's **prerelease** checkbox on the immutable tag unless it is actually a pre; reserve that checkbox for **rolling aliases** (see [github.md](github.md)).
+Prerelease (`v1.2.3-rc.1`): only when they asked for a pre. Channel choice and promotion: skill `release-channels`. Use GitHub's **prerelease** checkbox on a real alpha/beta/rc/nightly tag, and keep `releases/latest` on stable. Reserve the same checkbox for **rolling aliases** as well (see [github.md](github.md)).
 
 ## Procedure
 

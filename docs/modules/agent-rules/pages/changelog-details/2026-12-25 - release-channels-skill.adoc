@@ -1,0 +1,10 @@
+= Release channels rule and skill
+:page-last-author: name=Ryan Johnson; harness=grok-bot; model=unknown
+:page-last-edited: 2026-12-25
+
+Added a release-channel chain so agents can offer nightly, alpha, beta, and RC builds without moving GitHub Latest off stable.
+
+* `general/release-channels.md` and `skills/release-channels/SKILL.md` define nightly → alpha → beta → rc → stable. RC is the last candidate for stable, not a separate product line. A project that has never shipped a pre-release stays stable-only until the owner asks or the repo already publishes that channel.
+* Promotion is inferred from feedback: one step toward stable when the intended use works and no blocker remains; stay or drop back when a try fails. CI green is not enough.
+* GitHub `releases/latest` stays on stable. Other channels are prereleases. High-frequency nightlies can live in a separate repository or a rolling prerelease so the main Releases list stays readable.
+* Pointers in `user.md`, `AGENTS.md`, `skills/CATALOG.md`, `skills/BOOTSTRAP.md`, `skills/tag-release/SKILL.md`, and the docs skills catalog.

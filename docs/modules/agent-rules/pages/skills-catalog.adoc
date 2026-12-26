@@ -5,7 +5,7 @@
 :page-usage-context: Docs-hub reference / inventory (may be used as a lookup page). Living source of truth remains `skills/CATALOG.md` in the repo
 :page-orig-author: Ryan Johnson
 :page-last-author: name=Ryan Johnson; harness=antigravity; model=gemini-4-neon
-:page-last-edited: 2026-12-24
+:page-last-edited: 2026-12-25
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -72,6 +72,9 @@ xref:harness-neutral.adoc[Harness-neutral architecture]
 
 | `tag-release`
 | Tag a release; ship `vX.Y.Z`; rolling GitHub `v2`/`v2.x`
+
+| `release-channels`
+| Nightly / alpha / beta / rc / stable; promote from feedback; GitHub Latest stays on stable
 
 | `write-a-skill`
 | Author/edit agent skill, `SKILL.md`, skill `description`; trigger words

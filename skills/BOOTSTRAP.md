@@ -56,6 +56,7 @@ Attach source notes or an export. Same end state as on-ramp A.
 - **Library publish vs local path** → skill `library-registry-choice` (`skills/library-registry-choice/`).
 - **GitHub org / project bootstrap** → skill `bootstrap-org` (`skills/bootstrap-org/`).
 - **Tag / ship a version** → skill `tag-release` (`skills/tag-release/`).
+- **Release channel / nightly / beta / RC / GitHub Latest** → skill `release-channels` (`skills/release-channels/`).
 - **Authoring a skill / `SKILL.md` / skill `description`** → skill `write-a-skill` (`skills/write-a-skill/`).
 - **Ship an app** → skill `ship-app` (`skills/ship-app/`).
 - **GUI Updates & Diagnostics (required for GUI apps)** → skill `gui-updates-and-diagnostics` (`skills/gui-updates-and-diagnostics/`).
