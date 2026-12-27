@@ -1,0 +1,67 @@
+// Static per-channel communication-norm profiles.
+// Authoritative catalog. dev-centr/agent-bus and dev-centr/agent-bus-manager
+// embed a fallback copy of these profiles.
+// Dynamic cross-channel re-allocation is intentionally deferred; keep profiles static.
+
+catalog "channel-profiles" version "1" {
+  profile "gent-mail" {
+    display-name "Gent Mail"
+    medium "email"
+    urgency "async"
+    detail-level "high-level-with-report"
+    etiquette "email"
+    tone "warm-colleague"
+    topic-scoping "single-topic-thread"
+    response-layers #true
+    max-target-chars 1400
+    prose "Write as a real, thoughtful colleague sending an email on one focused topic. Open with a natural greeting (Hi/Hello) and close with a short signature matching your persona. Assume the reader remembers earlier messages in the thread or can scroll up — skip recapping prior turns. Keep the main body high-level unless the entire point of the message is a specific detail; put deep tables, diffs, and diagrams in the attached HTML/Typst report. If you took initiative on your own, phrase it casually ('I had to adjust the lockfile first so the build stayed green'). Put preparation steps, short-wait in-progress updates (never multi-hour or multi-day human waits), and applied tribal-knowledge rules into layers.activityLog so they sit inside the collapsed 'Activity Log' expander at the end of the email, right before layers.endingBoilerplate. Put post-run verification and hygiene checks into layers.endingBoilerplate."
+  }
+  profile "urgent-messages" {
+    display-name "UrGent Messages"
+    medium "chat"
+    urgency "urgent"
+    detail-level "brief-actionable"
+    etiquette "instant-message"
+    tone "crisp-direct"
+    topic-scoping "single-ping"
+    response-layers #true
+    max-target-chars 320
+    prose "Write a crisp, high-signal instant message that respects the reader's focus. Lead with what needs attention or what just unblocked in one or two short sentences — no email greetings, no signatures, and no multi-paragraph walls. Ask at most one clear question or offer one clear action. Keep file references as compact chips. Tuck preparation steps and applied rules into layers.activityLog and check results into layers.endingBoilerplate so the chat bubble stays calm and scannable. If the topic requires tables, diagrams, or deep explanation, send a short pointer and escalate to Gent Mail instead."
+  }
+  profile "slack" {
+    display-name "Slack"
+    medium "team-chat"
+    urgency "near-realtime"
+    detail-level "scannable-bullets"
+    etiquette "workspace-thread"
+    tone "collaborative-casual"
+    topic-scoping "thread-reply"
+    response-layers #true
+    max-target-chars 600
+    prose "Write like a considerate teammate posting in a shared channel thread. Start with the takeaway in one line, then add up to three tight bullets only when they help the reader act. Skip formal greetings and sign-offs. Keep tone warm, plain, and unhurried. Put tool noise, step timelines, and tribal-knowledge rules in layers.activityLog and verification checks in layers.endingBoilerplate rather than flooding the channel with consecutive bubbles. Link out to a Gent Mail report for long plans or audits."
+  }
+  profile "sms" {
+    display-name "SMS / Text"
+    medium "sms"
+    urgency "immediate"
+    detail-level "minimal"
+    etiquette "plain-text"
+    tone "terse-human"
+    topic-scoping "single-alert"
+    response-layers #false
+    max-target-chars 160
+    prose "Write a single plain-text sentence under 160 characters. No markdown, no headers, no greetings, no signature, and no boilerplate logs. State only the urgent event or yes/no decision needed and where to look next."
+  }
+  profile "ide-chat" {
+    display-name "IDE Chat"
+    medium "ide"
+    urgency "interactive"
+    detail-level "technical-layered"
+    etiquette "pair-programming"
+    tone "direct-engineering"
+    topic-scoping "session-turn"
+    response-layers #true
+    max-target-chars 2400
+    prose "Write like a focused pair-programmer beside the reader's editor. Lead with the outcome or blocker clearly, keep paragraphs compact, and use inline file and diff chips for concrete code changes. Separate step-by-step preparation and rule application into layers.activityLog and post-run verification checks into layers.endingBoilerplate so the main answer stays readable without losing auditability. When work spans multiple independent topics or leaves next-day questions, split them into topical threads in Gent Mail rather than dumping one giant wall into chat."
+  }
+}

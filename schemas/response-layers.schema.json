@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.devcentr.org/agent-comms/response-layers.schema.json",
+  "title": "Structured 3-Layer Agent Response",
+  "description": "Schema for channel-norm-aware AI responses separating Activity Log (prep, short-wait steps, tribal rules), Main Message Body (real human-paced prose), and Ending Boilerplate (post-run checks), plus rich file/diff chips and report links.",
+  "type": "object",
+  "required": ["schemaVersion", "channel", "layers"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "channel": {
+      "type": "string",
+      "description": "Channel profile id (e.g., gent-mail, urgent-messages, slack, sms, ide-chat)."
+    },
+    "harness": {
+      "type": "string",
+      "description": "Originating harness id (agy, cursor, claude, codex, grok, grok-bot, harness, hermes)."
+    },
+    "sourceConversationId": {
+      "type": "string",
+      "description": "Conceptual bucket grouping related topical threads that originated from one conversation."
+    },
+    "topicId": {
+      "type": "string",
+      "description": "Single-topic thread identifier inside the source conversation."
+    },
+    "topicTitle": {
+      "type": "string",
+      "description": "Short human-readable title for the topic card."
+    },
+    "referencedTopicIds": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Other topic thread ids referenced or composed together by this message."
+    },
+    "urgency": {
+      "type": "string",
+      "enum": ["low", "normal", "high", "critical"],
+      "default": "normal"
+    },
+    "persona": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "archetype": { "type": "string" },
+        "icon": { "type": "string" },
+        "color": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "layers": {
+      "type": "object",
+      "required": ["body"],
+      "properties": {
+        "activityLog": {
+          "type": "array",
+          "description": "Layer 1: preparation, short-wait in-progress steps (never multi-hour/day human waits), step boilerplate, and applied tribal-knowledge rules. Rendered inside a collapsible 'Activity Log' expander placed at the end of the email, BEFORE endingBoilerplate.",
+          "items": { "$ref": "#/$defs/activityEntry" }
+        },
+        "body": {
+          "type": "object",
+          "description": "Layer 2: high-level message written to fit the target channel's social norms. Real email prose for gent-mail (greeting, paragraphs, casual initiative notes, signature, assuming thread context).",
+          "properties": {
+            "greeting": { "type": "string" },
+            "paragraphs": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "initiativeNotes": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Actions the agent took on its own, phrased casually (e.g., 'I had to bump the lockfile first...')."
+            },
+            "signature": { "type": "string" },
+            "markdown": { "type": "string" },
+            "summary": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "endingBoilerplate": {
+          "type": "array",
+          "description": "Layer 3: post-run verification and hygiene checks (e.g., encoding guard, test suite status), rendered as an expandable checklist after Activity Log.",
+          "items": { "$ref": "#/$defs/boilerplateCheck" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "fileChips": {
+      "type": "array",
+      "description": "Antigravity-style inline file/diff chips (e.g., Markdown M↓, JSON {}, code <>, +N/-M diff counts).",
+      "items": { "$ref": "#/$defs/fileChip" }
+    },
+    "report": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "markdown": { "type": "string" },
+        "htmlUrl": { "type": "string" },
+        "typstPdfPath": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "cardVisual": {
+      "type": "object",
+      "description": "Mail-piece card art. When imagePath is absent, render title first with fallbackIcon underneath.",
+      "properties": {
+        "imagePath": { "type": "string" },
+        "fallbackIcon": { "type": "string" },
+        "fallbackTint": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "fileChip": {
+      "type": "object",
+      "required": ["path", "kind"],
+      "properties": {
+        "path": { "type": "string" },
+        "label": { "type": "string" },
+        "kind": {
+          "type": "string",
+          "enum": ["md", "json", "code", "config", "doc", "other"]
+        },
+        "added": { "type": "integer", "minimum": 0 },
+        "removed": { "type": "integer", "minimum": 0 },
+        "lineStart": { "type": "integer", "minimum": 1 },
+        "lineEnd": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "activityEntry": {
+      "type": "object",
+      "required": ["label"],
+      "properties": {
+        "label": { "type": "string" },
+        "kind": {
+          "type": "string",
+          "enum": ["prep", "step", "rule", "tool"],
+          "default": "step"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["done", "skipped", "note", "warn"],
+          "default": "done"
+        },
+        "durationMs": { "type": "integer", "minimum": 0 },
+        "detail": { "type": "string" },
+        "children": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/activityEntry" }
+        },
+        "fileChips": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/fileChip" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "boilerplateCheck": {
+      "type": "object",
+      "required": ["label"],
+      "properties": {
+        "label": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["pass", "warn", "info"],
+          "default": "pass"
+        },
+        "detail": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}
