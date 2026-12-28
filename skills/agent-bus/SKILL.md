@@ -40,6 +40,10 @@ If an operation you need is missing (for example a read-only or plan-mode run fo
 
 The pull request is the self-update. After it merges, the next resolve reads the new profile. Do not record the patched hack only in the chat.
 
+## Bridges & native profiles
+
+Run `agent-bus bridges status --json` to inspect which installed harnesses need a local IPC bridge (`antigravity` sidecar for `agentapi`, optional warm `grok-bot-bridge`) versus native CLI/ACP/MCP doors (`codex`, `hermes`, `claude`, `cursor`, `grok`, `harness`). Use `agent-bus bridges setup` and skill `harness-bridges` to install missing sidecar manifests safely without auto-enabling them.
+
 ## Related
 
 After a quota outage, downtime, or handoff, skill `catchup-takeover` drives other harnesses through a supported door. Do not type into an existing desktop chat or a live state database without a yes.
