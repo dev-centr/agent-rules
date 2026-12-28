@@ -21,7 +21,8 @@ Cross-harness triggers, watcher daemons, quota resumes, and email replies route 
 2. **Use official extension surfaces.** Never scrape internal CSRF tokens or ports from outside a harness's own process tree, and never write a live harness state database without the explicit warning and yes required by skill `agent-bus`.
 3. **Never auto-enable sidecars.** When installing the Antigravity sidecar (`agent-bus bridges setup` or `agent-bus antigravity-bridge install-sidecar`), leave the sidecar disabled and direct the user to enable **Agent Bus Bridge** in Automations (never edit app `config.json`).
 4. **Preserve UI visibility (Option 1 for Antigravity App).** When targeting the Antigravity App UI, keep `new-conversation` / `send-message` on the App-only `ipc` door: auto-launch the App and wait briefly, or queue in `antigravity-queue.json` to drain automatically on next startup—never silently drop App jobs into `agy`'s separate CLI store. Callers that explicitly want headless CLI sessions target `--app agy`.
-5. **Template boundary.** Record machine-specific probe outcomes and enablement status in `$CODE_ROOT/harness.md` or `$CODE_ROOT/machine.md`, never in forkable templates.
+5. **Installed bridges are not dev servers.** Installed harness bridges (such as `agent-bus grok-bot-bridge serve` or the Antigravity sidecar bridge) are real machine services and run as OS background/startup daemons or host-managed sidecars — **never** inside Rundock (which is strictly for development and testing).
+6. **Template boundary.** Record machine-specific probe outcomes and enablement status in `$CODE_ROOT/harness.md` or `$CODE_ROOT/machine.md`, never in forkable templates.
 
 ## Related
 
@@ -29,4 +30,3 @@ Cross-harness triggers, watcher daemons, quota resumes, and email replies route 
 - Skill `agent-bus` — door resolution, profiles, and `removed-features.md`
 - Skill `harness-setup` — probing a new machine or harness
 - Skill `cursor-session-sync` — keeping Cursor CLI auth synced with Cursor desktop
-- Skill `service-manager` — running optional long-lived warm bridges (such as `grok-bot-bridge`)

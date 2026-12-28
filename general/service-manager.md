@@ -15,9 +15,11 @@ Short version:
 
 Cite requirement ids (`SM-n`) in reviews and issues.
 
-## Project servers go through Rundock
+## Dev and test project servers go through Rundock
 
-Every server an agent starts (dev server, app server, mock/helper server, preview, or other listener — including `pnpm dev`, `npm start`, `astro dev`, `vite`, `next`, `wrangler dev`, `workerd`, `node <server/mock script>`, `dub run`, `flutter run`, `cargo run`, `uvicorn`, `gunicorn`, `http.server`, and `bun run`) goes through `rundock` when that command is on `PATH`, and stays detached. Do not run those listeners directly in the agent terminal, and do not spawn unmanaged helper/mock servers alongside a main dev server in the same worktree (e.g. `wrangler dev` + `node scripts/mock-*.mjs` — dock/reuse them cleanly via Rundock).
+Rundock is **only for development and testing** — project dev servers, mock/helper servers, previews, and transient build/test runs. Never run installed, real machine services or daemons (such as `agent-bus`, `pkgpublish`, `hived`, or host-managed sidecars) inside Rundock; those run natively as OS background/startup services or host-managed sidecars.
+
+Every development or test server an agent starts (dev server, app server, mock/helper server, preview, or other project listener — including `pnpm dev`, `npm start`, `astro dev`, `vite`, `next`, `wrangler dev`, `workerd`, `node <server/mock script>`, `dub run`, `flutter run`, `cargo run`, `uvicorn`, `gunicorn`, `http.server`, and `bun run`) goes through `rundock` when that command is on `PATH`, and stays detached. Do not run those listeners directly in the agent terminal, and do not spawn unmanaged helper/mock servers alongside a main dev server in the same worktree (e.g. `wrangler dev` + `node scripts/mock-*.mjs` — dock/reuse them cleanly via Rundock).
 
 ### Check and reuse existing server cards first (mandatory)
 

@@ -17,7 +17,7 @@ description: >-
 
 # Service manager
 
-Every server an agent starts on this machine goes through Rundock and stays detached. Do not run `pnpm dev`, `astro dev`, `vite`, `next`, `npm start`, `wrangler dev`, `workerd`, `node <server/mock script>`, `dub run`, `flutter run`, `cargo run`, `uvicorn`, `gunicorn`, `http.server`, or `bun run` in the agent terminal, and **never spawn a duplicate Rundock server card** when a matching running **or stopped** server card already exists (including helper/mock servers alongside a main dev server in the same worktree — e.g. `wrangler dev` + `node scripts/mock-*.mjs`). A card with `observed: true` was found after a bare start. Stop it and `ensure` again so the card has a log.
+Every **development or test** server an agent starts on this machine goes through Rundock and stays detached. Rundock is strictly for development and testing (never installed, real machine services or daemons such as `agent-bus`, `pkgpublish`, `hived`, or host-managed sidecars). Do not run `pnpm dev`, `astro dev`, `vite`, `next`, `npm start`, `wrangler dev`, `workerd`, `node <server/mock script>`, `dub run`, `flutter run`, `cargo run`, `uvicorn`, `gunicorn`, `http.server`, or `bun run` in the agent terminal, and **never spawn a duplicate Rundock server card** when a matching running **or stopped** server card already exists (including helper/mock servers alongside a main dev server in the same worktree — e.g. `wrangler dev` + `node scripts/mock-*.mjs`). A card with `observed: true` was found after a bare start. Stop it and `ensure` again so the card has a log.
 
 A service that can have more than one process on one machine follows the FreeCLI Service Manager standard. That page is the rule. Do not copy it into the tool's docs. Cite `SM-n`.
 
@@ -148,6 +148,8 @@ One manager holds the set. It starts with the first instance and exits when the 
 The first screen of that command follows skill `new-user-text`, and the words live in `help.kdl` rendered by prohelp (skill `freecli-cli`). The sentence says the instance is in the background, or that this window is showing it. The id and the stop command come next.
 
 ## Do not
+
+Do not run installed, real machine services or daemons (such as `agent-bus`, `pkgpublish`, `hived`, or host sidecars) in Rundock — Rundock is strictly for development and testing.
 
 Do not start a project dev server, app server, or preview with a bare shell when `rundock` is available. Do not spawn a new Rundock server card when a matching running **or stopped** card already exists for that project/worktree. Do not pass a harness/agent name (`agy`, `antigravity-ide`, `cursor`, etc.) as `--name` when calling `rundock ensure`. Do not write `registry.json` by hand (reading it as a fallback when MCP is unavailable is fine). Do not add a second start script beside `rundock`. Do not leave orphaned Rundock cards or live processes behind after deleting or merging a worktree, and do not destroy cards belonging to the main checkout or other active worktrees.
 

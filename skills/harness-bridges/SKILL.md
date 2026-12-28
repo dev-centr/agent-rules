@@ -25,7 +25,7 @@ Only desktop apps with isolated UI stores or cold-gateway overhead need a local 
 3. **Facilitate setup per state:**
    - **`antigravity` → `needs-install`**: run `agent-bus bridges setup` (or `agent-bus antigravity-bridge install-sidecar`). **Never** edit app `config.json` or auto-enable the sidecar. Present `<automation-card sidecar-id="agent-bus-bridge"></automation-card>` on its own line (or direct the user to **Automations → Agent Bus Bridge → Enable**), then verify with `agent-bus antigravity-probe`.
    - **`antigravity` → `needs-enable`**: direct the user to enable **Agent Bus Bridge** in Automations and confirm **Run in background** is on if they want threads delivered with the window closed.
-   - **`grok-bot` → `cold-gateway-only`**: offer to run `agent-bus grok-bot-bridge serve` through the service manager (skill `service-manager`) if low-latency warm IPC is desired; otherwise cold gateway works out of the box.
+   - **`grok-bot` → `cold-gateway-only`**: offer to run `agent-bus grok-bot-bridge serve` as a normal OS background/startup daemon (not Rundock) if low-latency warm IPC is desired; otherwise cold gateway works out of the box.
    - **`grok-bot` → `needs-login`**: ask the user to sign in to the Grok Bot desktop app.
    - **`cursor` → `needs-cli`**: suggest installing the `cursor-agent` CLI (and using skill `cursor-session-sync` if CLI auth lapses).
    - **`codex`, `hermes`, `claude`, `grok`, `harness` → `ready`**: confirm via `agent-bus resolve --app <app> --version <ver> --operation <op>`; no bridge process is needed.
@@ -34,6 +34,7 @@ Only desktop apps with isolated UI stores or cold-gateway overhead need a local 
 
 ## Do not
 
+- Run installed bridges (`agent-bus`) inside Rundock — Rundock is only for development and testing
 - Auto-enable Antigravity sidecars or write app `config.json`
 - Scrape `ANTIGRAVITY_CSRF_TOKEN` or Language Server ports from outside Antigravity's process tree
 - Silently fall back from Antigravity App UI triggers to headless `agy -p` (separate conversation store)
