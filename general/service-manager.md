@@ -41,6 +41,20 @@ rundock ensure [--project P] [--variant V] [--name N] [--branch B | --worktree P
 
 `{port}` in the command is replaced, and the child gets `PORT`. `--as harness:chatId` records the subscriber. `-json` returns `{action, card}` (`spawned`, `reused`, `restarted`, or `thawed`). Use `card.url`, `card.port`, `card.cwd`, `card.command`, and `card.logPath`. A reused card stays up.
 
+### Clean up old runs after deleting or merging a worktree (mandatory)
+
+Whenever an agent deletes a linked worktree (`git worktree remove`), merges a worktree branch and retires that worktree, or moves a worktree (`git worktree move`), it must stop and clean up every Rundock card (`server`, `folder-server`, `gui`, and `cli-run`) tied to that worktree so live processes do not hold directory locks and dead cards do not accumulate:
+
+1. **Discover matching cards (including stopped and archived):** read `<stateDir>/registry.json` directly (read-only; Windows: `%LOCALAPPDATA%\DevCentr\Rundock\registry.json`; Unix: `$XDG_STATE_HOME/rundock/registry.json` or `~/.local/state/rundock/registry.json`) or run `rundock status --all -json`. Match every card whose normalized `cwd` or `worktree.path` equals or is inside the target worktree path (normalize `/` and `\`; compare case-insensitively on Windows).
+2. **Before `git worktree remove <path>` (or `git worktree move <old> <new>`):** stop every live (`running` or `frozen`) matching card first with `rundock stop "<id>"` so child process trees exit cleanly and release file/directory locks.
+3. **After deleting the worktree (including merge + delete):** remove every matching card (active, stopped, or archived) with `rundock destroy "<id>" --yes` so dead cards pointing at a nonexistent directory do not linger in Rundock. In a shell-less MCP host where `destroy` is not exposed on `rundock_control`, call `stop` then `archive` and report the remaining card ids.
+4. **After merging a worktree whose checkout is kept temporarily (not yet deleted):** unsubscribe yourself (`rundock unsubscribe "<id>" --as "<harness>:<chatId>"`) and inspect `subscribers[]`. If another chat is still actively connected (`status == "connected"`), leave the card running for that chat and note it in your hand-off. Otherwise stop any live card (`rundock stop "<id>"`) and archive it (`rundock archive "<id>"`); destroy it (`rundock destroy "<id>" --yes`) once the worktree is retired or deleted.
+5. **After moving a worktree (`git worktree move <old> <new>`):** clean up stale `<old>`-path cards with `rundock destroy "<id>" --yes` (or re-dock under `<new>` with `rundock ensure`).
+6. **Guardrails:**
+   - Match strictly by normalized `cwd` or `worktree.path` inside the target worktree — never match by project name or branch name alone across the main clone (`worktree.linked == false`) or other active worktrees.
+   - Never destroy cards belonging to the main checkout or any active/unmerged worktree. Outside a deleted, merged-and-retired, or moved worktree, `rundock destroy` remains a user-only action.
+   - Never edit `registry.json` by hand; always use the `rundock` CLI (or MCP in shell-less hosts).
+
 ### Meta file
 
 The meta file Rundock reads is `<stateDir>/registry.json`. The engine writes it. Agents leave the file to the engine.

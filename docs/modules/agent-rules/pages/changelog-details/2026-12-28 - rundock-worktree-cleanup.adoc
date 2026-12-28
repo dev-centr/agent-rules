@@ -1,0 +1,12 @@
+= 2026-12-28
+
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Clean up Rundock runs on worktree delete or merge
+
+Agents that started Rundock servers or `rundock run` batteries inside linked git worktrees left live processes holding Windows directory locks and dead cards pointing at deleted worktrees after `git worktree remove` or branch merges.
+
+* `general/service-manager.md` gains a mandatory "Clean up old runs after deleting or merging a worktree" section: match cards (`server`, `folder-server`, `gui`, `cli-run`) strictly by normalized `cwd` or `worktree.path` inside the target worktree (case-insensitive on Windows), read via `<stateDir>/registry.json` or `rundock status --all -json`. Stop live matching cards before `git worktree remove` or `git worktree move`, run `rundock destroy "<id>" --yes` after deleting the worktree (MCP fallback: `stop` then `archive` and report card ids), and when a merged worktree is kept temporarily unsubscribe and check `subscribers[]` before `stop` + `archive`. Never touch main-clone or other-worktree cards, and never edit `registry.json` by hand.
+* Skills `service-manager` (`skills/service-manager/SKILL.md`), `git-worktrees` (`skills/git-worktrees/SKILL.md`), and `silent-test-shells` (`skills/silent-test-shells/SKILL.md`) add the matching step-by-step cleanup checklists, trigger words, move/remove guidance, and anti-patterns.
+* `general/folder-schema.md` (worktrees rule 7), `general/silent-test-shells.md` (transient battery item), `user.md` (Rundock bullet), `AGENTS.md` (Rundock and Git worktrees bullets), and `skills/CATALOG.md` (`service-manager` and `git-worktrees` rows) are updated to match.

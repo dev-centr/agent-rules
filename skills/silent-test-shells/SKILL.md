@@ -28,6 +28,7 @@ Canonical detail: `general/silent-test-shells.md`.
 - [ ] Record the PID of every GUI process you launch. Close it right after the screenshot or check inside `try`/`finally`, so cleanup also runs on failure or timeout, and kill the whole process tree including children (Windows `taskkill /PID <pid> /T /F`; POSIX kill the process group).
 - [ ] Put a timeout on self-tests and screenshot waits so hung or unresponsive windows get killed.
 - [ ] Before ending the run, sweep and kill any remaining processes you started, matched only by recorded PID or by your worktree/`dist`/build path. Never kill instances the user started themselves, and never kill by process name alone.
+- [ ] When deleting or merging a worktree, stop and clean up any `rundock run` cards tied to that worktree path (including stopped or archived ones) using skills `service-manager` and `git-worktrees`.
 
 ## Per-runtime flags (Windows)
 

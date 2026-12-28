@@ -1,15 +1,18 @@
 ---
 name: service-manager
 description: >-
-  Use when starting, checking, or reusing any server, dev server, app server,
-  mock server, preview server, localhost listener, or port; "start the server",
-  "run the dev server", "reuse existing server", "check running servers",
-  "query rundock", "probe rundock", astro dev, pnpm exec astro, pnpm dev,
-  npm start, vite, vinxi, next dev, next start, wrangler dev, workerd,
-  node server, dub run, flutter run, cargo run, uvicorn, gunicorn, http.server,
-  bun run, rundock, rundock ensure, rundock serve, detach the server, do not run
-  the server in the terminal, background server, registry.json, Live Output,
-  -listen, server 1, stop an instance, SM-1.
+  Use when starting, checking, reusing, or cleaning up any server, dev server,
+  app server, mock server, preview server, localhost listener, or port, or after
+  deleting or merging a git worktree; "start the server", "run the dev server",
+  "reuse existing server", "check running servers", "query rundock", "probe
+  rundock", "clean up rundock runs", "delete worktree", "merge worktree",
+  "git worktree remove", "stale rundock cards", "orphaned worktree server",
+  astro dev, pnpm exec astro, pnpm dev, npm start, vite, vinxi, next dev,
+  next start, wrangler dev, workerd, node server, dub run, flutter run,
+  cargo run, uvicorn, gunicorn, http.server, bun run, rundock, rundock ensure,
+  rundock serve, rundock stop, rundock archive, rundock destroy, detach the
+  server, do not run the server in the terminal, background server,
+  registry.json, Live Output, -listen, server 1, stop an instance, SM-1.
 ---
 
 # Service manager
@@ -53,6 +56,36 @@ rundock ensure [--project P] [--variant V] [--name N] [--branch B | --worktree P
 `{port}` in the command is replaced with the card's port, and the child gets `PORT`. Pass `--as harness:chatId` (or set `RUNDOCK_AS`). `-json` prints `{action, card}`. `action` is `spawned`, `reused`, `restarted`, or `thawed`. Read `card.url`, `card.port`, `card.cwd`, `card.command`, and `card.logPath`. A `reused` card is the server to test. Leave it running.
 
 `rundock_ensure` takes the same fields. `cwd` is required. `command` is an argv array, for example `["pnpm", "dev", "--port", "{port}"]`. The HTTP route needs `Content-Type: application/json` and a non-empty `X-Rundock-Client` header.
+
+### Step 2: Clean up old runs after deleting or merging a worktree (mandatory)
+
+Whenever you delete a linked worktree (`git worktree remove`), merge a worktree branch and retire its checkout, or move a worktree (`git worktree move`), clean up all Rundock cards (`server`, `folder-server`, `gui`, and `cli-run`) tied to that worktree path:
+
+1. **Find matching cards (including stopped and archived):** read `<stateDir>/registry.json` (read-only) or run:
+   ```
+   rundock status --all -json
+   ```
+   Match every card whose normalized `cwd` or `worktree.path` equals or is inside the target worktree path (normalize `/` and `\`, and compare case-insensitively on Windows). Never match by project or branch name alone.
+2. **Before `git worktree remove <path>` (or `git worktree move <old> <new>`):** stop every live (`running` or `frozen`) matching card so child process trees release locks:
+   ```
+   rundock stop "<id>"
+   ```
+3. **After deleting the worktree (including merge + delete) or moving off `<old>`:** destroy every matching card pointing at the removed/old path so dead cards do not accumulate:
+   ```
+   rundock destroy "<id>" --yes
+   ```
+   In a shell-less MCP host where `rundock_control` does not expose `destroy`, call `stop` then `archive` and report the remaining card ids.
+4. **After merging a worktree whose checkout is kept temporarily (not yet deleted):** unsubscribe yourself and check `subscribers[]`:
+   ```
+   rundock unsubscribe "<id>" --as <harness>:<chatId>
+   ```
+   If another chat is still actively connected (`status == "connected"`), leave the card running and note it. Otherwise stop any live card and archive it:
+   ```
+   rundock stop "<id>"
+   rundock archive "<id>"
+   ```
+   Destroy the cards (`rundock destroy "<id>" --yes`) once the worktree is retired/deleted.
+5. **Never touch main-clone or other-worktree cards.** Outside a deleted, merged-and-retired, or moved worktree, `rundock destroy` remains a user-only action. Never edit `registry.json` by hand.
 
 ### Meta file: `<stateDir>/registry.json`
 
@@ -116,6 +149,6 @@ The first screen of that command follows skill `new-user-text`, and the words li
 
 ## Do not
 
-Do not start a project dev server, app server, or preview with a bare shell when `rundock` is available. Do not spawn a new Rundock server card when a matching running **or stopped** card already exists for that project/worktree. Do not pass a harness/agent name (`agy`, `antigravity-ide`, `cursor`, etc.) as `--name` when calling `rundock ensure`. Do not write `registry.json` by hand (reading it as a fallback when MCP is unavailable is fine). Do not add a second start script beside `rundock`.
+Do not start a project dev server, app server, or preview with a bare shell when `rundock` is available. Do not spawn a new Rundock server card when a matching running **or stopped** card already exists for that project/worktree. Do not pass a harness/agent name (`agy`, `antigravity-ide`, `cursor`, etc.) as `--name` when calling `rundock ensure`. Do not write `registry.json` by hand (reading it as a fallback when MCP is unavailable is fine). Do not add a second start script beside `rundock`. Do not leave orphaned Rundock cards or live processes behind after deleting or merging a worktree, and do not destroy cards belonging to the main checkout or other active worktrees.
 
 Do not make the process id the way a person stops an instance. Do not leave a detached instance's output only in a terminal that has already returned. Do not invent a second id scheme beside `1` and `server 1`. Do not keep the manager running after the last instance is gone.

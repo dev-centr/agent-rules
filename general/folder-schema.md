@@ -67,6 +67,7 @@ Examples:
    - `$CODE_ROOT/worktrees/...`
 5. **Naming:** `<repo>-<purpose-slug>` — kebab-case purpose slug after the repo name.
 6. Branches often `agent/<purpose>`; **path policy is the main thing** (branch naming is secondary).
+7. **Clean up Rundock runs on remove/merge:** before `git worktree remove`, stop any live Rundock cards whose `cwd` or `worktree.path` is inside that worktree; after deleting or merging a worktree, destroy dead-worktree cards (`rundock destroy "<id>" --yes`) or stop + archive merged-worktree runs (skipping cards with another connected subscriber; never touching main-clone or other-worktree cards). Detail: `general/service-manager.md`, skills `git-worktrees` and `service-manager`.
 
 | Kind | Path |
 | --- | --- |

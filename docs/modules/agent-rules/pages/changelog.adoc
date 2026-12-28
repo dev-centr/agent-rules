@@ -3,8 +3,8 @@
 :page-audience: Maintainers and readers tracking functional history of this component
 :page-usage-context: Timeline index on the docs hub; detail pages under `changelog-details/` inherit this audience unless scoped narrower
 :page-orig-author: Ryan Johnson
-:page-last-author: name=Ryan Johnson; harness=grok-bot; model=unknown
-:page-last-edited: 2026-12-25
+:page-last-author: name=Ryan Johnson; harness=antigravity; model=gemini-4-neon
+:page-last-edited: 2026-12-28
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -19,6 +19,14 @@ Latest contributor:: {page-last-author}
 Last updated:: {page-last-edited}
 ****
 endif::[]
+
+== 2026-12-28
+
+=== Clean up Rundock runs after deleting or merging a worktree
+
+* Added a mandatory worktree cleanup rule to `general/service-manager.md` and matching procedures and trigger words in skills `service-manager`, `git-worktrees`, and `silent-test-shells`: before `git worktree remove` (or `move`), stop live Rundock cards whose normalized `cwd` or `worktree.path` is inside that worktree; after deleting the worktree (including merge + delete), run `rundock destroy "<id>" --yes` on matching cards (MCP fallback: `stop` then `archive` and report card ids); after merging a worktree kept temporarily, unsubscribe and check `subscribers[]` before `stop` + `archive`. Main-clone and other-worktree cards are never touched.
+* Wired pointers in `general/folder-schema.md`, `general/silent-test-shells.md`, `user.md`, `AGENTS.md`, and `skills/CATALOG.md`.
+* Detail: xref:changelog-details/2026-12-28 - rundock-worktree-cleanup.adoc[Clean up Rundock runs on worktree delete or merge].
 
 == 2026-12-25
 
