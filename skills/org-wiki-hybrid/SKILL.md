@@ -50,6 +50,16 @@ Register orgs as tenants on the hosted wiki (`POST /api/v1/tenants`, migration `
 
 Point each tenant's `design_system_url` at the org's machine-readable spec (`https://<domain>/.well-known/design-system.kdl`) and refresh via `POST /api/v1/tenants/:slug/design-system/refresh`. The service compiles and caches `--hybrid-*` / `--cs-*` custom properties and injects `<style data-tenant-design-system>` into SSR HTML.
 
+## Shared catalog & declarative customization
+
+* **Shared read-only catalog contract:** PackageHub (`packagehub.dev`) and Antora Extensions Registry (`registry.antora-supplemental.org`) keep specialized storefronts rather than merging into an extensible-schema meta-UI. Both expose read-only `GET /api/catalog/v1/snapshot` (`ETag`, `If-None-Match` -> `304`, CORS `*`, opaque namespaced `facets`) — zero OAuth app registration required for public browsing.
+* **Wiki consumer:** `antora-wiki` reads `WIKI_CATALOG_URL` (default `https://registry.antora-supplemental.org/api/catalog/v1/snapshot?target=wiki`) via `GET /api/v1/catalog/extensions`.
+* **Three-tier escape hatch (hosted vs. code hacking):**
+  1. **Declarative hosted artifacts only** (`design-system`, `paint`, `wiki-template-pack`) installed via `POST /api/v1/tenants/:slug/extensions/install`. Executable plugin kinds (`antora-extension`, `server-plugin`, `script`) are explicitly rejected on the shared Worker.
+  2. **External automation** via REST API, WebMCP, webhooks, or an org-owned edge Worker at `<domain>/wiki/*`.
+  3. **Lossless self-hosted eject** from the atomic Git backup (`pages/`, `templates/`, `meta/`) onto Cloudflare Workers or Node 24 when teams need custom server code.
+* **Chrome separation:** public readers on custom domains see zero host-service chrome; any future admin rail lives in an isolated Shadow DOM Context Edge visible only to authenticated tenant admins.
+
 ## Related
 
 * **`antora-org-site`** — Antora 3 hub layout, depth-1 origins, and `@antora-supplemental/design-system`
