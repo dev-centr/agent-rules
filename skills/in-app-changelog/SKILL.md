@@ -37,6 +37,7 @@ Every end-user application (desktop GUI, mobile app, signed-in web app; adapted 
    - **Fresh install:** when `lastSeenChangelogVersion` is unset, initialize it to the current version silently so onboarding is never interrupted.
    - **Upgrade:** when the running version is newer than `lastSeenChangelogVersion` and auto-show is enabled, display **What's new** once on launch and update `lastSeenChangelogVersion` (on view or dismiss).
    - **Never lose access:** closing or dismissing only closes that prompt; the full changelog remains accessible anytime in Settings (or the app's revisitable surface).
+   - **Standalone popup dialogs:** include an **`Open in Settings`** button/link that closes the popup and jumps to **Settings -> What's new**, **inherit the parent app's active theme** (mode, preset, and chroma tint) automatically via DUI's active-theme registry (or accept an explicit `ThemeTokens` override), and enable **mouse middle-click autoscroll** (`middleClickScroll(true)` plus `WM_MBUTTONDOWN`/`WM_MBUTTONUP` forwarding and frame-pacer ticking on standalone window hosts).
 4. **Wire contextual setting deep links:**
    - Every `Open this setting` button navigates directly to the exact Settings section and scrolls/focuses the control discussed in that card.
    - Omit the button completely on cards with no dedicated setting (fixed shortcuts, always-on visual polish). Never render disabled, dead, or generic Settings-root buttons.
@@ -47,3 +48,4 @@ Every end-user application (desktop GUI, mobile app, signed-in web app; adapted 
    - Confirm every `settingTarget` ID resolves to a real control in the app.
    - Confirm the footer release notes URL matches the release host and version.
    - Confirm fresh-install suppression, upgrade one-shot trigger, revisitability after dismissal, and light/dark readability.
+   - For standalone popups, verify **Open in Settings**, parent theme/tint inheritance, and mouse middle-click autoscroll.

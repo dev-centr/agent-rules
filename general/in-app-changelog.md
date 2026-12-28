@@ -7,6 +7,10 @@ Canonical skill: `in-app-changelog` (with element-by-element authoring prompts i
 ## Placement: baseline suggestion and creative freedom
 
 - **Baseline suggestion:** Mount a dedicated **What's new** section or tab inside **Settings** (adjacent to **Updates & Diagnostics** on GUI apps, and optionally reachable from **Help -> What's new** or **About**). Open it **automatically once on the next launch after updating** to a newer version, persisting `lastSeenChangelogVersion` so it does not repeat on every launch, and offer a user toggle (for example, *Show What's new after an update*) to disable automatic pop-open while keeping the Settings page permanently revisitable.
+- **Standalone popup requirements:** When presenting What's new in a standalone popup or decoupled window:
+  - Include an **Open in Settings** button or link that closes the popup and navigates directly to the app's **Settings -> What's new** page.
+  - Inherit the parent app's active theme (light/dark mode, preset, and chroma tint) automatically via the toolkit's active-theme introspection/registry, while still accepting an explicit theme-token override when needed.
+  - Support **mouse middle-click autoscroll** (enabling `middleClickScroll` on the scrollable body and forwarding `WM_MBUTTONDOWN`/`WM_MBUTTONUP` plus frame-pacer ticks on Win32 popup hosts).
 - **Skip fresh installs:** When `lastSeenChangelogVersion` is unset on a brand-new install, record the current version silently so What's new does not interrupt first-run onboarding.
 - **Creative freedom:** Teams and agents are free to implement nicer, richer, app-native presentations (for example, interactive previews, illustrated feature cards, slide-over sheets, or a release-history selector) as long as the surface stays **revisitable**, **scannable**, **plain-spoken**, keeps real setting deep links where relevant, and links to the full release notes.
 - **Browse past releases:** Where practical, let users view earlier versions in addition to the current one.
