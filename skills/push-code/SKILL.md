@@ -130,3 +130,4 @@ If everything is already committed and only push was requested: run step 1 surve
 - Single commit, no push → `git-commit`
 - Push then open PR → this skill, then `draft-pr`
 - Permission probe before push → `github-repo-access`
+- Monitor CI after push → `github-ci-monitoring`

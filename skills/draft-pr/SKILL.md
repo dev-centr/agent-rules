@@ -102,3 +102,7 @@ Never update git config. Return the PR URL when done. If `gh` created a draft an
 ## Record in ISSUES_REPO
 
 When `ISSUES_REPO` is set, archive the PR body under `submissions/{short-name}/` (skill **`issues-repo-record`**) — same push-always rules as issues. Prefer **`gh pr create --attach`** (gh ≥ 2.99) for screenshots/video; still copy media into `images/` as consumer backup. Use push-before-embed `raw.githubusercontent.com` URLs only as fallback. Record `{org}-{repo}-{pr-number}.md` after `gh pr create` succeeds, or `status: pending` / `status: blocked` when submit did not complete.
+
+## Monitor CI and reviews
+
+After creating or updating a PR on `github.com`, use skill **`github-ci-monitoring`** (`gh event listen` on GitHub Event Streams with `--timeout`, an initial check read, and nudge re-reads) instead of polling with `gh pr checks --watch`.
