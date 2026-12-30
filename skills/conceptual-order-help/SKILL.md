@@ -1,10 +1,8 @@
 ---
 name: conceptual-order-help
 description: >-
-  Use when writing a help manual, user guide, CLI help, --help, help.kdl, man
-  page, local help docs, docs page ordering, tutorial structure, conceptual
-  order, simple concepts first, help topic order, reference manual, command
-  help ordering, or rewriting help in dependency order.
+  Use when writing or reordering CLI help, --help, help.kdl, man pages, user
+  guides, or reference manuals in dependency (simple-first) order.
 ---
 
 # Conceptual order in help manuals

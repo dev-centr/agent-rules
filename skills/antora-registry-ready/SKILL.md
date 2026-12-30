@@ -1,16 +1,9 @@
 ---
 name: antora-registry-ready
 description: >-
-  Use when creating, scaffolding, releasing, renaming, or editing an Antora
-  extension, Antora UI theme, UI bundle, paint, body-kit, color scheme pack,
-  compose pack, or asciidoctor extension for Antora; antora-supplemental repo;
-  registry.antora-supplemental.org; antora extensions registry; "add to the
-  registry", "show up in the registry", "registry listing", "registry card",
-  "registry detail page", antoraRegistry block, package.json antoraRegistry,
-  @color-schemes, colorSchemes, scheme swatches, preview.png, registry/previews,
-  GitHub topics antora-extension / antora-theme / antora-light-theme /
-  antora-dark-theme / antora-paint, engines.antora, +antora.N tag, Antora 3 vs
-  Antora 4 / antora-solid compatibility, catalog-sync, "why isn't my theme listed".
+  Use when shipping Antora extensions, themes, paints, or compose packs for
+  registry.antora-supplemental.org: antoraRegistry block, @color-schemes,
+  preview.png, +antora.N, catalog-sync.
 ---
 
 # Antora registry readiness

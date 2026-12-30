@@ -1,10 +1,9 @@
 ---
 name: long-session-engines
 description: >-
-  Use when a desktop app or agent session stays open a long time, UI uptime,
-  thin host, UI engine, session engine, nested engines, child engine crash,
-  crash reboot loop, hot swap a UI library, window stays up, long-running
-  agent desktop, decouple a crashing sub-engine from its parent.
+  Use when keeping long-running desktop/agent sessions up via thin host +
+  decoupled UI/session engines, hot-swapping UI libs, or isolating crash
+  reboot loops.
 ---
 
 # Long-session engines

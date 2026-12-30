@@ -1,9 +1,9 @@
 ---
 name: hive-watch
 description: >-
-  Use when hive-watch, hive remotes, remote fetch schedule, hive-watch.status.json,
-  HIVE_REMOTES_LAST_CHECKED, machine.md remote stamp, daily git fetch CODE_ROOT,
-  avoid fetch every chat, hived daemon, hive watch tray HUD, or installing hive-watch.
+  Use when checking hive remotes, hive-watch.status.json,
+  HIVE_REMOTES_LAST_CHECKED, hived daemon, or tray HUD instead of blanket git
+  fetch.
 ---
 
 # Hive-watch (daemon + tray)

@@ -1,19 +1,9 @@
 ---
 name: antora-org-site
 description: >-
-  Use when creating, wiring, or publishing an Antora site, docs site, or
-  docs hub; antora theme; antora-playbook.yml; playbook; GitHub Pages for
-  docs; one Antora site per org; Lunr; antora-search-chat; docs.devcentr.org;
-  Valentus; Valentus theme; facto-stack; Facto; antora-facto; compose pack; KaTeX;
-  stem latexmath; alias-component-to-latest; Kroki; Mermaid; PlantUML;
-  docs audience; visitor POV; naive reader docs; antora-extension-consumers;
-  demo-data, demo-pages, antora-demo samples, content.sources fixtures,
-  extension demo playbook, docs/fixtures, facto-stack demo, supplemental demo
-  content, demo data catalog, all documentation in docs folder, docs/ layout,
-  start_path layout, modules at repo root, tools-docs, platforms-docs.
-  Skip when antora-solidstart, antora-next (deprecated alias), antora rewrite,
-  SolidStart docs shell, content manifest, asciidoctor-d engine, or runtime docs
-  platform — load skill antora-solidstart instead.
+  Use when building an Antora 3 docs site or hub: antora-playbook.yml,
+  Valentus, facto-stack, antora-search-chat, KaTeX, Kroki, docs/fixtures,
+  start_path. Skip for antora-solidstart.
 ---
 
 # Antora org site

@@ -1,11 +1,8 @@
 ---
 name: github-community-discussions
 description: >-
-  Use when GitHub Community discussions, orgs/community, community/community,
-  DISCUSSION_TEMPLATE, source:ui, Product Feedback on Community, community
-  feature request, github-actions closed discussion, gh discussion create
-  community, createDiscussion GraphQL community, paste pack for community
-  discussion, repositories.yml discussion template, category discussion form.
+  Use when posting or templating GitHub Community discussions (orgs/community,
+  DISCUSSION_TEMPLATE, createDiscussion GraphQL, repositories.yml, source:ui).
 ---
 
 # GitHub Community discussions

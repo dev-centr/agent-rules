@@ -1,12 +1,9 @@
 ---
 name: org-mail-addresses
 description: >-
-  Use when setting up org email, support@, postmaster@, abuse@,
-  mailer-daemon, bounces@, Feedback Loop (FBL), fbl@, default addresses on a domain, hard whitelist,
-  do not mark mailer-daemon as spam, do not un-whitelist, spam complaint,
-  feedback loop, Abuse Reporting Format, RFC 5965, Postmaster Tools,
-  Email Routing, catch-all, bootstrap domain email, spoof, backscatter, or operator mail
-  on an owned apex.
+  Use when setting up org email aliases (support@, postmaster@, abuse@,
+  mailer-daemon, bounces@, fbl@), RFC 5965 FBL, hard whitelist, Email Routing,
+  or catch-all.
 ---
 
 # Operator mail addresses

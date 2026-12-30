@@ -1,12 +1,9 @@
 ---
 name: model-style-profiles
 description: >-
-  Use when a model style, prose layer, style mode, model profile,
-  model-style-profiles.kdl, Gemini 4 Neon prohibition, Grok summary voice,
-  replace host writing-style guidelines, stock Cursor prose, spawn a subagent
-  on a model, cursor-agent --model, agent -p, drive the Cursor CLI, or a
-  harness spawn should carry a per-model writing style, or agent-bus submit
-  --model / --style / style-brief.
+  Use when applying per-model prose styles: model-style-profiles.kdl, Gemini 4
+  Neon prohibition, Grok voice, cursor-agent --model, or agent-bus
+  style-brief.
 ---
 
 # Model style profiles

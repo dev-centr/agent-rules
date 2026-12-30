@@ -1,13 +1,9 @@
 ---
 name: package-formats
 description: >-
-  Use when choosing installer or package formats, "which package managers",
-  "should we ship a snap", Snap, Flatpak, AppImage, MSI, MSIX, winget, .pkg,
-  .dmg, Homebrew tap, brew formula, .deb, .rpm, nfpm, AUR, PKGBUILD, -bin
-  package, Nix flake, nix run, container image, systemd unit, packaging a CLI,
-  GUI app, library, service, daemon, SDK, or toolchain for release,
-  "release in standard package formats", add install dir to PATH, CLI
-  registration, or canonical shim directory.
+  Use when choosing installer/package formats (Snap, Flatpak, AppImage,
+  MSI/MSIX, WinGet, Homebrew, .deb/.rpm/nfpm, AUR, Nix, container, systemd) or
+  CLI shim registration.
 ---
 
 # Package formats by software type

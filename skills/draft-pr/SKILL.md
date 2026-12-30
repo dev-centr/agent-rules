@@ -1,9 +1,8 @@
 ---
 name: draft-pr
 description: >-
-  Use when opening or drafting a pull request, creating a PR, gh pr create,
-  writing a PR title or summary, adding PR screenshots, or when
-  github-repo-access routes branch_pr or fork_pr instead of direct push.
+  Use when creating or updating pull requests (gh pr create), PR
+  titles/summaries/screenshots, or branch_pr / fork_pr routing.
 ---
 
 # Draft a pull request

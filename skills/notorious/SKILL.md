@@ -1,9 +1,8 @@
 ---
 name: notorious
 description: >-
-  Use when creating, reading, searching, updating, pinning, organizing, or
-  deleting local notes, scratchpads, sticky notes, or interactive checklists in
-  Notorious via CLI (`notorious`, `note`, `noto`).
+  Use when managing local notes, scratchpads, sticky notes, or checklists via
+  Notorious CLI (`notorious`, `note`, `noto`).
 ---
 
 # Notorious CLI

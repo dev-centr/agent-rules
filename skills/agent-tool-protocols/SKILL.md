@@ -1,11 +1,9 @@
 ---
 name: agent-tool-protocols
 description: >-
-  Use when asked to build an MCP server, add an MCP server, remove or replace
-  MCP, reduce MCP token bloat, evaluate MCP vs CLI and Agent Skills, UTCP,
-  Code Mode, Programmatic Tool Calling, Streamable HTTP MCP, Stateless MCP
-  2026-07-28, make an app agent-drivable, Gemini chat remote MCP, Custom apps,
-  harness-mcp, or decide which integration protocol an agent tool should use.
+  Use when building, removing, or choosing agent integrations: MCP vs CLI +
+  skills, UTCP, Code Mode, Stateless Streamable HTTP MCP (2026-07-28),
+  harness-mcp, or MCP token bloat.
 ---
 
 # Agent tool protocols (Beyond MCP)

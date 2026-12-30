@@ -1,10 +1,8 @@
 ---
 name: env-names-registry
 description: >-
-  Use when adding env vars, process.env, .env.example,
-  environment-variables.adoc, docs/ENV-VARIABLES.md, ENV.md, a new
-  integration, Vercel or Netlify env, or deploy environment setup; names
-  only - never store secret values.
+  Use when adding env vars, process.env, .env.example, docs/ENV-VARIABLES.md,
+  ENV.md, or Vercel/Netlify deploy env setup (names only).
 ---
 
 # Environment variable registry (names only)

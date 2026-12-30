@@ -1,12 +1,9 @@
 ---
 name: deprecation-db
 description: >-
-  Use when deprecation database, deprec db, catalogs/deprecations, retired,
-  disabled, broken, or deprecated CI runners per platform, GitHub Actions
-  runners, macos-13, macos-14, macos-15-intel retirement, runner brownout,
-  press release cache, official changelog link for a retired label, remove
-  deprecated runners from CI, or when CI jobs never start / cancel with zero
-  steps on a matrix OS.
+  Use when checking retired/deprecated CI runners, catalogs/deprecations,
+  macos-13/14/15-intel brownouts, or CI jobs stalled with zero steps on a
+  matrix OS.
 ---
 
 # Deprecation database

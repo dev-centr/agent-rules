@@ -1,11 +1,9 @@
 ---
 name: windows-path-safety
 description: >-
-  Use at the start of every Windows session or conversation before relying on
-  CLI probes, or when Windows PATH truncation, User PATH dropped, 2047
-  character limit, Explorer PATH bug, WINDOWS_PATH_TRUNCATION, Get-Command
-  fails on an installed tool, CLI reported missing on Windows, harness process
-  launch PATH repair, or Registry Machine+User PATH check occurs.
+  Use at Windows session start or on PATH truncation: 2047-char limit,
+  Explorer PATH bug, WINDOWS_PATH_TRUNCATION, missing installed CLI, or
+  Registry Machine+User PATH diff.
 ---
 
 # Windows PATH truncation safety check

@@ -1,11 +1,9 @@
 ---
 name: always-push-repos
 description: >-
-  Use when end-of-run close-out, local-first vs always-push, .agent-push-policy.json5,
-  always-push-repos.json5, agent-rules must stay in sync across machines, register
-  always-push repos, push policy marker, inspect a repo named agent-rules,
-  session start dirty or ahead agent-rules checkout, or bootstrap the
-  machine-local always-push catalog.
+  Use on end-of-run close-out or session start for always-push repos,
+  .agent-push-policy.json5, always-push-repos.json5, or dirty/ahead
+  agent-rules checkouts.
 ---
 
 # Always-push repos

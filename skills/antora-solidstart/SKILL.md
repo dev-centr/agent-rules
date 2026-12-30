@@ -1,14 +1,9 @@
 ---
 name: antora-solidstart
 description: >-
-  Use when antora-solidstart, antora-next (deprecated alias), antora rewrite,
-  rewrite antora, SolidStart docs shell, SolidStart docs platform, content
-  manifest, headless antora, asciidoctor-d engine, asciidoctor-d convert,
-  parallel semver extension line, runtime docs platform, not Antora 3, pattern C
-  split artifact, Node orchestrator IPC CLI, upstream contribution not fork;
-  when the user wants a unified SolidStart site instead of separate static
-  Antora output; when planning hot reload compiler or Dlang AsciiDoc engine for
-  docs. Repo https://github.com/antora-supplemental/antora-solidstart
+  Use when working on antora-solidstart (ex antora-next), SolidStart docs
+  shell, content manifest, asciidoctor-d engine, or pattern C runtime docs
+  platform (not Antora 3).
 ---
 
 # Antora SolidStart (experimental)

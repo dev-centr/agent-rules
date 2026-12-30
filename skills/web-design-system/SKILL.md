@@ -1,13 +1,9 @@
 ---
 name: web-design-system
 description: >-
-  Use when designing or redesigning a website or marketing pages from scratch,
-  generating a design system before marketing pages, choosing a design-system
-  complexity level (`minimal`, `editorial`, `expressive`, `system`), generating
-  color or gradient inspiration swatches, codifying CSS design tokens with
-  `DESIGN.md` or `/.well-known/design-system.kdl`, `src/styles/design-system.css`,
-  preventing cross-page visual drift across prompts or agents, or promoting and
-  evolving an existing website's palette and token roles.
+  Use when bootstrapping/evolving a web design system: complexity tier
+  (minimal/editorial/expressive/system), color/gradient swatches, CSS tokens,
+  DESIGN.md, or design-system.kdl.
 ---
 
 # Web design system

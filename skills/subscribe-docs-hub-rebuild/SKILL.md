@@ -1,12 +1,9 @@
 ---
 name: subscribe-docs-hub-rebuild
 description: >-
-  Use when wiring a new Antora docs hub or playbook that depends on
-  antora-supplemental extensions, themes, compose packs, or remote content
-  sources; subscribe docs hub to repository_dispatch; docs-source-updated;
-  extension-updated; notify-docs-hub.yml; notify-docs-hub-extension.yml;
-  DOCS_DISPATCH_TOKEN; DOCS_DISPATCH_TOKEN missing or unset; dependency released so rebuild and redeploy consumers; rolling release moved, redeploy hubs; facto-stack or Valentus release signals hubs; frozen lockfile keeps old facto-stack sha; pnpm update facto-stack lockfile-only; docs-hub-extension-dispatch.yml; notify-hubs job; deploy.yml listener; hub rebuild poke; site-rebuild v1;
-  antora-github-deploy-template; scaffold hub CI without update-consumers fan-out.
+  Use when wiring Antora docs hub rebuild dispatches: docs-source-updated,
+  extension-updated, notify-docs-hub*.yml, DOCS_DISPATCH_TOKEN, site-rebuild
+  v1, or frozen lockfiles.
 ---
 
 # Subscribe docs hub rebuild signals (v1)

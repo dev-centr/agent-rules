@@ -1,12 +1,9 @@
 ---
 name: link-registry
 description: >-
-  Use when an external URL repeats across AsciiDoc or Antora pages, link registry,
-  named links, {url-...} attributes, url- attribute, links:check, links:fix,
-  link-registry check, literal URL rejected in CI, registered link error,
-  link-registry-changes.adoc, linkRegistry pack key, outbound link index,
-  _/link-registry/index.json, which pages use this link, docs CI gate job,
-  sparse-checkout links job, needs: links, seeding a registry for a docs repo.
+  Use when external URLs repeat across Antora/AsciiDoc pages: `{url-...}`
+  attributes, links:check/fix, link-registry-changes.adoc, linkRegistry, or
+  _/link-registry/index.json.
 ---
 
 # Link registry

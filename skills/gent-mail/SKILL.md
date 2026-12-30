@@ -1,11 +1,9 @@
 ---
 name: gent-mail
 description: >-
-  Use when a chat has a follow-up for the next day, emailing the user about
-  pending questions, clearing or deleting invalidated follow-up emails,
-  gent-mail, agent mail, HTML report, --report-md, shadcn/ui report,
-  per-harness email address, deliver-email, agent-bus email envelope,
-  Cloudflare Email Routing harness rules, or Gent Mail DNS setup wizard.
+  Use for next-day chat follow-up emails, gent-mail, --report-md HTML reports,
+  invalidated follow-up cleanup, per-harness email routing, or Gent Mail DNS
+  wizard.
 ---
 
 # Gent Mail

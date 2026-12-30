@@ -1,12 +1,9 @@
 ---
 name: catchup-takeover
 description: >-
-  Use when catching up after a quota reset, quota outage, downtime, user
-  absence, or a harness takeover; "pick every bot up", "catchup protocol",
-  resume interrupted agents, take over Cursor chats, drive another harness,
-  ACP, mid-task threads, outstanding desktop work, note-app ideas, Notepad
-  autosave, sibling agents, handoff after sleep, or after a failed routine
-  during a quota window.
+  Use when catching up after quota outage, downtime, or sleep; resuming
+  interrupted agents, Cursor chat takeover, ACP, Notepad autosave, or handoff
+  protocol.
 ---
 
 # Catchup and takeover

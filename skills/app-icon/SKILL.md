@@ -1,13 +1,9 @@
 ---
 name: app-icon
 description: >-
-  Use when an agent creates, scaffolds or initializes a new app: "new app",
-  "scaffold app", "create an app", "new GUI", "new CLI", "new tray app",
-  "new installer", "installer", MSI, MSIX, Inno Setup, NSIS, WiX; app icon, exe
-  icon, .ico, .icns, .rc, .res, resource file, taskbar icon, window icon,
-  title-bar icon, Start-menu shortcut icon, favicon, web manifest icons,
-  "no icon", "missing icon", "generic icon", "default icon", "add an icon";
-  before calling a new app done, tagging or releasing it.
+  Use when scaffolding or shipping any new app, exe, or installer needing
+  icons: .ico, .icns, .rc, taskbar/window/shortcut icon, favicon, or missing
+  icon check.
 ---
 
 # App icon

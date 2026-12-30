@@ -1,11 +1,9 @@
 ---
 name: harness-setup
 description: >-
-  Use when setting up agent rules on a new machine or harness, probing harness
-  capabilities, populating harness.md, harness-neutral setup, discovering
-  SKILLS_DISCOVERY_ROOT, LOCAL_RULES_DIR, ALWAYS_ON_RULES, first-time
-  agent-rules install, polyglot harness, Cursor Claude Hermes T3code,
-  template vs machine boundary, or before editing templates with machine paths.
+  Use when bootstrapping agent rules on a new machine/harness, probing
+  SKILLS_DISCOVERY_ROOT / LOCAL_RULES_DIR / ALWAYS_ON_RULES, or populating
+  harness.md.
 ---
 
 # Harness setup

@@ -1,10 +1,9 @@
 ---
 name: font-project-lock
 description: >-
-  Use when pinning project fonts, .devcentr/fonts.kdl, font lockfile, Fontsource
-  npm install, paid vs OSS font choice, retail typeface license, applying
-  typography to Vite Flutter Antora Visual App Editor, Scriptbook font install,
-  or wiring foundry Fontsource Type Network checkout.
+  Use when pinning fonts in .devcentr/fonts.kdl, Fontsource npm installs,
+  retail typeface licensing, or wiring typography into Vite, Flutter, Antora,
+  or Scriptbook.
 ---
 
 # Project font lock

@@ -1,18 +1,9 @@
 ---
 name: service-manager
 description: >-
-  Use when starting, checking, reusing, or cleaning up any server, dev server,
-  app server, mock server, preview server, localhost listener, or port, or after
-  deleting or merging a git worktree; "start the server", "run the dev server",
-  "reuse existing server", "check running servers", "query rundock", "probe
-  rundock", "clean up rundock runs", "delete worktree", "merge worktree",
-  "git worktree remove", "stale rundock cards", "orphaned worktree server",
-  astro dev, pnpm exec astro, pnpm dev, npm start, vite, vinxi, next dev,
-  next start, wrangler dev, workerd, node server, dub run, flutter run,
-  cargo run, uvicorn, gunicorn, http.server, bun run, rundock, rundock ensure,
-  rundock serve, rundock stop, rundock archive, rundock destroy, detach the
-  server, do not run the server in the terminal, background server,
-  registry.json, Live Output, -listen, server 1, stop an instance, SM-1.
+  Use for dev/test/mock/preview servers, localhost ports, rundock
+  (ensure/stop/archive/destroy), registry.json, SM-1, or post-worktree server
+  cleanup.
 ---
 
 # Service manager

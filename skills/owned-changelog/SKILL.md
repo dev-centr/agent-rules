@@ -1,13 +1,9 @@
 ---
 name: owned-changelog
 description: >-
-  Use when adding a changelog, writing changelog-details, backfilling a
-  changelog from git, wiring a changelog into docs, or recording a functional
-  change in an owned project; save this report, save the prompt, saved prompt,
-  generated report, historical context, migration notes, setup notes, analysis
-  doc, audit write-up, where do reports go, history folder, changelog-details/history,
-  changelog-details history folder, History and reports, stray root files, loose files in repo
-  root, root CHANGELOG stub.
+  Use when recording functional changes in changelog-details/, backfilling
+  changelogs, or archiving reports/prompts/migration notes under
+  changelog-details/history/.
 ---
 
 # Owned-project changelog

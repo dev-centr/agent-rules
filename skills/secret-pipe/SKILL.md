@@ -1,15 +1,9 @@
 ---
 name: secret-pipe
 description: >-
-  Use when an agent must create, mint, roll, rotate, copy, or move an API
-  token, key, password, or secret between a vault (Bitwarden, bw), a provider
-  API (Cloudflare tokens), and a destination (gh secret set, GitHub Actions
-  secrets, organization-level Actions secrets, Vercel, Netlify env); "set the
-  secret", "add a repo secret", "init org secrets", "org secret",
-  "organization-level Actions secret", DUB_REGISTRY_USER,
-  DUB_REGISTRY_PASSWORD, "rotate the token", "store it in Bitwarden"; when a
-  secret value must not appear in chat, terminal output, logs, or files; when
-  the harness has no built-in secrets manager.
+  Use when creating, rotating, or piping secrets/tokens between Bitwarden
+  (bw), provider APIs, gh secret set, Vercel/Netlify env, or DUB_REGISTRY_*
+  without exposing values.
 ---
 
 # Secret pipe: move secrets without seeing them

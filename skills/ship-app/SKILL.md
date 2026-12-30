@@ -1,12 +1,9 @@
 ---
 name: ship-app
 description: >-
-  Use when scaffolding (new app, scaffold app), building, shipping, packaging, or maintaining an
-  application, GUI, CLI, TUI, library, game client, or service; login,
-  password reset, forgot password; Software
-  Product Essentials; About dialog; Help; debug dump; auto-update; installer;
-  MSI; MSIX; winget; add to PATH; CLI registration; canonical shim; CI release
-  pipeline; calling 1.0 done.
+  Use when scaffolding, building, packaging, or releasing an
+  app/CLI/TUI/library/service (Software Product Essentials, About/Help,
+  auto-update, login reset, installer, shim, CI).
 ---
 
 # Ship an application

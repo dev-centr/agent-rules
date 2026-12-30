@@ -1,14 +1,9 @@
 ---
 name: publish-to-dub
 description: >-
-  Use when the user says "publish to dub", "publish to dlang", "publish
-  dlang", register a D package, DUB categories, code.dlang.org categories,
-  dubx categories, dub-publish, README.md for code.dlang.org, DUB readme,
-  or asks to publish to the DUB registry.
-  Also when setting GitHub Actions DUB credentials, DUB_REGISTRY_USER,
-  DUB_REGISTRY_PASSWORD, init org secrets, organization-level Actions
-  secrets for DUB publishing, or gh secret set --org for those names.
-  Official dub has no publish command.
+  Use when publishing D packages to code.dlang.org (dub-publish, dubx
+  categories, DUB readme) or setting DUB_REGISTRY_USER / DUB_REGISTRY_PASSWORD
+  org secrets.
 ---
 # Publish to DUB (code.dlang.org)
 

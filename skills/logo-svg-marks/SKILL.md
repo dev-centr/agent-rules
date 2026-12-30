@@ -1,14 +1,9 @@
 ---
 name: logo-svg-marks
 description: >-
-  Use when creating a product logo, SVG mark, app icon, favicon, brand glyph,
-  or icon set on first scaffold or first brand pass — new app, scaffold app,
-  new project, installer, ship-app icon, assets/icons, *-glyph.svg, *-mark.svg, *-glyph-mono.svg,
-  app tile SVG, mono badge, currentColor icon; also when redrawing, "redo the
-  logo", "SVG looks bad", or "hideous icon"; when an org logo must also be
-  copied into `{org}/.github` `profile/assets`. Default path is first try, not
-  only after rejection. A new app always needs this first; wiring the result
-  into exe, window, installer and favicon is skill app-icon.
+  Use on first pass when designing product logos, SVG marks, favicons,
+  assets/icons/*-glyph.svg, mono badges, or redrawing logos (wire binaries via
+  app-icon).
 ---
 
 # Logo SVG marks (first-pass design-subagent)

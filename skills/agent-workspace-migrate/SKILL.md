@@ -1,12 +1,9 @@
 ---
 name: agent-workspace-migrate
 description: >-
-  Use when migrating agent workspace, cleaning profile agent litter, legacy
-  AgentTemp, flat AgentTemp to AgentWorkspace, organize agent garbage,
-  agent utilities in home directory, consolidate agent scripts, workspace
-  cleanup, agent-workspace-migrate, PLAN.md manifest.csv, quarantine-secrets,
-  spill must not move, parallel agents cleanup safety, open file handles
-  before migrate, harness-setup found old AGENT_TEMP_ROOT.
+  Use when migrating legacy AgentTemp to AgentWorkspace, cleaning profile
+  agent litter, agent-workspace-migrate, PLAN.md manifest.csv, or
+  quarantine-secrets.
 ---
 
 # Agent workspace migrate

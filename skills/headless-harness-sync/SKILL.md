@@ -1,16 +1,9 @@
 ---
 name: headless-harness-sync
 description: >-
-  Use when a harness has a desktop app and a headless CLI twin and their
-  permissions, MCP servers, rules, or skills must match; CLI does not inherit
-  GUI permissions; cli-config.json, cli.json, mcp.json, approvalMode,
-  permissions.allow, Shell(*), Read(**), Write(**), unrestricted, allowlist,
-  auto-review, sandbox.mode; sync Cursor CLI with Cursor desktop; GUI plugin
-  MCP servers missing in the CLI; agent mcp list; agy, claude -p, codex exec
-  settings; headless run read-only versus write; --mode ask, --mode plan,
-  --trust, --approve-mcps; delegate implementation to a stronger headless
-  model; prompt from a file; verify a headless config with a harmless probe;
-  BYOK key shared or not, usage limit in the CLI but not the app.
+  Use when syncing desktop harness permissions/MCPs/rules to its headless CLI
+  twin: cli-config.json, approvalMode, agent mcp list, agy, claude -p, codex
+  exec, BYOK.
 ---
 
 # Headless harness sync

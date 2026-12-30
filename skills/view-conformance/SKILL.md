@@ -1,17 +1,9 @@
 ---
 name: view-conformance
 description: >-
-  Use when building, reviewing, or fixing web page layout, mobile header or
-  nav, page width, edge inset, tap targets, touch target size, WCAG 2.2 target
-  size, disabled or aria-disabled buttons, OAuth buttons that are not enabled,
-  tooltips or click hints, phone input font size or iOS zoom, clipped or
-  truncated text, card grids, page classes (marketing, document, form,
-  workspace, directory), data-ui-check-page, data-ui-check-ignore,
-  data-ui-check-reason, data-ui-check-hint, data-ui-check-card-group, ui-check,
-  data-view-check-page, data-view-check-ignore, view-check, refine until passing,
-  styles compliance checker, contrast-check
-  suppressions, exclusions or exception file, novelty theme, intentionally
-  non-standard theme, or HCI Nerdz view conformance.
+  Use when checking web layout/accessibility with ui-check/view-check: mobile
+  nav, tap targets (WCAG 2.2), iOS zoom, page classes, data-ui-check-*
+  attributes, or contrast waivers.
 ---
 
 # View conformance

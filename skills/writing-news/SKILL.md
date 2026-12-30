@@ -1,10 +1,8 @@
 ---
 name: writing-news
 description: >-
-  Write Dev-Centr news body copy — outward shared record, inverted pyramid,
-  neutral attribution, scene-based narrative. Use when drafting a news item,
-  ship note, org announcement, release narrative, or status post for the news
-  channel. Also when fixing news titles, ledes, or slug/title mismatch.
+  Use when drafting or fixing Dev-Centr news items, ship notes, org
+  announcements, or release status posts (titles, ledes, slug/title mismatch).
 ---
 # Writing news (Dev-Centr)
 

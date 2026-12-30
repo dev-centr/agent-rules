@@ -1,9 +1,9 @@
 ---
 name: outdated-code-protocol
 description: >-
-  Use when Context7 is unavailable, library APIs are stale in model memory,
-  AI-LOCAL-LIBRARY-DOCS.local.json5, AI-LOCAL-LIBRARY-DOCS.example.json5,
-  docs/_local-library-docs, or cloning library source for Dlang API truth.
+  Use when Context7 is unavailable or APIs are stale:
+  AI-LOCAL-LIBRARY-DOCS.local.json5, docs/_local-library-docs, or local Dlang
+  library source clones.
 ---
 
 # Outdated code protocol

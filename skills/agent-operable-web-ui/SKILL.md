@@ -1,13 +1,9 @@
 ---
 name: agent-operable-web-ui
 description: >-
-  Use when designing, scaffolding, or extending ANY web site or app—marketing
-  site, landing page, docs hub, form workflow, SPA, or dashboard; WebMCP,
-  document.modelContext, navigator.modelContext, registerTool, toolname,
-  tooldescription, Vercel UI SDK, shadcn UI SDK, ui-sdk, vercel-labs/ui,
-  @ui-sdk/core, createAgent, registerTools, snapshot, query, act, agent bridge,
-  avoiding DOM scraping or screenshot traversal, or checking Web Band A
-  agent-operable UI.
+  Use when building any web site or app with WebMCP (document.modelContext,
+  registerTool, toolname), Vercel/shadcn UI SDK (@ui-sdk/core, createAgent),
+  or Web Band A agent bridge.
 ---
 
 # Agent-operable web UI (WebMCP)

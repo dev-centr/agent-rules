@@ -1,10 +1,9 @@
 ---
 name: typeface-selection
 description: >-
-  Use when choosing fonts, picking a typeface, font foundry, Google Fonts vs
-  paid retail, typography quality, neo-grotesk, optical sizing, variable font
-  axes, Colophon Lineto Klim Commercial Type, DM Sans Inter, brand typography,
-  UI font stack, or auditing whether a free font is engineered well.
+  Use when selecting typefaces/foundries (Colophon, Lineto, Klim, Commercial
+  Type vs Google Fonts), optical sizing, variable axes, or UI font stack
+  audits.
 ---
 
 # Typeface selection

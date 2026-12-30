@@ -1,10 +1,9 @@
 ---
 name: diagram-svg-output
 description: >-
-  Use when creating, generating, rendering, exporting, or substantially editing
-  a diagram, flowchart, architecture map, sequence diagram, Mermaid, PlantUML,
-  Kroki, Graphviz, hand-authored diagram SVG, themed SVG, dark-mode diagram,
-  light-mode diagram, or web-compatible SVG in any context.
+  Use when creating, rendering, exporting, or editing diagrams, flowcharts,
+  sequence/architecture SVGs, Mermaid, PlantUML, Kroki, Graphviz, or
+  light/dark themed SVGs.
 ---
 
 # Diagram SVG output

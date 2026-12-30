@@ -1,10 +1,8 @@
 ---
 name: writing-blog
 description: >-
-  Write Dev-Centr blog body copy — inward thesis, conversational authority,
-  anti-slop hygiene, scene-based narrative. Use when drafting a blog post,
-  essay, philosophy piece, craft tutorial narrative, or thinking-in-public
-  article. Also when fixing ledes, chat residue, or slug/title mismatch on essays.
+  Use when drafting or fixing Dev-Centr blog posts, essays, opinion pieces, or
+  craft tutorials (ledes, chat residue, slug/title mismatch).
 ---
 # Writing blog (Dev-Centr)
 

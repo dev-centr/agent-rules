@@ -1,13 +1,9 @@
 ---
 name: quota-aware-delegation
 description: >-
-  Use when quota-aware delegation, model routing, available quota, lowest
-  cost, consult a superior agent, stronger model for testing or evaluation,
-  defer to Gemini, repeatedly failed bug, prior fix still bugged, headless
-  Cursor CLI, agent --list-models, agent models, agent -p --model, CURSOR_CLI,
-  cursor-agent.ps1, Mixr versus manual model choice, or let the stronger
-  headless model implement and report back, usage limit, quota exceeded,
-  spend limit, BYOK, bring your own key, fallback harness, agy, Gemini CLI.
+  Use when routing work by quota/cost, escalating failed bugs to a stronger
+  model, Mixr, headless Cursor CLI (agent -p, CURSOR_CLI), or quota-limit
+  harness fallbacks.
 ---
 
 # Quota-aware delegation

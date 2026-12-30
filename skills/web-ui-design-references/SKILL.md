@@ -1,11 +1,8 @@
 ---
 name: web-ui-design-references
 description: >-
-  Use when asked for good design, better design, stronger visual polish,
-  website UI inspiration, redesigning a landing page or web UI, drawing
-  inspiration from good website designs, avoiding generic AI or Tailwind
-  defaults, or adding/looking up an entry in the notable web UI designs
-  catalog (notable-web-ui-designs.adoc).
+  Use when seeking web UI polish/inspiration, avoiding generic AI/Tailwind
+  defaults, or editing/querying notable-web-ui-designs.adoc.
 ---
 
 # Web UI design references

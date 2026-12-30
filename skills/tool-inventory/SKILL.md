@@ -1,8 +1,8 @@
 ---
 name: tool-inventory
 description: >-
-  Use when tools/skills were installed, removed, or changed on the current machine
-  and the agent should record/update a local tool inventory for this workspace.
+  Use when tools or skills change on this machine and the local workspace tool
+  inventory needs updating.
 ---
 
 # Tool inventory record

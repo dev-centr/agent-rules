@@ -1,11 +1,9 @@
 ---
 name: release-targets
 description: >-
-  Use when choosing release architectures, build/release target patterns,
-  common/desktop/lab/omnibus/all matrices, common/2026, default 2025,
-  win/lin/mac/freebsd x64 x86 arm64 defaults, desktop installers and packages,
-  release target patterns, patterns.kdl, ISA catalog, or which triplets to ship
-  on a GitHub Release.
+  Use when picking release architectures/triplets: common, desktop, lab,
+  omnibus, common/2026, default 2025, patterns.kdl, or win/lin/mac/freebsd ISA
+  defaults.
 ---
 
 # Release target patterns

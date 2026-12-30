@@ -1,10 +1,8 @@
 ---
 name: update-consumers
 description: >-
-  Use when updating consumers, bump dependents, recursive consumer fan-out,
-  fan out after a library release, update all dependents, consumers of
-  consumers, intermediate package bump, discover dependents after ship,
-  specialization scan for consumer updates, update-consumers skill.
+  Use when recursively bumping dependents/consumers after a library release
+  (fan-out, intermediate bumps, specialization scans).
 ---
 
 # Update consumers (recursive fan-out)

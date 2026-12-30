@@ -1,16 +1,9 @@
 ---
 name: plan-stack
 description: >-
-  Use when a chat has no project stack, plan-stack.kdl, per-chat outcomes,
-  session ask list, agent workspace sessions, not the plan-stack daemon,
-  original ask buried, conversation drifted, side issue first, outstanding
-  list, resume the backlog, what was next, keep working on the backlog,
-  workspace move, move_agent_to_root, transcript folder, new chat history,
-  record-move, plan-stack-locations, link does not resolve,
-  interagent-coordinator, agent-planner, schedule wait, interruption, steer,
-  steer without interrupting, new message while work is open, context.kdl,
-  chat kind, continue the old work, does not depend, update the plan
-  tree, modifying an existing item.
+  Use for per-chat plan-stack.kdl outcomes under AgentWorkspace/sessions/ (not
+  the daemon), backlog drift, workspace moves (record-move),
+  interagent-coordinator, or context.kdl.
 ---
 
 # Plan stack

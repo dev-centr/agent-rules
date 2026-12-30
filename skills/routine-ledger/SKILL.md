@@ -1,11 +1,9 @@
 ---
 name: routine-ledger
 description: >-
-  Use when a task is recurring, scheduled, event-driven, or blocked on upstream;
-  remind me, every day/week, check back, watch this issue/PR/release, when X ships,
-  monitor, cron, Task Scheduler, missed run, routine, trigger, repository_dispatch,
-  routine-ledger, routine-timer, claim/lease/heartbeat, harness target, dependency watch,
-  wait for the harness, spun up, launch wait, agent-bus submit.
+  Use for recurring, scheduled, or event-driven tasks: cron, Task Scheduler,
+  repository_dispatch, routine-ledger/timer, leases, dependency watches, or
+  agent-bus wait triggers.
 ---
 
 # Routine ledger

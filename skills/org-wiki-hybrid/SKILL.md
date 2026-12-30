@@ -1,12 +1,9 @@
 ---
 name: org-wiki-hybrid
 description: >-
-  Use when offloading living, fast-moving reference docs, templates, or
-  collaborative catalogs outside the Antora 3 compile pipeline; antora-wiki;
-  hybrid wiki; @antora-supplemental/wiki-bridge; wiki: macro; wiki-callout;
-  Special:AntoraBridge; multi-tenant wiki; private collaborative wiki;
-  wiki.<domain>; <domain>/wiki; team.<domain>/wiki; Domain Connect wiki
-  onboarding; /.well-known/design-system.kdl wiki theming; tenant registration.
+  Use when pairing living reference wikis with Antora 3: antora-wiki,
+  @antora-supplemental/wiki-bridge, wiki: macro, Special:AntoraBridge,
+  wiki.<domain>, or design-system.kdl theming.
 ---
 
 # Org Hybrid Wiki (`antora-wiki`)

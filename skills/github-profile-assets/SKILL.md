@@ -1,12 +1,9 @@
 ---
 name: github-profile-assets
 description: >-
-  Use when creating or updating GitHub org profile assets, `{org}/.github`
-  profile images, `profile/assets/`, `profile/README.md` image paths, org avatar
-  PNG 256, profile logo SVG/PNG/ICO, brand asset archive, or exporting rasters
-  from profile assets; when the user asks where `.github` logos live or wants
-  profile/assets to become standard; when a logo edit landed only in a website,
-  docs, or product repo and must be copied into the org `.github` profile assets.
+  Use when creating or syncing org `.github` profile assets:
+  `profile/assets/`, `profile/README.md`, 256px avatar PNG, or SVG/PNG/ICO
+  brand archives.
 ---
 
 # GitHub org profile assets

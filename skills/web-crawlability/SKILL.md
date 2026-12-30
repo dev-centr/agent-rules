@@ -1,13 +1,9 @@
 ---
 name: web-crawlability
 description: >-
-  Use when creating, publishing, or maintaining a public website, docs site,
-  marketing site, news page, blog, changelog, or public content route; sitemap,
-  sitemap.xml, sitemap index, robots.txt, robots directives, crawler, indexing,
-  SEO rendering, SSR, SSG, prerender, static HTML, empty app container,
-  client-only rendering, RSS, Atom, feed discovery, no-JavaScript HTML,
-  schema.org, JSON-LD, structured data, TechArticle, NewsArticle,
-  SoftwareApplication, SoftwareSourceCode.
+  Use for public web SEO/crawlability: no-JS SSR/SSG HTML, sitemap.xml,
+  robots.txt, RSS/Atom feeds, and Schema.org JSON-LD (TechArticle,
+  SoftwareApplication).
 ---
 
 # Public web crawlability

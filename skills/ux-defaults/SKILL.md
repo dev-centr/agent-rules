@@ -1,20 +1,9 @@
 ---
 name: ux-defaults
 description: >-
-  Use when designing or reviewing sign-in, login, join, sign-up, or auth
-  pages; a tabbed Sign in / Join or Log in / Sign up switcher; burying a
-  Join now footer link; mobile or phone headers; hamburger menus versus
-  dual-row or two-row headers; header slot priority by page role
-  (marketing, directory, document, workspace); footer navigation links;
-  resting underlines; footer link hover or focus-visible styles; inline
-  prose links stay underlined; Cloudflare-style footer hierarchy;
-  sentence-case or muted footer category headers; light and dark modes;
-  prefers-color-scheme or system theme detection; a light/dark header
-  theme toggle or iconified theme button; OS theme change resets a
-  manual override; stable modal height; stable dialog height; tabbed modal;
-  dialog resizing on tab switch; tab bar jumping; modal option switcher;
-  min-height clamp; ghost scrollbar in modal; or advisory UX defaults that are
-  not blocking ui-check rules.
+  Use for auth tab switchers (Sign in/Join), single-row mobile headers, footer
+  link hierarchy/underlines, light/dark toggle (prefers-color-scheme), or
+  stable tabbed modal heights.
 ---
 
 # UX defaults

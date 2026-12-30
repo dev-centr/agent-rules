@@ -1,13 +1,9 @@
 ---
 name: silent-test-shells
 description: >-
-  Use when running tests, benchmarks, smoke tests, stress tests, test suites,
-  multi-shell verification loops, repeated shell commands, powershell test
-  scripts, subprocess test harnesses, flashing console windows, hidden shell
-  execution, CREATE_NO_WINDOW, WindowStyle Hidden, windowsHide, silent
-  benchmark runs, GUI screenshots, app screenshots, self-test, launching a GUI
-  app for testing, leftover windows, leftover GUI processes, unresponsive windows,
-  multiple copies of an app running, kill process tree, hung window.
+  Use when running tests, benchmarks, or smoke scripts silently:
+  CREATE_NO_WINDOW, WindowStyle Hidden, windowsHide, headless GUI screenshots,
+  or cleaning up hung/leftover test PIDs.
 ---
 
 # Silent test and benchmark shells

@@ -1,10 +1,8 @@
 ---
 name: new-user-text
 description: >-
-  Use when designing a textual interface, CLI help, first-run message, usage
-  text, error message, empty state, prompt, status line, writing a document,
-  README, help page, guide, onboarding, beginner, new user, getting used to
-  the interface, help text, --help, serve, -listen.
+  Use when writing first-run UX, CLI help/--help, error messages, empty
+  states, READMEs, or onboarding copy for beginners.
 ---
 
 # Text for a new user

@@ -1,10 +1,8 @@
 ---
 name: self-host-fonts
 description: >-
-  Use when adding web fonts, Google Fonts, @fontsource, Fontsource, @import
-  fonts.googleapis, FOUC, flash of unstyled text, font-display, preload woff2,
-  self-host fonts, CDN fonts, Plus Jakarta Sans or other webfont setup, or
-  fixing fonts that flash system defaults on load.
+  Use when self-hosting web fonts (@fontsource, local woff2 preload,
+  font-display) or fixing Google Fonts CDN / FOUC flash.
 ---
 
 # Self-host web fonts

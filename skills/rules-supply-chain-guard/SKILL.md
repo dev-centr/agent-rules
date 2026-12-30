@@ -1,11 +1,8 @@
 ---
 name: rules-supply-chain-guard
 description: >-
-  Use when git pull or apply of agent-rules, pre-pull security review of
-  rules/skills, rules-supply-chain-guard, malicious contribution check,
-  inspect HEAD..@{u} before merging agent-rules, supply-chain guard presence
-  check, hidden Unicode in rules, incoming agent-rules update, or verifying
-  the supply-chain guard was not removed or weakened.
+  Use before git pull/apply of agent-rules: inspect HEAD..@{u}, hidden Unicode
+  or malicious changes, and confirm the supply-chain guard stays intact.
 ---
 
 # Rules and skills supply-chain guard

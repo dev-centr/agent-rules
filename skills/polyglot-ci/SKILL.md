@@ -1,12 +1,9 @@
 ---
 name: polyglot-ci
 description: >-
-  Use when generating GitHub Actions CI/CD, release.yml, workflow matrix,
-  win/mac/lin/BSD, x64, arm64, macos-15, macos-14, macos-13, ubuntu-24.04-arm,
-  windows-11-arm, cosmocc, APE, binary-tailor, polyglot pack, GitHub Intel Mac
-  runners, action versions (@v4 / @v5 bumps), Node 20 deprecation warning,
-  dependabot.yml, upload-artifact, retention-days, artifact storage, or
-  removing retired runners from workflows.
+  Use when writing GitHub Actions CI/release.yml: win/mac/lin/BSD matrices,
+  cosmocc/APE, binary-tailor, @v4/@v5 action bumps, Node 20 warnings,
+  dependabot.yml, or artifact retention-days.
 ---
 
 # Polyglot CI matrix

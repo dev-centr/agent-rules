@@ -1,11 +1,8 @@
 ---
 name: tag-release
 description: >-
-  Cut version tags and GitHub/registry releases using SemVer, optional +build
-  metadata that decouples the app/lib number from engine/dep numbering, and
-  platform-specific rolling channels. Use when the user asks to tag a release,
-  ship a version, cut vX.Y.Z, update rolling v2/v2.x, publish GitHub Releases,
-  or choose how consumers pin vs float.
+  Use when cutting SemVer tags, optional +build metadata, rolling v2/v2.x
+  channels, GitHub/registry releases, or pin-vs-float guidance.
 ---
 
 # Tag a release

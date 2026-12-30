@@ -1,11 +1,8 @@
 ---
 name: loading-placeholders
 description: >-
-  Use when adding or reviewing skeleton screens, loading placeholders,
-  shimmer animations, gradient light-sheen placeholders, Suspense fallbacks,
-  table row skeletons, board card skeletons, loading spinners, loading bars,
-  "Loading..." text stubs, microservice slow-load states, or standalone
-  placeholder preview pages.
+  Use when adding skeleton screens, shimmer/light-sheen placeholders, Suspense
+  fallbacks, spinners, or slow-load stubs.
 ---
 
 # Content-slot loading placeholders
