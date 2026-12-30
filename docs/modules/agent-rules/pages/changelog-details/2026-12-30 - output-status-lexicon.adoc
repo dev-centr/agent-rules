@@ -1,0 +1,27 @@
+= 2026-12-30
+:page-audience: Maintainers and harness authors consuming dev-centr/agent-rules
+:page-usage-context: Changelog detail for the canonical emoji output status lexicon rule and skill
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=antigravity; model=gemini-4-neon
+:page-last-edited: 2026-12-30
+
+== Canonical emoji output status lexicon (`output-status-lexicon`)
+
+Detailed verification, diagnostic, and close-out lists are hard to scan when every bullet shares the same plain marker. This change adds a portable, harness-neutral output-formatting rule (`general/output-status-lexicon.md`) and companion skill (`skills/output-status-lexicon/SKILL.md`).
+
+== What changed
+
+* Added 11 canonical leading-bullet emojis (one emoji per slot, no synonym alternates):
+** `✅` succeeded / done / verified
+** `❌` failed / hard error (crash, malformed command, rejected call)
+** `🐛` bug / verification failed (failing test assertion, lint/type error, regression)
+** `⚠️` warning / caveat
+** `ℹ️` info / note
+** `❓` question / needs clarification
+** `🛑` blocked / needs approval
+** `🪫` quota / rate limited
+** `⏳` in progress / waiting
+** `👀` needs review / follow-up
+** `⏭️` skipped / deferred / left untouched
+* Clarified that the lexicon is a visual scannability contract, not a prose-voice checklist, so it stays active across all harnesses and models (including models where copywriting style checklists are suspended).
+* Added thin pointers in `user.md` and `skills/CATALOG.md`.
