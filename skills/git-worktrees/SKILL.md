@@ -1,9 +1,10 @@
 ---
 name: git-worktrees
 description: >-
-  Use when adding, moving, merging, or deleting git worktrees;
-  .worktrees/<repo>-<slug> placement, agent/<purpose> layout, or post-worktree
-  Rundock cleanup.
+  Use when creating, placing, moving, merging, deleting, or pruning a git
+  worktree: git worktree add/remove, .worktrees/<repo>-<purpose-slug> layout,
+  agent/<purpose> branch checkout, migrating misplaced CODE_ROOT/.worktrees
+  checkouts, or post-worktree Rundock run cleanup.
 ---
 
 # Git worktrees (hive placement)

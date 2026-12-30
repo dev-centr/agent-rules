@@ -1,8 +1,9 @@
 ---
 name: writing-news
 description: >-
-  Use when drafting or fixing Dev-Centr news items, ship notes, org
-  announcements, or release status posts (titles, ledes, slug/title mismatch).
+  Use when drafting or revising Dev-Centr news items, ship notes, org
+  announcements, release narratives, or status posts; fixing news titles,
+  ledes, or slug/title mismatch.
 ---
 # Writing news (Dev-Centr)
 

@@ -1,8 +1,9 @@
 ---
 name: vibrato
 description: >-
-  Use when querying or driving Vibrato: repos, detected dev tools, helpersd
-  status, DevCentr tasks.kdl/dropin, or opening a repo in Vibrato GUI.
+  Use when inspecting or driving Vibrato from an agent: querying repos,
+  detected developer tools, helpersd status/verification, managing the DevCentr
+  Tasks list (`tasks.kdl` / dropin), or opening a repository in Vibrato GUI.
 ---
 
 # Vibrato CLI

@@ -1,9 +1,11 @@
 ---
 name: channel-norms
 description: >-
-  Use when shaping channel output: response-layers.schema.json,
-  channel-profiles.kdl, Activity Log expander, UrGent Messages, urgent CLI,
-  persona/mail-piece cards, or Typst PDF export.
+  Use when shaping agent output for a communication channel, response layers,
+  response-layers.schema.json, channel-profiles.kdl, Activity Log expander,
+  ending boilerplate checklist, UrGent Messages, urgent CLI, Agent-bus Manager,
+  topic-scoped threads, source conversation bucket, persona card, mail-piece
+  card, topic merge, topic reference compose, or Typst PDF report export.
 ---
 
 # Channel Communication Norms

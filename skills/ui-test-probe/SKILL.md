@@ -1,9 +1,6 @@
 ---
 name: ui-test-probe
-description: >-
-  Use for D Protobuf UI testing/IPC: protorpc, DewTestProbe, UiTestProbe,
-  @probeAnchor, AssertTestableUi, dew.probe, DuiProbeHost, Vibrato probe, or
-  rpc-serve/call.
+description: protorpc, DewTestProbe, UiTestProbe, DewNoRemote, ProtorpcNoNetwork, AssertTestableUi, AssertValidProtoSchema, "@probeAnchor", UI test probe, D GUI IPC, gRPC D, Protobuf UI testing, dew.probe, dui.probe, DuiProbeHost, Vibrato probe, Harness RPC, rpc-serve, rpc-call
 ---
 
 # UI test probe and multi-transport Protobuf IPC (`protorpc`)

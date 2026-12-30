@@ -1,9 +1,11 @@
 ---
 name: demo-site-wiring
 description: >-
-  Use when building interactive demos, product-idea mockups, demo catalogs,
-  variant tabs, DEMO band/demo-theme.css, or wiring demos into org sites
-  (hci-nerdz.github.io/demos).
+  Use when making interactive demos, product-idea mockups, demo catalogs, or
+  wiring a demo into an org site (hci-nerdz.github.io/demos): demos index,
+  breadcrumb, VCS logo on chrome, variant tabs, mockup-as-nav, selector hub,
+  multi-variant desk, new UI concept, chrome/windowing concept, facsimile
+  bezel, demo controls strip, DEMO band, demo-theme.css, demo zone padding.
 ---
 
 # Demo site wiring

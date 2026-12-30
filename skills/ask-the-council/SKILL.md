@@ -1,8 +1,11 @@
 ---
 name: ask-the-council
 description: >-
-  Use when invoking /AskTheCouncil, multi-model critique/review rounds,
-  consensus loop with subagents, Grok/Cursor Auto opinions, or red-teaming.
+  Use when the user invokes /AskTheCouncil, AskTheCouncil, ask the council,
+  multi-model review, council critique, iterative UI/UX/architecture review,
+  poll Grok or Cursor Auto for opinions, multi-round critique-and-fix loop,
+  quota-gated model council, consensus review rounds with subagents,
+  redteam, red team, red-team, or redteaming.
 ---
 
 # Ask The Council (`/AskTheCouncil`)

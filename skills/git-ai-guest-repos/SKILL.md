@@ -1,8 +1,10 @@
 ---
 name: git-ai-guest-repos
 description: >-
-  Use before editing, committing, or pushing in upstream/guest/PR repos with
-  Git AI; refs/notes/ai opt-in or checking git-ai#2399.
+  Use before agent work, commits, or pushes in a repository Ryan does not own
+  (upstream projects, forks that PR upstream, guest or contributor repos) on a
+  machine with Git AI; when proposing Git AI attribution to another project;
+  when a project accepts or declines refs/notes/ai; when checking git-ai#2399.
 ---
 
 # Git AI in guest repositories

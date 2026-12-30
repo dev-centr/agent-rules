@@ -1,9 +1,12 @@
 ---
 name: docs-hub-link-invalidate
 description: >-
-  Use when wiring repository_dispatch link-cache-invalidate,
-  LINK_VALIDATOR_INVALIDATE_SOURCES/URLS, DOCS_HUB_DISPATCH_TOKEN, or
-  multi-repo Antora docs hub cache pokes.
+  Use when wiring repository_dispatch link-cache-invalidate, docs hub surgical
+  link validator cache invalidation, LINK_VALIDATOR_INVALIDATE_SOURCES,
+  LINK_VALIDATOR_INVALIDATE_URLS, aggregator hub notify, multi-repo Antora
+  star topology, DOCS_HUB_DISPATCH_TOKEN, extension-updated sibling pattern,
+  dev-centr/docs, dlang-supplemental/docs, antora-supplemental/docs deploy,
+  content source poke hub after docs/** push.
 ---
 
 # Docs hub link-cache invalidation

@@ -1,9 +1,12 @@
 ---
 name: headless-harness-sync
 description: >-
-  Use when syncing desktop harness permissions/MCPs/rules to its headless CLI
-  twin: cli-config.json, approvalMode, agent mcp list, agy, claude -p, codex
-  exec, BYOK.
+  Use when syncing a desktop harness with its headless CLI twin (permissions,
+  MCPs, rules, skills): cli-config.json, cli.json, mcp.json, approvalMode,
+  permissions.allow, Shell(*), Read(**), Write(**), unrestricted, auto-review,
+  sandbox.mode, agent mcp list, agy, claude -p, codex exec, --mode ask/plan,
+  --trust, --approve-mcps, delegating to a stronger headless model, BYOK key
+  sharing, or CLI-only usage limits.
 ---
 
 # Headless harness sync

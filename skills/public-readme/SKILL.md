@@ -1,9 +1,13 @@
 ---
 name: public-readme
 description: >-
-  Use when writing visitor-facing README.md or README.adoc: Best-README
-  badges, contrib.rocks, Explore the docs, or AsciiDoc toc::[] macro
-  placement.
+  Use when creating or revising a public README, README.md, or README.adoc;
+  GitHub-facing repo face; GitLab README; Best-README; Explore the docs;
+  shields.io badges; Built With; contrib.rocks; for-the-badge chrome;
+  visitor-facing README; naive reader repo face; README entry point;
+  README stands alone; reader has not opened the docs; AsciiDoc TOC;
+  table of contents above the header; toc::[]; :toc: macro;
+  details summary Table of Contents; toc-title.
 ---
 
 # Public README

@@ -1,9 +1,12 @@
 ---
 name: in-app-changelog
 description: >-
-  Use when building or updating in-app What's new release highlights
-  (rustyfiles-style cards, Open this setting buttons,
-  lastSeenChangelogVersion).
+  Use when creating, designing, updating, or populating an in-app changelog,
+  What's new screen, What's new tab, What's new page, post-update release
+  highlights, revisitable changelog in Settings, rustyfiles-style release cards,
+  Open this setting buttons, release card icons or summaries, Read the full
+  release notes footer link, show changelog on next launch after update,
+  lastSeenChangelogVersion, or cutting an app release with user-facing changes.
 ---
 
 # In-App Changelog (What's new)

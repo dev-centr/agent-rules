@@ -1,9 +1,13 @@
 ---
 name: version-source
 description: >-
-  Use when bumping or syncing versions (--version, -V, VERSION file,
-  package.json, Cargo.toml, pyproject.toml, tauri.conf.json, csproj, git
-  describe, setuptools-scm).
+  Use when bumping a version, a version string, --version, -V, About
+  dialog version, release stamp, hardcoded version, VERSION file,
+  version mismatch, package.json version, Cargo.toml version,
+  CARGO_PKG_VERSION, pyproject.toml version, tauri.conf.json version,
+  csproj Version, Directory.Build.props, git describe, setuptools-scm,
+  or when --version, an installer, or MCP/server info disagrees with
+  the tag or the package manifest.
 ---
 
 # Version source

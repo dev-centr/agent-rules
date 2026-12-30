@@ -1,8 +1,10 @@
 ---
 name: cursor-session-sync
 description: >-
-  Use when Cursor CLI is signed out while desktop is signed in:
-  cursor-session-sync, CURSOR_API_KEY, policy.kdl, or exit 10.
+  Use when the Cursor CLI is signed out while the desktop app is signed in,
+  CURSOR_API_KEY, cursor-session-sync, agent status unable to fetch user
+  details, policy.kdl boundary, worker secret, CLI version boundary, exit 10,
+  do not use agent ls, do not resume IDE chats with the CLI.
 ---
 
 # Cursor CLI sign-in

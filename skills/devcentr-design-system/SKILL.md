@@ -1,9 +1,12 @@
 ---
 name: devcentr-design-system
 description: >-
-  Use when building/auditing DevCentr app UIs, devcentr-ui, design.md,
-  design.cmk, CentrMark .cmk syntax, Luma+Chroma themes, UniConfig placement,
-  or launch overlays.
+  Use when designing, building, auditing, or refactoring any DevCentr app UI,
+  reading or editing `design.md` or `design.cmk`, using `devcentr-ui`, choosing
+  sidebar/Settings/UniConfig placement, configuring frame-synced ecosystem
+  themes or Luma+Chroma accents, checking CentrMark `.cmk` syntax freshness
+  against `centrmark/spec/`, or designing cross-app launch overlays and
+  preloading.
 ---
 
 # DevCentr Design System

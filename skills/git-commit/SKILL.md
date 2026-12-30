@@ -1,8 +1,9 @@
 ---
 name: git-commit
 description: >-
-  Use when creating a git commit, writing commit messages, or committing dirty
-  trees at end-of-run.
+  Use when creating a git commit, writing a commit message, git commit,
+  committing staged or unstaged changes, when the user asks to commit, or when
+  end-of-run / push-code needs a dirty tree committed.
 ---
 
 # Git commit

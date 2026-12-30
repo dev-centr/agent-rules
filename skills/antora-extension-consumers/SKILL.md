@@ -1,8 +1,12 @@
 ---
 name: antora-extension-consumers
 description: >-
-  Use when managing Antora extension dependents, antora-supplemental SemVer
-  git pins, facto-stack provider/topics, uses-antora rename, or facto-maint.
+  Use when Antora extension consumers, antora-supplemental dependents,
+  GitHub topics for Antora extensions, antora-search-chat consumers,
+  valentus-theme consumers, page-context consumers, topic:antora-search-chat,
+  SemVer git pins for antora-supplemental, uses-antora topic rename,
+  direct deps only, provider rule, facto-stack as provider, facto-stack compose pack topics,
+  hub github topics, do not tag pack members, facto-maint, dedupe hub package.json.
 update-consumers:
   when:
     - antora-supplemental

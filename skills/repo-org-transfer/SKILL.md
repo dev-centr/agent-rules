@@ -1,9 +1,10 @@
 ---
 name: repo-org-transfer
 description: >-
-  Use when transferring a GitHub repo across orgs, merging its docs/changelog
-  into an Antora hub, updating satellites.yml, or re-homing CODE_ROOT
-  checkouts.
+  Use when transferring or moving a repository from one org or owner to another,
+  merging standalone docs/changelogs into the destination org's Antora docs
+  site, updating satellites.yml, removing source-org playbook/catalog entries,
+  re-homing local checkouts under CODE_ROOT, or rewiring package URLs and dependers.
 ---
 
 # Repository Org Transfer & Docs Integration

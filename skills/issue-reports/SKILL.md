@@ -1,8 +1,10 @@
 ---
 name: issue-reports
 description: >-
-  Use when filing bugs, blockers, or external issues: gh issue create, gh
-  --attach, ISSUES_REPO, .issues submissions (not routine owned-repo edits).
+  Use when filing is warranted (bug, blocker, external coordination, user
+  asked) — not after every owned-repo change. gh issue create; gh --attach;
+  ISSUES_REPO; .issues submissions; issues-repo-record; do not leave the issue
+  only in chat.
 ---
 
 # Issue reports

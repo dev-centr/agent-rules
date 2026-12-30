@@ -1,8 +1,9 @@
 ---
 name: tag-release
 description: >-
-  Use when cutting SemVer tags, optional +build metadata, rolling v2/v2.x
-  channels, GitHub/registry releases, or pin-vs-float guidance.
+  Use when cutting SemVer version tags (vX.Y.Z, optional +build metadata),
+  updating rolling v2/v2.x channels, publishing GitHub/registry releases, or
+  choosing how consumers pin vs float versions.
 ---
 
 # Tag a release

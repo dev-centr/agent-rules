@@ -1,8 +1,9 @@
 ---
 name: agent-temp
 description: >-
-  Use when writing temp or scratch files, curl -o, large output captures,
-  AGENT_TEMP_ROOT, scratch/, or harness-registry.json5.
+  Use when writing temp files, scratch files, curl -o, redirects, large output
+  captures, platform agent-tools paths in tool results, AGENT_TEMP_ROOT,
+  scratch/, harness-registry.json5, harness registry; global agent temp policy.
 ---
 
 # Agent temp

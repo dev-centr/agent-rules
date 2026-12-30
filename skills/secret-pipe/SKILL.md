@@ -1,9 +1,11 @@
 ---
 name: secret-pipe
 description: >-
-  Use when creating, rotating, or piping secrets/tokens between Bitwarden
-  (bw), provider APIs, gh secret set, Vercel/Netlify env, or DUB_REGISTRY_*
-  without exposing values.
+  Use when creating, minting, rotating, or piping API tokens, keys, or secrets
+  between Bitwarden (bw), provider APIs (Cloudflare tokens), and destinations
+  (gh secret set, GitHub repo/org Actions secrets, Vercel/Netlify env,
+  DUB_REGISTRY_USER, DUB_REGISTRY_PASSWORD) without exposing secret values in
+  chat, logs, or files.
 ---
 
 # Secret pipe: move secrets without seeing them

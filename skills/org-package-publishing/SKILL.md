@@ -1,8 +1,10 @@
 ---
 name: org-package-publishing
 description: >-
-  Use when publishing org packages: {org}/homebrew-tap, microsoft/winget-pkgs
-  PRs, GitHub Free private-repo secret visibility, or pkgpublish.
+  Use when publishing packages across owned GitHub orgs, setting up or updating
+  {org}/homebrew-tap, sweeping or validating microsoft/winget-pkgs PRs, checking
+  GitHub Free org-secret visibility on private repos, closing duplicate WinGet
+  PRs, or tracking release/publishing steps with pkgpublish.
 ---
 
 # Organization package publishing

@@ -1,8 +1,11 @@
 ---
 name: record-rule
 description: >-
-  Use when asked to save/record/persist a rule, update user.md, AGENTS.md, or
-  agent-rules skills, or check the harness boundary.
+  Use when the user says make that a rule, save this rule, record a rule,
+  add a rule, create a rule, write a rule, persist this preference,
+  remember this, add to agent-rules, AGENTS.md rule, user.md update,
+  update AI rules, update agent skills, sync harness and template,
+  harness boundary, harness.md, or wants to persist an instruction across sessions.
 ---
 
 # Record a rule

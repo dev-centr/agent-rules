@@ -1,9 +1,12 @@
 ---
 name: human-task-list
 description: >-
-  Use for human-only steps (locked deletes/EBUSY, approvals, credentials,
-  physical actions), TickTick TASK/NOTE lists, HUMAN_TASKS_BACKEND, GitHub
-  Projects, or Linear.
+  Use when a file lock/EBUSY blocks delete, or a step requires human approval,
+  credentials, or physical action; TickTick TASK or NOTE list (kind NOTE,
+  convert task to note, long-form notes), HUMAN_TASKS_BACKEND,
+  HUMAN_TASKS_FILE, todo/follow-up for the user, checklist tracking, team/org
+  tasks, GitHub Projects, Linear, PROJECT_MANAGEMENT, or
+  PROJECT_MANAGEMENT_URL.
 ---
 
 # Human task list

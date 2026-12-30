@@ -1,8 +1,11 @@
 ---
 name: github-repo-access
 description: >-
-  Use when checking GitHub repo permissions (viewerPermission, collaborator,
-  branch protection) or choosing direct push vs PR routing in machine.md.
+  Use when discovering GitHub repo permissions, viewerPermission, collaborator
+  role, org member vs write access, can't push, user asks to push,
+  push but no permission, branch protection blocks push, push vs PR routing, github role discovery,
+  record github access to machine.md, or explaining why the agent opens a PR
+  instead of pushing to main.
 ---
 
 # GitHub repo access (discover + record + route)

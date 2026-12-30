@@ -1,9 +1,12 @@
 ---
 name: cli-shims
 description: >-
-  Use when putting a CLI on PATH, packaging installers (NSIS/Inno/WiX/MSI),
-  osh-shim, .shim.kdl, SH-1, ibex/pathman shim, or diagnosing missing commands
-  on PATH.
+  Use when registering a CLI on PATH, adding an install folder to PATH,
+  shared shim folder, canonical shim directory, osh-shim, .shim.kdl,
+  SH-1, FreeCLI CLI Shims, ibex shim, pathman shim, NSIS PATH,
+  Inno Setup PATH, WiX PATH, MSI PATH, installer PATH append, "why isn't
+  this command on PATH", per-app PATH pollution, or packaging a CLI so
+  users can invoke it from any shell.
 ---
 
 # CLI shims

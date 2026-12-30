@@ -1,9 +1,13 @@
 ---
 name: expected-mcps
 description: >-
-  Use when an MCP server/connector is missing, auditing expected-mcps.kdl /
-  mcp-servers.kdl, adding MCPs (context7, linear, stripe, envsafe), or Cursor
-  plugin MCP duplicates.
+  Use when an MCP server or connector is missing from the harness, a tool the
+  task needs is not listed, at session start to check this harness's MCP list,
+  expected MCPs, MCP manifest, expected-mcps.kdl, mcp-servers.kdl, set up a
+  missing MCP, add an MCP server by name, envsafe, context7, cloudflare,
+  composio, linear, stripe, vercel, convex, plugin MCP duplicate in Cursor,
+  mcp.json versus plugin, agent mcp list, claude mcp add, agy mcp, codex mcp,
+  MCP secrets must not be on disk, OAuth MCP sign-in for the human.
 ---
 
 # Expected MCPs

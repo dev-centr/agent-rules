@@ -1,8 +1,12 @@
 ---
 name: harness-bridges
 description: >-
-  Use when setting up agent-bus sidecar/IPC bridges (agentapi,
-  grok-bot-bridge, Antigravity UI bridge) or cross-harness watcher triggers.
+  Use when setting up harness bridges, running agent-bus bridges, checking
+  whether a harness needs a sidecar or IPC bridge, Antigravity sidecar bridge,
+  agent-bus-bridge, agentapi, grok-bot-bridge, wiring a watcher daemon or
+  cross-harness trigger to prompt Antigravity/Codex/Hermes/Cursor/Claude,
+  keeping threads visible in the Antigravity App UI instead of headless agy,
+  or installing agent-bus bridges on a new machine.
 ---
 
 # Harness bridges

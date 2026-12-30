@@ -1,9 +1,14 @@
 ---
 name: bootstrap-org
 description: >-
-  Use when bootstrapping a GitHub org, project, .github, github.io,
-  DOCS_TEMPLATE, org agent-rules overlay, KDL profiles (oss-collective, cli,
-  web-app, etc.), DUB org secrets, or org-umbrella.
+  Use when bootstrapping or initializing a GitHub org or project, creating a
+  company/nonprofit org, scaffolding a CLI/library/Tauri/desktop/web app,
+  setting up .github, github.io, Antora docs hub, Repo About homepage, org
+  agent-rules overlay, password login/reset, DOCS_TEMPLATE /
+  templates/docs-default.md, named KDL profiles (oss-collective, product-org,
+  nonprofit, web-app, library, cli, desktop, docs-hub, forks-org), DUB org
+  secrets (DUB_REGISTRY_USER, DUB_REGISTRY_PASSWORD), or org-umbrella / owned
+  orgs list.
 ---
 
 # Bootstrap a new organization

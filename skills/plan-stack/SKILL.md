@@ -1,9 +1,12 @@
 ---
 name: plan-stack
 description: >-
-  Use for per-chat plan-stack.kdl outcomes under AgentWorkspace/sessions/ (not
-  the daemon), backlog drift, workspace moves (record-move),
-  interagent-coordinator, or context.kdl.
+  Use when tracking per-chat outcomes in plan-stack.kdl under
+  AgentWorkspace/sessions (not the plan-stack daemon), backlog drift, side
+  issues, resuming outstanding work, workspace moves (move_agent_to_root,
+  transcript folder, record-move, plan-stack-locations),
+  interagent-coordinator, agent-planner, schedule wait, steer without
+  interrupting, context.kdl, chat kind, or updating the plan tree.
 ---
 
 # Plan stack

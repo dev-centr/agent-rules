@@ -1,8 +1,12 @@
 ---
 name: glossary-authoring
 description: >-
-  Use when editing or pruning glossary.adoc, glossary/*.adoc, nomenclature
-  pages, or antora-glossary definitions and nav.adoc.
+  Use when creating, editing, reviewing, or pruning a glossary, glossary term,
+  glossary.adoc, glossary/*.adoc, nomenclature page, term definition,
+  antora-glossary, or deciding whether a word belongs in a glossary; when
+  removing superfluous definitions of commonplace words or rewriting
+  AI-sounding glossary prose; when structuring short lead definitions vs
+  extended details or wiring glossary nav.adoc.
 ---
 
 # Glossary authoring

@@ -1,9 +1,11 @@
 ---
 name: issues-repo-record
 description: >-
-  Use after gh issue/pr create when ISSUES_REPO is set: recording
-  submissions/, images/ backup, pr-body.md, raw.githubusercontent.com
-  fallback, and pushing .issues.
+  Use when recording an issue or PR submission to ISSUES_REPO or .issues,
+  submissions/, images/ backup for forge filings, gh --attach media upload,
+  push .issues, commit issue submission, pr-body.md, unfiled issue, embed
+  screenshot in issue body, raw.githubusercontent.com fallback image URL, or
+  after gh issue create / gh pr create when ISSUES_REPO is set.
 ---
 
 # Record issue and PR submissions (.issues)

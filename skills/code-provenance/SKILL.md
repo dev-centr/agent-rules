@@ -1,9 +1,11 @@
 ---
 name: code-provenance
 description: >-
-  Use before edits or commits for code provenance, agent-v1, git-ai,
-  install-hooks, refs/notes/ai, AI blame, Harness/Model trailers, or
-  mixed-agent attribution.
+  Use before agent file edits, writes, patches, shell-generated changes, or commits;
+  when bootstrapping Git AI, git-ai, agent-v1, install-hooks, AI blame,
+  refs/notes/ai, code provenance, user/harness/model attribution, unknown models
+  or new harnesses, mixed-agent sessions, provenance trailers, Harness trailer,
+  Model trailer, or the former name agent-provenance.
 ---
 
 # Code provenance

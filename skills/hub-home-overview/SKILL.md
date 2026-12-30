@@ -1,9 +1,12 @@
 ---
 name: hub-home-overview
 description: >-
-  Use when wiring an Antora hub home component (`name: home`,
-  `site.start_page: home::index.adoc`, `:navtitle: Overview`) or avoiding
-  `/docs/docs/` on GitHub Pages.
+  Use when wiring an org Antora docs hub, hub home component, `name: home`,
+  `title: Home`, `site.start_page: home::index.adoc`, hub portal page,
+  Overview in left nav, `:navtitle: Overview` on hub index, portal-branded H1,
+  avoid component named `docs` on GitHub Pages `/docs` base, `/docs/docs/` URL,
+  `start_path: docs` vs component id, Dev-Centr hub pattern,
+  dlang-supplemental hub; pairs with antora-org-site and site-nav-tree.
 ---
 
 # Hub home component (Overview + portal H1)

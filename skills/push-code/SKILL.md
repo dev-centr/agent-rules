@@ -1,9 +1,12 @@
 ---
 name: push-code
 description: >-
-  Use when pushing code (git push), deploying, handling always-push /
-  agent-rules checkouts (.agent-push-policy.json5), or branch_pr/fork_pr
-  follow-up.
+  Use when pushing code, git push, push changes, push to remote, push my
+  commits, on pushing code, or when the user asks to push or deploy; when
+  the repo is always-push, an owned agent-rules clone, .agent-push-policy.json5,
+  or end-of-run / session-start finds agent-rules dirty or ahead of origin.
+  Also after github-repo-access routes branch_pr or fork_pr following an
+  authorized push request.
 ---
 
 # Push code

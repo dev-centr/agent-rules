@@ -1,8 +1,11 @@
 ---
 name: agent-workspace-global
 description: >-
-  Use when installing machine-global agent tools, home-dir scripts,
-  USERPROFILE utilities, or profile dot-sourced helpers.
+  Use when creating machine-global agent tools, profile root agent scripts,
+  home directory agent utilities, install agent helper globally, put script
+  in USERPROFILE, dot-source from profile, machine-wide agent script, global
+  agentic tool, agent PATH utility, unless user says override workspace policy
+  or keep in profile root explicitly.
 ---
 
 # Agent workspace global tools

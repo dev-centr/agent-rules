@@ -1,8 +1,11 @@
 ---
 name: chat-file-links
 description: >-
-  Use when referencing files you edited, work on, or were asked about in chat;
-  CHAT_FILE_LINKS markdown workspace-relative link rules.
+  Use when mentioning a file you are working on, just edited, or that the
+  user asked about; file name as a markdown link; workspace-relative path
+  with forward slashes; no file://; no Windows backslashes; no drive-letter
+  links; do not link incidental mentions of a common filename;
+  CHAT_FILE_LINKS; chat file links.
 ---
 
 # Chat file links

@@ -1,8 +1,9 @@
 ---
 name: writing-blog
 description: >-
-  Use when drafting or fixing Dev-Centr blog posts, essays, opinion pieces, or
-  craft tutorials (ledes, chat residue, slug/title mismatch).
+  Use when drafting or revising Dev-Centr blog posts, essays, opinion pieces,
+  craft tutorial narratives, or thinking-in-public articles; fixing ledes,
+  chat residue, or slug/title mismatch on essays.
 ---
 # Writing blog (Dev-Centr)
 

@@ -1,9 +1,12 @@
 ---
 name: github-ci-monitoring
 description: >-
-  Use when watching GitHub Actions CI or PR checks/reviews: gh event listen,
-  Event Streams (check_suite.status.changed), gh run watch, gh pr checks
-  --watch, or failed CI logs.
+  Use when monitoring GitHub Actions CI, watching a workflow run or PR checks,
+  waiting for CI to pass or fail, gh event listen, gh event subscription,
+  GitHub Event Streams, com.github.pull_request.check_suite.status.changed.v1,
+  gh run watch, gh pr checks --watch, waiting for a PR review, PR comment,
+  or merge conflict, polling GitHub Actions, or inspecting failed CI logs
+  after pushing.
 ---
 
 # GitHub CI and PR monitoring

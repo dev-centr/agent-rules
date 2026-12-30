@@ -1,8 +1,10 @@
 ---
 name: release-channels
 description: >-
-  Use when choosing/promoting nightly, alpha, beta, rc, canary, or stable
-  channels, GitHub Latest vs prerelease flags, or beta_updates.
+  Use when choosing or promoting a release channel, nightly, alpha, beta,
+  rc, release candidate, prerelease, canary, GitHub Latest, GitHub prerelease
+  checkbox, beta_updates, whether a build should stay on a channel or move
+  toward stable, release gradient, or GitHub Releases clutter from pre-releases.
 ---
 
 # Release channels

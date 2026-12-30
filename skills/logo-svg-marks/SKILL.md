@@ -1,9 +1,11 @@
 ---
 name: logo-svg-marks
 description: >-
-  Use on first pass when designing product logos, SVG marks, favicons,
-  assets/icons/*-glyph.svg, mono badges, or redrawing logos (wire binaries via
-  app-icon).
+  Use on first pass when designing product logos, SVG marks, favicons, brand
+  glyphs, or icon sets (new app, scaffold, assets/icons, *-glyph.svg,
+  *-mark.svg, *-glyph-mono.svg, currentColor icon, mono badge), redrawing a
+  logo/SVG, or copying org logos into `{org}/.github/profile/assets`
+  (exe/window/installer wiring is skill app-icon).
 ---
 
 # Logo SVG marks (first-pass design-subagent)

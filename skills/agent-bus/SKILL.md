@@ -1,9 +1,11 @@
 ---
 name: agent-bus
 description: >-
-  Use when a harness lacks a feature; agent-bus, harness-commander, hack
-  profile, removed-features.md, repair-needed, --worst-case, session-router,
-  prompting an existing desktop chat.
+  Use when a harness MCP or CLI lacks a feature: agent-bus, harness-commander,
+  hack profile, removed-features.md, profiles/<app>/<version>.json, prompting
+  an existing desktop chat, inherit the previous hack, repair-needed,
+  --worst-case --i-understand, polyglot MCP CLI wrapper, session-router, or
+  harness/agent interconnect.
 ---
 
 # Agent bus

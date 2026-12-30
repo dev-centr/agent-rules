@@ -1,9 +1,12 @@
 ---
 name: sync-agent-rules
 description: >-
-  Use when skills/rules drift, catalog vs discovery mismatch, broken
-  junctions, AGENT_RULES_SYNCED_SHA/LABEL mismatch, skills-set releases, or
-  agent-rules sync.
+  Use when skills or rules drift from the shared reference, installed skills
+  are missing/stale, catalog vs discovery mismatch, broken skill junction,
+  agent-rules behind origin, AGENT_RULES_SYNCED_SHA / AGENT_RULES_SYNCED_LABEL
+  mismatch, skills-set releases / releases/latest check, syncing local skills
+  or harness install, new machine catch-up, or pre-pull
+  rules-supply-chain-guard (HEAD..@{u}).
 ---
 
 # Sync agent rules and skills

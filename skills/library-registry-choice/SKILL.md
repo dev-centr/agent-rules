@@ -1,8 +1,11 @@
 ---
 name: library-registry-choice
 description: >-
-  Use when creating a publishable library or adding unpublished local/owned
-  deps (path/file: vs npm/DUB/PyPI/crates.io/NuGet registry).
+  Use when creating a library, scaffolding a publishable package, adding a
+  dependency on an owned or local library, path dependency, file: dependency,
+  pathDependency, "use locally", "publish the library", registry vs local disk,
+  npm/DUB/PyPI/crates.io/NuGet choice for a new package, or when bootstrap-org
+  / ship-app hits a library profile or unpublished owned dep.
 ---
 
 # Library: registry publish vs local path

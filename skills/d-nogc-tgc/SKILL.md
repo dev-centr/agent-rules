@@ -1,8 +1,10 @@
 ---
 name: d-nogc-tgc
 description: >-
-  Use when writing D code choosing @nogc vs GC, tgc, Tgc_default, import
-  tgc.gcobj, thread-local GC, or Phobos calls lacking @nogc.
+  Use when writing D, choosing @nogc versus the process GC, nogc, tgc,
+  Tgc_default, import tgc.gcobj, thread-local GC, a Phobos function with no
+  @nogc implementation, std.process from @nogc code, or the collector for a
+  DUB package.
 ---
 
 # @nogc versus tgc

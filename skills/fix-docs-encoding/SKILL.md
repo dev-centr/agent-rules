@@ -1,9 +1,10 @@
 ---
 name: fix-docs-encoding
 description: >-
-  Use when fixing double-encoded UTF-8 mojibake (â€œ garbage), check-mojibake
-  hook rejections, or invalid SVG XML Encoding/EntityName errors (transcode,
-  not refactor).
+  Use when detecting or repairing double-encoded UTF-8 mojibake (â€œ garbage),
+  check-mojibake / encoding-guard pre-commit hook rejections, or invalid SVG
+  XML Encoding/EntityName errors in Antora docs, SVGs, or Windows-edited .adoc
+  files (transcode repair, not a refactor).
 ---
 # Fix docs encoding (transcode)
 

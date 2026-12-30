@@ -1,9 +1,11 @@
 ---
 name: antora-solidstart
 description: >-
-  Use when working on antora-solidstart (ex antora-next), SolidStart docs
-  shell, content manifest, asciidoctor-d engine, or pattern C runtime docs
-  platform (not Antora 3).
+  Use when working on antora-solidstart (deprecated alias: antora-next),
+  SolidStart docs shell/platform, content manifest, headless Antora,
+  asciidoctor-d engine/convert, pattern C split artifact, Node orchestrator
+  IPC CLI, hot-reload compiler, or Dlang AsciiDoc engine (not Antora 3 static
+  output).
 ---
 
 # Antora SolidStart (experimental)

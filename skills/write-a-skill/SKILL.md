@@ -1,8 +1,11 @@
 ---
 name: write-a-skill
 description: >-
-  Use when authoring/editing SKILL.md, YAML description triggers, or skills
-  under agent-rules/skills.
+  Use when authoring or editing an agent skill, SKILL.md, skill frontmatter,
+  or a skill YAML `description` field; when adding a skill under
+  agent-rules/skills; when writing trigger words, invocation phrases,
+  or when a skill should be called; when the user asks how to write
+  a skill or write-a-skill; harness-neutral skill authoring.
 ---
 
 # Write an agent skill
@@ -23,9 +26,9 @@ Agents see `name` + `description` in the available-skills list and decide whethe
 
 ## How to write `description`
 
-- Third person. **Target 120–200 chars; hard max 256 chars.** (Keeps ~100 skills under ~20 KB total so harnesses never truncate them.)
+- Third person. **Target ~400 chars; hard max 750 chars.**
 - Lead with **when**: one crisp phrase per distinct concept plus non-obvious literal tokens (filenames like `SKILL.md`, CLI names, env vars, error codes, slash commands).
-- **No semantically redundant phrases:** models already recognize similarity. Do not stack near-duplicates (`"start the server", "run the dev server", "check running servers"` → `dev/test server, rundock`).
+- **Avoid semantically redundant spam:** do not stack near-duplicates (`"start the server", "run the dev server", "check running servers"` → `dev/test server, rundock`).
 - **No policy rules or capability blurbs** in `description` (`do not…`, workflow steps, or README summaries). Those belong in the body.
 
 More before/after pairs: [examples.md](examples.md).
@@ -41,7 +44,7 @@ Inventory: `skills/CATALOG.md`. Thin pointer only in `AGENTS.md` / `user.md`.
 ## Checklist
 
 - [ ] `description` is trigger words only — no lay summary, no policy rules
-- [ ] **120–200 chars target, 256 chars hard max**; no semantically redundant synonyms
+- [ ] **~400 chars target, 750 chars hard max**; avoid near-duplicate synonym spam
 - [ ] Third person; one job per skill
 - [ ] Canonical under `skills/<name>/`; install per `$harness.md`
 - [ ] Catalog row + optional one-line pointer; body not pasted into always-on rules

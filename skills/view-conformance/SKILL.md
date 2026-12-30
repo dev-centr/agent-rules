@@ -1,9 +1,14 @@
 ---
 name: view-conformance
 description: >-
-  Use when checking web layout/accessibility with ui-check/view-check: mobile
-  nav, tap targets (WCAG 2.2), iOS zoom, page classes, data-ui-check-*
-  attributes, or contrast waivers.
+  Use when building, reviewing, or fixing web layout/conformance with ui-check
+  or view-check: mobile header/nav, page width, edge inset, WCAG 2.2 tap/touch
+  targets, disabled/aria-disabled buttons, OAuth buttons, tooltips/click
+  hints, phone input font size / iOS zoom, clipped text, card grids, page
+  classes (marketing, document, form, workspace, directory),
+  data-ui-check-page, data-ui-check-ignore, data-ui-check-reason,
+  data-ui-check-hint, data-ui-check-card-group, contrast-check
+  suppressions/waivers, or novelty themes.
 ---
 
 # View conformance

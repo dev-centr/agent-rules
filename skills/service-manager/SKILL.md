@@ -1,9 +1,13 @@
 ---
 name: service-manager
 description: >-
-  Use for dev/test/mock/preview servers, localhost ports, rundock
-  (ensure/stop/archive/destroy), registry.json, SM-1, or post-worktree server
-  cleanup.
+  Use when starting, checking, reusing, or cleaning up dev/test/mock/preview
+  servers, localhost listeners/ports, or Rundock cards after deleting/merging
+  a git worktree: rundock (ensure, serve, stop, archive, destroy),
+  registry.json, Live Output, -listen, SM-1, orphaned worktree server, pnpm
+  dev, astro dev, npm start, vite, vinxi, next dev/start, wrangler dev,
+  workerd, node server, dub run, flutter run, cargo run, uvicorn, gunicorn,
+  http.server, bun run.
 ---
 
 # Service manager

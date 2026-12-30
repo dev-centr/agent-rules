@@ -1,9 +1,12 @@
 ---
 name: config-file-ownership
 description: >-
-  Use when creating or changing config files or keys;
-  .devcentr/file-ownership.kdl, file-roles.kdl, Switchyard Explorer icons, or
-  AI-LOCAL-LIBRARY-DOCS.local.json5.
+  Use when creating or changing a config file, config key, settings file,
+  .devcentr/file-ownership.kdl, file ownership, who owns this file, which app
+  a file belongs to, file-roles.kdl, filename role, Explorer icon for a
+  project file, file type association, Switchyard icon, registering a config
+  an app manages, modifying an existing config, an unmarked config file,
+  or AI-LOCAL-LIBRARY-DOCS.local.json5.
 ---
 
 # Config file ownership

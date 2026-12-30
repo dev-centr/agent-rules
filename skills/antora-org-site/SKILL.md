@@ -1,9 +1,14 @@
 ---
 name: antora-org-site
 description: >-
-  Use when building an Antora 3 docs site or hub: antora-playbook.yml,
-  Valentus, facto-stack, antora-search-chat, KaTeX, Kroki, docs/fixtures,
-  start_path. Skip for antora-solidstart.
+  Use when creating, wiring, or publishing an Antora 3 site or docs hub:
+  antora-playbook.yml, GitHub Pages for docs, one Antora site per org, Lunr,
+  antora-search-chat, docs.devcentr.org, Valentus theme, facto-stack /
+  antora-facto compose pack, KaTeX / latexmath, alias-component-to-latest,
+  Kroki, Mermaid, PlantUML, naive-reader docs audience, demo-data /
+  docs/fixtures / content.sources samples, docs/ layout, start_path,
+  tools-docs, platforms-docs. Skip for antora-solidstart (use skill
+  antora-solidstart).
 ---
 
 # Antora org site

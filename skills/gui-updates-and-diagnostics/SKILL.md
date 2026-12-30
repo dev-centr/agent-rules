@@ -1,9 +1,12 @@
 ---
 name: gui-updates-and-diagnostics
 description: >-
-  Use when building GUI apps (Tauri, Electron, dui/dew, Flutter, Iced, WPF,
-  Avalonia, Qt) with Settings, auto-update, redacted debug dump, rotating
-  logs, or daemon update handoff.
+  Use when creating, scaffolding, or updating any GUI application (desktop or
+  mobile, Tauri, Electron, dui/dew, dlangui, Flutter, Iced, WPF, Avalonia,
+  Go, or PyQt), adding a Settings screen or tab, implementing auto-update,
+  Check for updates button, current version display, redacted debug info or
+  Copy debug info clipboard action, Export debug dump, Open log file / Open
+  logs folder links, rotating app logs, or daemon update handoff.
 ---
 
 # GUI Updates & Diagnostics

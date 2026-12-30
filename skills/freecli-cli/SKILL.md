@@ -1,8 +1,12 @@
 ---
 name: freecli-cli
 description: >-
-  Use when building CLIs with FreeCLI standards: prohelp, help.kdl, arsd.cli,
-  --help, daemon serve, osh-shim, .shim.kdl (legacy alias: openshell).
+  Use when creating or changing a CLI, FreeCLI standards, command-line help,
+  help.kdl, prohelp, prohelp-cli, arsd.cli, --help, -help, first-run usage
+  text, a daemon serve command, a hand-written help string, registering a CLI
+  on PATH, canonical shim directory, osh-shim, or .shim.kdl. Legacy aliases
+  (retired names for FreeCLI, still matched): openshell, OpenShell,
+  openshell-cli, OpenShellOrg, openshellorg.
 ---
 
 # FreeCLI CLI

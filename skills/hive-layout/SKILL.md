@@ -1,8 +1,10 @@
 ---
 name: hive-layout
 description: >-
-  Use when organizing CODE_ROOT clones, .forks vs .clones vs owned paths,
-  deduping repos by origin URL, or gh api isFork audits (folder-schema).
+  Use when hive layout, folder-schema, CODE_ROOT clone path, .forks placement,
+  reconcile duplicate repos, misplaced fork at org root, bulk org sync clones,
+  dedupe git repos by origin URL, move fork to .forks, isFork gh api,
+  .clones vs owned vs fork path, or auditing hive directory structure.
 ---
 
 # Hive layout (clone paths + dedupe)

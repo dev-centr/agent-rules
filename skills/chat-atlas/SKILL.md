@@ -1,8 +1,10 @@
 ---
 name: chat-atlas
 description: >-
-  Use when searching or indexing past agent chats across Gemini, Cursor,
-  Antigravity, Codex, or Claude; chat-atlas.exe or chat connectors.
+  Use when searching past agent conversations, harness chat history, Gemini
+  exports, Cursor transcripts, Antigravity logs, Codex or Claude chats, semantic
+  or keyword chat search, chat-atlas, chat-atlas.exe, index agent chats, or
+  list chat connectors.
 ---
 
 # Chat Atlas CLI
