@@ -24,6 +24,10 @@ Harnesses do **not** automatically understand multi-repo policy layers. Always d
 
 On hosts where `agent-rules bootstrap` ran, check `$CODE_ROOT/AGENT-BOOTSTRAP.md` first — it lists every discovered repository on the machine and its paths.
 
+### Step 0 — Deterministic Zero-Token Init (Before Agent Edits)
+
+On a new workstation (or when `$CODE_ROOT/harness.md`, `machine.md`, or `always-push-repos.json5` is missing), run **`agent-rules bootstrap`** first (add `--sync-stubs` to append `SIGNED_OFF_BY = pending` stubs for newly installed harnesses without altering signed-off sections). That initializes every machine-local file deterministically with zero token spend and zero drift before any LLM runs `harness-setup`. Full inventory: [`general/machine-files-catalog.md`](general/machine-files-catalog.md).
+
 ---
 
 ## 2. Session Permission Probe — Choose Workflow Mode 1, 2, or 3

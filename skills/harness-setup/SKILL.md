@@ -29,6 +29,10 @@ Probe **this workstation's active harness** and session permissions, populate **
 - Agent is about to edit templates and machine paths are not yet recorded
 - `$CODE_ROOT/harness.md` is missing or clearly stale
 
+## Step 0 — Deterministic zero-token init (run first when available)
+
+If `$CODE_ROOT/harness.md`, `$CODE_ROOT/machine.md`, or `$CODE_ROOT/always-push-repos.json5` is missing and `agent-rules` (`dev-centr/agent-rules-manager`) is installed, run **`agent-rules bootstrap`** first (or `agent-rules bootstrap --sync-stubs` to append missing `SIGNED_OFF_BY = pending` harness stubs without modifying existing signed-off sections). That avoids spending agent tokens creating boilerplate machine-local files and guarantees identical structure across installations. Full inventory: [`general/machine-files-catalog.md`](../../general/machine-files-catalog.md).
+
 ## Step 1 — Resolve CODE_ROOT
 
 Read the active machine profile in the user's fork (`profiles/<machine>.md`) or probe:

@@ -8,6 +8,8 @@ Polyglot harness use is normal: one machine may run Cursor, Claude Code, Hermes,
 
 ## Structure (`## Shared` + explicit `## Harness: <slug>` sections)
 
+Prefer running `agent-rules bootstrap` (`dev-centr/agent-rules-manager`) to generate this structure deterministically with zero token spend before any agent edits it. See [`general/machine-files-catalog.md`](general/machine-files-catalog.md) for the full catalog of machine-local files created on a user's behalf.
+
 Never leave an unlabeled top block that silently implies one harness's settings apply to another. Put workstation-wide settings under `## Shared (all harnesses on this machine)`, and put every harness's own rules, discovery root, sync stamp, and sign-off under an explicit `## Harness: <slug>` header.
 
 - Single-harness block: set `HARNESS_NAME = <slug>` and `SIGNED_OFF_BY = <slug> (YYYY-MM-DD)`.

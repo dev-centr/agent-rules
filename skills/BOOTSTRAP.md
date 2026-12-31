@@ -22,12 +22,13 @@ Skills are for **heavy curricula** split **one skill per job** (e.g. `writing-ne
 
 ## On-ramp A — configure yourself
 
-1. Run skill **`harness-setup`** if `$CODE_ROOT/harness.md` is missing. Do not install Git AI during setup. Record `GIT_AI_STATUS` in machine-local inventory. Speak about Git AI only when skill **`code-provenance`** says a published release is a superior replacement for the house checkpoints.
-2. Install [**hive-watch**](https://github.com/dev-centr/hive-watch) — release installer or hive clone; tray + `hived` daemon; run once; enable start at login. Skill **`hive-watch`**. Agents read `machine.md` + `hive-watch.status.json` instead of fetching remotes every chat. Pairs with [**agent-rules-manager**](https://github.com/dev-centr/agent-rules-manager) (`agent-rules`) for agent-rules compose, bootstrap, and sync. Detail: `general/hive-watch.md`.
-3. Create `skills/<skill-name>/` with `SKILL.md` (`name` + trigger-word `description` — skill `write-a-skill`) and progressive-disclosure siblings.
-4. Install into `$SKILLS_DISCOVERY_ROOT` per `SKILLS_INSTALL` in `$harness.md` (junction, copy, or harness-native — **record method in harness.md, not in templates**).
-5. Optional: one AI-ops line in `user.md` naming the skill.
-6. New agent chat → verify discovery (or direct read from `$AGENT_RULES_PATH/skills/<name>/`).
+1. Run **`agent-rules bootstrap`** first (zero-token deterministic init from `dev-centr/agent-rules-manager`) to create missing `$CODE_ROOT/harness.md` (`## Shared` + explicit `## Harness: <slug>` + `SIGNED_OFF_BY = pending`), `machine.md`, `always-push-repos.json5`, `AgentWorkspace/` dirs, and `AGENT-BOOTSTRAP.md`. Catalog: [`general/machine-files-catalog.md`](../general/machine-files-catalog.md).
+2. Run skill **`harness-setup`** to probe live harness capabilities and sign off only this harness's `## Harness: <slug>` block (`SIGNED_OFF_BY = <slug> (YYYY-MM-DD)`). Do not install Git AI during setup. Record `GIT_AI_STATUS` in machine-local inventory. Speak about Git AI only when skill **`code-provenance`** says a published release is a superior replacement for the house checkpoints.
+3. Install [**hive-watch**](https://github.com/dev-centr/hive-watch) — release installer or hive clone; tray + `hived` daemon; run once; enable start at login. Skill **`hive-watch`**. Agents read `machine.md` + `hive-watch.status.json` instead of fetching remotes every chat. Pairs with [**agent-rules-manager**](https://github.com/dev-centr/agent-rules-manager) (`agent-rules`) for agent-rules compose, bootstrap, and sync. Detail: `general/hive-watch.md`.
+4. Create `skills/<skill-name>/` with `SKILL.md` (`name` + trigger-word `description` — skill `write-a-skill`) and progressive-disclosure siblings.
+5. Install into `$SKILLS_DISCOVERY_ROOT` per `SKILLS_INSTALL` in `$harness.md` (junction, copy, or harness-native — **record method in harness.md, not in templates**).
+6. Optional: one AI-ops line in `user.md` naming the skill.
+7. New agent chat → verify discovery (or direct read from `$AGENT_RULES_PATH/skills/<name>/`).
 
 ## On-ramp B — drop this into a permissive agent
 
@@ -36,7 +37,8 @@ Paste (and read [`INSTALL-AGENT.md`](../INSTALL-AGENT.md), or run `agent-rules i
 ```text
 Follow INSTALL-AGENT.md and skills/BOOTSTRAP.md in this agent-rules clone.
 Detect session permissions first (Mode 1 Direct FS, Mode 2 `agent-rules mount`, Mode 3 `agent-rules bundle -json` / UTCP / Streamable HTTP MCP).
-Run skill harness-setup if $CODE_ROOT/harness.md is missing (extrapolate native rule filenames; never overwrite user rules without inspect/diff/backup; halt with AGENT-RULES-INCOMPATIBLE if the harness cannot load/persist rules). Do not install Git AI. Stay quiet about a missing install. Skill code-provenance says when a published release is worth mentioning.
+Run `agent-rules bootstrap` first (zero-token deterministic init of harness.md, machine.md, always-push-repos.json5, AgentWorkspace dirs, and AGENT-BOOTSTRAP.md; see general/machine-files-catalog.md).
+Run skill harness-setup to probe live capabilities and sign off only this harness's `## Harness: <slug>` block (extrapolate native rule filenames; never overwrite user rules without inspect/diff/backup; halt with AGENT-RULES-INCOMPATIBLE if the harness cannot load/persist rules). Do not install Git AI. Stay quiet about a missing install. Skill code-provenance says when a published release is worth mentioning.
 Install hive-watch (dev-centr/hive-watch); run once; schedule daily fetch.
 Install agent skills under skills/<name>/ per harness.md.
 YAML description = trigger words (skill write-a-skill), not a lay blurb.
