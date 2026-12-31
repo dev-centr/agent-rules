@@ -1,5 +1,6 @@
 = Agent Rules
 :description: Forkable modular agent rules with 1-step assembly for local AI coding assistants.
+:page-aliases: home::tools/agent-rules.adoc
 :page-audience: People evaluating or adopting Dev-Centr agent-rules (new members, harness adopters, docs visitors)
 :page-usage-context: Component landing page on the docs hub — orientation, not a deep how-to
 :page-context-surface: component-home
@@ -29,13 +30,14 @@ https://docs.devcentr.org/tools/agent-rules/
 * Shared end-user / project agent instructions (`user.md`, `general/`, `profiles/`)
 * **Harness-neutral** templates — machine/harness facts in `$CODE_ROOT/harness.md` and `$CODE_ROOT/machine.md`
 * Assembled locally (paste or via rules-manager)
-* Optional on-demand agent skills under `skills/` — start at xref:bootstrap.adoc[Bootstrap agent skills]
+* Optional on-demand agent skills under `skills/` — start at xref:bootstrap.adoc[Bootstrap agent skills] (see also xref:general-knowledge::how-to/bootstrap-cursor-skills.adoc[Bootstrap Cursor skills] · xref:general-knowledge::explanation/infrastructure/vibe-coding-bootstrap.adoc[Vibe coding bootstrap])
 
 == Start here
 
 * xref:editorial-titles.adoc[Editorial titles] — cold-reader gate, enthymemic titles, agent self-test
 * xref:case-study-agent-voice-vs-reader-voice.adoc[Case study: agent voice vs reader voice] — URL-identity rewrite as a cautionary tale
 * xref:harness-neutral.adoc[Harness-neutral architecture] — **rules geography** map (layered deltas; personal fork is not HEAD parity)
+* xref:agent-harness.adoc[DevCentr agent harness] — lightweight runtime direction (T3code weight class, dlang-supplemental native core)
 * xref:agent-workspace.adoc[Agent workspace] — machine-local utilities + scratch; spill stays in harness paths
 * xref:changelog.adoc[Changelog] — functional history (including layer renames)
 
