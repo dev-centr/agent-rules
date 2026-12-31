@@ -32,7 +32,7 @@ Pick the narrowest scope. If unclear, ask.
 
 1. **Identify the rule.** State it back in one sentence.
 2. **Determine scope.** Portable, org, project, harness-local, workstation, or harness config?
-3. **Write the file(s).** Never put machine paths in forkable templates.
+3. **Write the file(s).** Never put machine paths in forkable templates. When recording a ban after a file, encoding, or state corruption incident, follow `general/ban-corrupting-patterns.md`: capture the exact root cause, pair the ban with a concrete safe alternative, and patch any owned script/CLI/hook at the source when possible.
 4. **Cross-post when useful.** Portable detail + harness-local summary in `$LOCAL_RULES_DIR` when the harness supports it.
 5. **Commit and push.** Edits in an owned `agent-rules` repo (this is where portable and org rules live) are always committed and pushed in this run (skill `always-push-repos`), after skill `rules-supply-chain-guard` if origin has moved. Do not ask for approval. For other always-push repos, do the same. For every other repo, commit and push if the user has been committing in this session.
 
