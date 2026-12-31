@@ -20,6 +20,7 @@ Sourced 2026-12-06 from `{org}/agent-rules` wrappers present on the desktop hive
 | `freecli` | Wrapper on the desktop (2026 replacement umbrella) |
 | `HCI-Nerdz` | Wrapper on the desktop; named in `agents/demos-and-push.md` |
 | `LinxPhotos` | Wrapper on the desktop |
+| `NerdzIndustries` | Wrapper on the desktop; holding company org |
 | `nonprofit-resources` | Wrapper on the desktop |
 | `openshellorg` | Retired name; the org is now `freecli` (row above). Older docs, URLs, and clones may still say OpenShellOrg; GitHub redirects the old name. No `openshellorg/agent-rules` wrapper was present on the desktop on 2026-12-06; the wrapper is under `freecli` |
 | `PolyglotScan` | Wrapper on the desktop |
