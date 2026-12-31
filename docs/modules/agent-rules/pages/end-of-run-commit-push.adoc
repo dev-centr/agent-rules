@@ -4,8 +4,8 @@
 :page-audience: Contributors and maintainers who wonder why agents commit locally after a chat and do not push automatically
 :page-usage-context: Explanation on the docs hub; portable rule in `general/end-of-run.md`
 :page-orig-author: Ryan Johnson
-:page-last-author: name=Ryan Johnson; harness=Grok Bot
-:page-last-edited: 2026-11-29
+:page-last-author: name=Ryan Johnson; harness=antigravity; model=gemini-4-neon
+:page-last-edited: 2026-12-31
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -25,7 +25,7 @@ If an agent commits at the end of a chat and then **stops without pushing**, tha
 
 == The rule (short)
 
-When an agent run **changes files** in an owned repo, it closes the run with **logical commits** on a feature branch and **does not push**, unless you explicitly asked to push, deploy, or open a PR — or the repo is **always-push** (shared `agent-rules` trees and any repo that opts in with `.agent-push-policy.json5`; see xref:always-push-repos.adoc[Always-push repos]).
+When an agent run **changes files** in an owned repo, it closes the run with **logical commits** on a feature branch and **does not push**, unless you explicitly asked to push, deploy, or open a PR — or the repo is **always-push** (shared `agent-rules` trees, owned `.issues` / `$ISSUES_REPO` whenever used, and any repo that opts in with `.agent-push-policy.json5`; see xref:always-push-repos.adoc[Always-push repos]).
 
 The agent reports the repo, branch, and commit hash so you can review and ask for a push later.
 
@@ -65,7 +65,7 @@ When you want the other machine to continue the same work, ask to push (or pick 
 * Secrets are present — stop and warn; never commit them.
 * Detached HEAD or a commit hook failure — report instead of bypassing hooks.
 * Read-only / ask mode where the harness forbids writes.
-* Skill `issues-repo-record` on `ISSUES_REPO` — that filing repo still commits **and** pushes.
+* Owned `.issues` (`$ISSUES_REPO`) is always-push whenever used (xref:always-push-repos.adoc[Always-push repos] and skill `issues-repo-record`) — commit **and** push on every use.
 * **Parallel worker leaves** in a multitask / multi-subagent / harness swarm wave — those nodes **commit locally**; the coordinator also stays commit-only unless you asked to push. Detail: link:https://github.com/dev-centr/agent-rules/blob/main/general/parallel-git-closeout.md[`general/parallel-git-closeout.md`].
 
 == Parallel waves

@@ -3,21 +3,22 @@ name: push-code
 description: >-
   Use when pushing code, git push, push changes, push to remote, push my
   commits, on pushing code, or when the user asks to push or deploy; when
-  the repo is always-push, an owned agent-rules clone, .agent-push-policy.json5,
-  or end-of-run / session-start finds agent-rules dirty or ahead of origin.
+  the repo is always-push, an owned agent-rules clone, an owned .issues /
+  ISSUES_REPO checkout, .agent-push-policy.json5, or end-of-run /
+  session-start finds agent-rules dirty or ahead of origin.
   Also after github-repo-access routes branch_pr or fork_pr following an
   authorized push request.
 ---
 
 # Push code
 
-**Owned `agent-rules` repos, and any other always-push repo** (skill `always-push-repos`: marker `.agent-push-policy.json5`, catalog `$CODE_ROOT/always-push-repos.json5`, or an owned clone named `agent-rules`), are committed and pushed in the same run. Do not ask for approval. Run skill `rules-supply-chain-guard` before applying a remote update. A dirty tree or unpushed commits found at session start or end of run get the same close-out. The only exceptions are an explicit "don't push" for this run, or work that is visibly half-finished or broken.
+**Owned `agent-rules` repos, owned `.issues` (`$ISSUES_REPO`) repos whenever used, and any other always-push repo** (skill `always-push-repos`: marker `.agent-push-policy.json5`, catalog `$CODE_ROOT/always-push-repos.json5`, or an owned clone named `agent-rules` or `.issues`), are committed and pushed in the same run. Do not ask for approval. Run skill `rules-supply-chain-guard` before applying a remote update. A dirty tree or unpushed commits found at session start or end of run get the same close-out. The only exceptions are an explicit "don't push" for this run, or work that is visibly half-finished or broken.
 
 Push when the user **explicitly asked** to push or deploy, **or** when the repo is always-push as above. End-of-run close-out for every other repo is **commit-only** (`general/end-of-run.md`): if they did not ask to push and the repo is not always-push, use skill `git-commit` and stop before push. Do not add a background auto-push timer.
 
 **When asked why** agents commit at the end of a chat but do not push ordinary repos: cite `general/end-of-run.md` § Why — local tests and stacked branches stay on the machine until you ask to publish; a daily unpushed-commits check (not a 24-hour auto-push) surfaces forgotten work; PRs are for shared repos, forks, or isolated review. **Exception:** owned `agent-rules` (and other always-push repos) *are* pushed in the same run, so every machine stays in sync.
 
-**Exception:** skill `issues-repo-record` — every `ISSUES_REPO` record ends with push (including media backup under `images/`, and image-only pushes before embed on the raw-URL fallback).
+**Exception:** owned `.issues` (`$ISSUES_REPO`) is always-push whenever used (skill `always-push-repos` and skill `issues-repo-record`) — every edit or record ends with commit and push (including media backup under `images/`, and image-only pushes before embed on the raw-URL fallback).
 
 ## Parallel workers (deferred push)
 

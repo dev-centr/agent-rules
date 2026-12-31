@@ -33,7 +33,7 @@
         "reason": { "type": "string", "minLength": 1 },
         "source": {
           "enum": ["marker", "name-heuristic"],
-          "description": "marker = .agent-push-policy.json5 was found in the repo; name-heuristic = owned clone named agent-rules (org overlay or canonical) registered so machines stay in sync before the marker is added."
+          "description": "marker = .agent-push-policy.json5 was found in the repo; name-heuristic = owned clone named agent-rules (org overlay or canonical) or .issues ($ISSUES_REPO) registered so machines stay in sync before the marker is added."
         },
         "markerPresent": { "type": "boolean" },
         "registered": { "type": "string", "format": "date-time" },

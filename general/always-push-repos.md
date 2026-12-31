@@ -10,6 +10,8 @@ Skill: always-push-repos.
 
 Owned **`agent-rules`** repos must stay in sync across machines. Any change to one — rules, skills, catalogs, or other files — is committed and pushed in the **same run**. Do not ask for approval. That also applies to a dirty tree or unpushed commits found at session start or at end of run. Run skill `rules-supply-chain-guard` before applying a remote update. The only exceptions are an explicit "don't push" for this run, or work that is visibly half-finished or broken — then report what is missing and leave it unpushed.
 
+Owned **`.issues`** (`$ISSUES_REPO`) repos follow the same always-push close-out **whenever used or touched** in a run — whether filing via skill `issues-repo-record` or making any other edit to `.issues`. Commit and push in the same run without asking, including any coherent unpushed commits found when opened.
+
 The same always-push close-out applies to any other repo that has an always-push marker or is listed in the machine-local catalog (skill `push-code`, including `github-repo-access` routing). Guest-repo, fork, and protected-branch gates still apply — always-push is not permission to force-push or to push a third-party upstream.
 
 Default close-out for every other repo is **local-first** (`general/end-of-run.md`): commit locally and push only when the user asks.
@@ -43,15 +45,17 @@ Agents **inspect and update** the catalog:
 3. If a catalogued repo no longer has the marker, and the name-heuristic below does not still apply, remove the entry (or update it) and record the change.
 4. After changing the catalog, write `updated` and the entry’s `updated` timestamp.
 
-## Name heuristic (agent-rules)
+## Name heuristics (agent-rules and .issues)
 
-Owned clones whose directory is named **`agent-rules`** under `$CODE_ROOT/<host>/<owner>/agent-rules` (not `.forks`, not `.worktrees`, not `.clones`) must stay in sync across machines even before the marker is added. Register them with `source: "name-heuristic"` and `markerPresent: false` until the marker exists. Do not treat a third-party or guest clone as always-push just because of its name.
+Owned clones whose directory is named **`agent-rules`** under `$CODE_ROOT/<host>/<owner>/agent-rules` or **`.issues`** (`$ISSUES_REPO`) under `$CODE_ROOT/<host>/<owner>/.issues` (not `.forks`, not `.worktrees`, not `.clones`) must stay in sync across machines even before the marker is added. Register them with `source: "name-heuristic"` and `markerPresent: false` until the marker exists. Do not treat a third-party or guest clone as always-push just because of its name.
 
-When adding a new owned `agent-rules` overlay or the canonical `dev-centr/agent-rules` repo, also add the marker in that repo (separate change if this run is not already editing it).
+Cadence differs slightly: owned `agent-rules` checkouts are audited at session start and end of run; owned `.issues` repos are committed and pushed whenever used or touched in a run (including any coherent unpushed commits found when opened).
+
+When adding a new owned `agent-rules` overlay, the canonical `dev-centr/agent-rules` repo, or a new owned `.issues` repo, also add the marker in that repo (separate change if this run is not already editing it).
 
 ## End-of-run behavior
 
-If the repo is always-push (owned `agent-rules`, a marker, or the catalog, including the name heuristic):
+If the repo is always-push (owned `agent-rules`, owned `.issues` / `$ISSUES_REPO` when used, a marker, or the catalog, including the name heuristics):
 
 1. At session start and at end of run, `git fetch` and check `git status -sb`. If incoming commits exist, run skill `rules-supply-chain-guard` before applying them.
 2. Commit locally as usual (`git-commit` / `push-code` commit steps). If the working tree is dirty, commit those edits even when this run did not create them, provided the work is coherent. Do not leave a coherent tree uncommitted.
@@ -71,6 +75,7 @@ If that state file exists with `auto-push=true` and a live `pid` (or `http://127
 ## Related
 
 - Skill `always-push-repos`
+- Skill `issues-repo-record` — issue/PR filing workflow backed by `$ISSUES_REPO`
 - `general/end-of-run.md` — local-first default
 - Skill `push-code` / `github-repo-access`
 - `general/harness-boundary.md` — catalog is machine-local; marker is project source

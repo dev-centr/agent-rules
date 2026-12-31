@@ -14,11 +14,9 @@ description: >-
 
 ## Contract
 
-Recording in `ISSUES_REPO` **is submitting**. By the time the agent writes into `submissions/`, the user has asked to file — not to leave a local draft.
+Recording in `ISSUES_REPO` **is submitting**. Owned `.issues` (`$ISSUES_REPO`) is also classified as an **always-push** repo whenever used (skill `always-push-repos`; commit `.agent-push-policy.json5` and register in `$CODE_ROOT/always-push-repos.json5`), so every edit to `.issues` — not only `submissions/` — ends with **commit and push** to `origin` (usually `main`).
 
-Every record step ends with **commit and push** to `origin` (usually `main`). This overrides skill `git-commit` / `push-code` “only when asked” for `ISSUES_REPO` only.
-
-Do **not** leave submission files uncommitted or unpushed.
+This overrides skill `git-commit` / `push-code` “only when asked” for `ISSUES_REPO`. Do **not** leave `.issues` changes or submission files uncommitted or unpushed.
 
 Resolve `ISSUES_REPO` from the machine profile (`profiles/<machine>.md`) or `$ISSUES_REPO` in constants (e.g. `$CODE_ROOT/github.com/<GITHUB_USER>/.issues`). Follow that repo’s README; house layout:
 
@@ -220,6 +218,7 @@ git push origin main
 
 | Skill | Role |
 | --- | --- |
+| `always-push-repos` | Classifies owned `.issues` / `$ISSUES_REPO` as always-push whenever used; marker + machine catalog |
 | `issue-reports` | Draft quality, `gh issue create`, when filing is warranted |
 | `draft-pr` | PR voice, push product branch, `gh pr create` (+ `--attach` when media) |
 | **This skill** | Layout, media backup, front matter, **always push** `ISSUES_REPO` |

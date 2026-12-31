@@ -4,7 +4,7 @@
 :page-usage-context: Timeline index on the docs hub; detail pages under `changelog-details/` inherit this audience unless scoped narrower
 :page-orig-author: Ryan Johnson
 :page-last-author: name=Ryan Johnson; harness=antigravity; model=gemini-4-neon
-:page-last-edited: 2026-12-30
+:page-last-edited: 2026-12-31
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -19,6 +19,13 @@ Latest contributor:: {page-last-author}
 Last updated:: {page-last-edited}
 ****
 endif::[]
+
+== 2026-12-31
+
+=== Always-push policy for owned `.issues` repositories
+
+* Extended the always-push policy and name heuristics in `general/always-push-repos.md`, `general/end-of-run.md`, `schemas/agent-push-policy/always-push-repos.schema.json`, `user.md`, and `AGENTS.md` to cover owned `.issues` (`$ISSUES_REPO`) repositories whenever used, parallel to owned `agent-rules` repos.
+* Updated skills `always-push-repos`, `push-code`, `git-commit`, `issues-repo-record`, and `skills/CATALOG.md`, plus docs pages xref:always-push-repos.adoc[Always-push repos] and xref:end-of-run-commit-push.adoc[End-of-run commit (local-first)].
 
 == 2026-12-30
 

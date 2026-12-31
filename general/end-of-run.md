@@ -10,7 +10,7 @@ Detail for user.md one-liner + skills `git-commit` / `push-code`.
 When an agent run **changes files** in one or more git repos, **or** finds a dirty or unpushed **always-push** repo (including at session start, and including edits this run did not create), close it out **before ending the run** (final user-facing reply):
 
 1. In each affected repo, run local tests/builds that fit the change, then split the dirty tree into **logical commits** (skill `git-commit` / `push-code` commit steps).
-2. **Always-push repos** (owned `agent-rules`, marker `.agent-push-policy.json5`, or catalog `$CODE_ROOT/always-push-repos.json5`; skill `always-push-repos`): commit **and** push in the same run so every machine stays in sync. Run skill `rules-supply-chain-guard` before applying a remote update. Do not ask for approval. The only exceptions are an explicit "don't push" for this run, or work that is visibly half-finished or broken — then report what is missing and leave it unpushed.
+2. **Always-push repos** (owned `agent-rules`, owned `.issues` / `$ISSUES_REPO` whenever used, marker `.agent-push-policy.json5`, or catalog `$CODE_ROOT/always-push-repos.json5`; skill `always-push-repos`): commit **and** push in the same run so every machine stays in sync. Run skill `rules-supply-chain-guard` before applying a remote update. Do not ask for approval. The only exceptions are an explicit "don't push" for this run, or work that is visibly half-finished or broken — then report what is missing and leave it unpushed.
 3. **Every other repo:** stop without pushing unless the user explicitly asked to push, deploy, open a PR, or otherwise publish the work.
 4. In the final reply, report the repo, branch, and commit hash (and any worktree path). For always-push repos, also report the remote SHA.
 
@@ -61,7 +61,7 @@ Detail: `general/parallel-git-closeout.md`. Parents must still omit push authori
 - Detached HEAD, no branch, or a commit hook failure — stop and report; do not `--no-verify`.
 - Read-only / ask mode where the harness forbids writes — skip.
 - **No direct push on upstream** when a push *was* requested — skill `github-repo-access` routes to **branch+PR** or **fork PR**; explain. Detail: `general/github-push-routing.md`.
-- Skill `issues-repo-record` on `ISSUES_REPO` — that filing repo still commits **and** pushes (including media backup).
+- Owned `.issues` (`$ISSUES_REPO`) is an always-push repo whenever used (skill `always-push-repos`, in addition to skill `issues-repo-record` media backup) — commit **and** push on every use.
 - **Parallel worker leaf** with `GIT_CLOSEOUT=commit-only` / `coordinator-batch` — commit locally; do not push (`general/parallel-git-closeout.md`).
 
 ## Scope
