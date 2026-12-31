@@ -15,7 +15,7 @@ Load skill **`github-repo-access`** when push or PR is in scope.
 
 GitHub permissions are per **account**, not per chat instruction. A senior developer with **write** or **admin** on a repo can push directly; a **member** with **read** or a **protected default branch** cannot — the agent routes to a **PR** (or fork PR) so work still lands on the remote without pretending access exists.
 
-Cached facts live in **`$CODE_ROOT/machine.md`** (`<!-- github-access:begin -->` block) so the agent does not re-probe every message.
+Cached facts live in **`$CODE_ROOT/machine.md`** inside the **single canonical** `<!-- github-access:begin --> ... <!-- github-access:end -->` block (never scoped variants) so the agent does not re-probe every message. Update rows idempotently via `agent-rules machine record-access` (or UTF-8 no-BOM upsert — never PowerShell 5.1 regex/Set-Content rewrites); repair drift with `agent-rules machine sanitize`.
 
 ## Routes
 

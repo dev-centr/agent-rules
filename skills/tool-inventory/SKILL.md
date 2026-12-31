@@ -54,7 +54,7 @@ Notes:
 Rules:
 - Never write secrets, tokens, passwords, or environment values.
 - Keep the tool list concise (names are enough).
-- If the file already has a “Tool inventory” section, you may append or update by adding a new timestamped block.
+- **Idempotency:** distinct change events get distinct `## Tool inventory: <timestamp>` blocks, but re-running for the same label/timestamp must update that existing block in place instead of appending a duplicate. Never rewrite `machine.md` via PowerShell 5.1 `Get-Content`/`Set-Content` (use file-edit tools or UTF-8 no-BOM).
 
 ## Step 3: Tell the agent what was recorded
 

@@ -68,14 +68,20 @@ Use `viewerPermission` + fork + protection:
 
 Org **Member** role alone does not imply write — trust `viewerPermission` on the repo.
 
-## Step 4 — Record in `$CODE_ROOT/machine.md`
+## Step 4 — Record in `$CODE_ROOT/machine.md` (idempotent upsert)
 
-Append or refresh the delimited block (do not commit this file):
+**Preferred (zero-token, UTF-8 safe, strictly idempotent):** when `agent-rules` (`dev-centr/agent-rules-manager`) is installed, run:
+
+```text
+agent-rules machine record-access --repo <owner>/<repo> --perm <PERM> --fork <true|false> --default <branch> --protected <true|false> --route <route> --identity <login> --checked <ISO-date>
+```
+
+If `agent-rules` is unavailable, upsert into the **single canonical** delimited block (do not commit this file):
 
 ```markdown
 <!-- github-access:begin -->
 Last checked: 2026-09-01T12:00:00-05:00
-Identity: amdphreak (counter: 1)
+Identity: <login> (counter: 1)
 
 | Repo | Perm | Fork | Default | Protected | Route | Checked |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -85,9 +91,12 @@ Identity: amdphreak (counter: 1)
 
 Rules:
 
-- Update the row for `owner/repo` when re-probed; bump `(counter: N)` on identity line when reused.
+- **One canonical block only:** NEVER invent scoped variants such as `<!-- github-access:<topic>:begin -->`.
+- **Upsert by `<owner>/<repo>` (case-insensitive):** update the existing row in place rather than appending a duplicate row; bump `(counter: N)` on the single `Identity:` line.
+- **No PowerShell regex rewrites:** NEVER mutate `machine.md` with PowerShell 5.1 `[regex]::Replace`, `Get-Content`, `Set-Content`, or `>` (causes splice corruption and UTF-8 mojibake). Always use `agent-rules machine record-access` or a clean UTF-8 (no BOM) file-edit tool with a unique anchor.
+- **Repair drift:** run `agent-rules machine sanitize` to collapse duplicate blocks/rows and fix mojibake deterministically.
 - Never store tokens or secret env values.
-- If probe failed, add a row with `Route: blocked` and `Notes: <reason>`.
+- If probe failed, upsert a row with `Route: blocked` and `Notes: <reason>`.
 
 Pattern copied from hive-watch stamp in `machine.example.md`.
 

@@ -22,8 +22,8 @@ Examples of what belongs here:
 - Tool install locations / PATH gaps (`ffmpeg` missing, Flutter SDK path)
 - Screenshot folders, hardware quirks on this PC
 - “This machine’s CODE_ROOT is …”
-- **Hive remotes stamp** — maintained by [`hive-watch`](https://github.com/dev-centr/hive-watch) between `<!-- hive-watch:begin -->` / `<!-- hive-watch:end -->` (do not hand-edit the timestamp unless hive-watch is unavailable)
-- **GitHub repo access cache** — maintained by skill `github-repo-access` between `<!-- github-access:begin -->` / `<!-- github-access:end -->` (identity + per-repo `viewerPermission`, protection, route; refresh on push/PR or when stale >24h)
+- **Hive remotes stamp** — maintained by [`hive-watch`](https://github.com/dev-centr/hive-watch) in a **single** `<!-- hive-watch:begin -->` / `<!-- hive-watch:end -->` block (do not hand-edit the timestamp unless hive-watch is unavailable)
+- **GitHub repo access cache** — maintained idempotently by `agent-rules machine record-access` (skill `github-repo-access`) in a **single canonical** `<!-- github-access:begin -->` / `<!-- github-access:end -->` block (no scoped variants, one row per `owner/repo`, refresh on push/PR or when stale >24h; repair drift with `agent-rules machine sanitize`)
 - **Always-push repo catalog** — `$CODE_ROOT/always-push-repos.json5`, maintained by skill `always-push-repos` (not the same file as `hive-watch.status.json`)
 
 Examples of what does **not** belong here (put elsewhere):
