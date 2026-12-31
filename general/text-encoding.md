@@ -1,6 +1,6 @@
 # Text encoding: never double-encode UTF-8
 
-**Rule:** never rewrite a text file through a path that guesses the encoding. On Windows that means: do **not** use Windows PowerShell 5.1 `Get-Content` / `Set-Content` / `Out-File` / `Add-Content` / `>` redirection on text files unless you pass an explicit UTF-8 (no BOM) encoding. Prefer the harness file-edit tools, PowerShell 7 (`pwsh`, UTF-8 by default), Node/Python with explicit `utf8`, or .NET with `UTF8Encoding($false)`. Check for mojibake before every commit.
+**Rule:** never rewrite a text file through a path that guesses the encoding, and **never** perform shell regex in-place rewrites (`[regex]::Replace($text, $pat, "...")`, PowerShell `-replace ... | Set-Content`, `sed -i`, `perl -pi`) on tracked text files, configs, or machine-local docs (`machine.md`, `harness.md`). On Windows, do **not** use Windows PowerShell 5.1 `Get-Content` / `Set-Content` / `Out-File` / `Add-Content` / `>` redirection on text files unless you pass an explicit UTF-8 (no BOM) encoding. Prefer dedicated idempotent CLIs, harness file-edit tools with unique anchors, or UTF-8 scripts using literal string replacement / callback evaluators. Check for mojibake before every commit.
 
 **Exception (agent-use tweak):** where the session env check (below) reports that 5.1 `>` / `>>` write UTF-8, redirection is fine for **logs, scratch output and captured command output**. It is not fine for JSON, YAML, scripts, config files, or anything a parser or the repo tracks: 5.1 writes a BOM there, and the file still needs `WriteAllText` with `UTF8Encoding($false)` or a file-edit tool.
 
@@ -31,7 +31,20 @@ Real incidents: InstaLay `release.yml` (GitHub rejected the workflow file), Inst
 | Script on Windows | `pwsh` 7, or in 5.1: `[IO.File]::ReadAllText($p, [Text.UTF8Encoding]::new($false))` and `[IO.File]::WriteAllText($p, $text, [Text.UTF8Encoding]::new($false))`. |
 | 5.1 cmdlets you cannot avoid | `Get-Content -Raw -Encoding UTF8` (reads fine) and **write with .NET** as above; 5.1's `-Encoding UTF8` on write adds a BOM. |
 | Node / Python | `fs.readFileSync(p, "utf8")` / `open(p, encoding="utf-8")`, and the same on write. |
-| Never | `(Get-Content f) -replace ... | Set-Content f` with no `-Encoding`; `>` / `>>` into JSON, YAML, scripts, config or any tracked text file in 5.1 (UTF-16LE, or UTF-8 with a BOM once the tweak is on). |
+| Never | `(Get-Content f) -replace ... | Set-Content f` with no `-Encoding`; `[regex]::Replace($text, $pat, "...")` string replacements (active `$` tokens like `$_` / `$&` splice the whole file!); `sed -i` / `perl -pi` on configs or machine docs; `>` / `>>` into JSON, YAML, scripts, config or any tracked text file in 5.1 (UTF-16LE, or UTF-8 with a BOM once the tweak is on). |
+
+## Ban: shell regex replacement on text files (`.NET Regex.Replace` `$` splice hazard)
+
+Shell regex in-place rewrites are **banned** on tracked files, configs, and machine-local docs (`$CODE_ROOT/machine.md`, `$CODE_ROOT/harness.md`).
+
+- **Why:** In .NET `Regex.Replace(input, pattern, replacementString)`, `$` tokens inside the replacement string are active substitution directives — **`$_` expands to the entire input file**, `$&` to the full match, `` $` `` / `$'` to prefix/suffix, and `$1`–`$9` to capture groups. Combining PowerShell double-quoted interpolation with `[regex]::Replace` caused the `2026-09-30` `$CODE_ROOT/machine.md` corruption, splicing the entire document inside its own `Identity:` line, duplicating managed blocks, and introducing UTF-8 mojibake. Python `re.sub` and `sed -i` carry similar escape/delimiter hazards when given raw strings.
+- **Safe alternatives (use in this order):**
+  1. **Dedicated idempotent CLI** when one exists — e.g., `agent-rules machine record-access` / `agent-rules machine sanitize` for `machine.md`, `agent-rules sync` for `harness.md`.
+  2. **Harness file-edit / patch tool** (`edit_file`, `StrReplace`, `apply_patch`) with a **unique surrounding anchor** so global replace never hits duplicate lines.
+  3. **UTF-8 script with literal/callback replacement** when bulk edits truly require scripting:
+     - `bun run` / Node `fs.readFileSync(p, "utf8")` with a **callback replacer** (`str.replace(re, () => literal)` — callbacks never expand `$`)
+     - Python `open(..., encoding="utf-8")` with `re.sub(pat, lambda _: literal, text)`
+     - PowerShell / .NET ONLY `[IO.File]::ReadAllText`/`WriteAllText` (`UTF8Encoding($false)`) paired with literal `.Replace(old, new)` or `[regex]::Replace($text, $pat, [System.Text.RegularExpressions.MatchEvaluator]{ param($m) ... })`.
 
 Console output in 5.1 is also lossy: non-ASCII printed to the terminal may show as `?` or junk even when the file is fine. Do not "fix" a file because the terminal showed garbage; verify with the guard (it prints escapes such as `\u{2014}`).
 
