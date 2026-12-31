@@ -74,6 +74,11 @@ Do not assume Cursor. Discover and record.
 
 Create or update from `harness.example.md` at `$AGENT_RULES_PATH`. Use concrete paths on **this machine only**.
 
+- Put workstation-wide settings (`AGENT_WORKSPACE_*`, `GIT_AI_STATUS`, `WINDOWS_PATH_TRUNCATION`, `BITWARDEN_*`, `ENV_CHECK`, `ENCODING_GUARD`, `AGENT_SHELL*`) under `## Shared (all harnesses on this machine)`.
+- Give **every** harness its own explicit `## Harness: <slug>` section — never leave an unlabeled top block.
+- Use `HARNESS_NAME = <slug>` for a single-harness block, or `HARNESS_NAMES = <slug1>, <slug2>` ONLY when multiple harnesses genuinely share the exact same rules/discovery paths. Every participating harness must record its own `SIGNED_OFF_BY = <slug> (YYYY-MM-DD)`.
+- When another harness is installed on disk but not yet probed, add a `## Harness: <slug>` stub with `SIGNED_OFF_BY = pending` instead of assuming it shares another harness's block.
+
 Never write these values into `user.md`, `AGENTS.md`, `general/*`, `agents/*`, or upstream `profiles/*` templates.
 
 ## Step 4 — Install skills (if applicable)

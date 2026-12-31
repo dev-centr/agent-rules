@@ -149,9 +149,10 @@ Before declaring any dependency CLI (`git-ai`, `uv`, `node`, `pnpm`, `gh`, `hive
 
 ### 4. Stamp and verify
 
-1. Write into `$CODE_ROOT/harness.md` (machine-local only):
+1. Write into **this harness's** explicit `## Harness: <slug>` section of `$CODE_ROOT/harness.md` (machine-local only; shared machine-wide keys such as `WINDOWS_PATH_TRUNCATION` and `GIT_AI_STATUS` live under `## Shared (all harnesses on this machine)` — never leave an unlabeled top block or silently inherit another harness's block; shared multi-harness blocks require `HARNESS_NAMES` + per-harness `SIGNED_OFF_BY`):
 
 ```text
+SIGNED_OFF_BY = <slug> (<ISO-8601 date>)
 AGENT_RULES_SYNCED_SHA = <REF_SHA>
 AGENT_RULES_SYNCED_LABEL = <REF_LABEL or empty>
 AGENT_RULES_SYNCED_AT = <ISO-8601 date>

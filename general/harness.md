@@ -8,7 +8,7 @@ Machine-specific values live in $CODE_ROOT/harness.md (see harness.example.md).
 ## Principles
 
 - **Templates are forkable; machine files are not.** Never commit `$CODE_ROOT/harness.md`, `$CODE_ROOT/machine.md`, or filled `profiles/<machine>.md` paths into upstream `dev-centr/agent-rules`.
-- **Polyglot harness use:** one workstation may alternate harnesses. Re-read `$CODE_ROOT/harness.md` when the active harness changes.
+- **Polyglot harness use:** one workstation may alternate harnesses. Re-read `$CODE_ROOT/harness.md` when the active harness changes. Structure `$CODE_ROOT/harness.md` with `## Shared (all harnesses on this machine)` for machine-wide settings followed by explicit `## Harness: <slug>` sections — never leave an unlabeled top block.
 - **Skills are canonical in this repo** under `$AGENT_RULES_PATH/skills/<name>/`. Harness-specific install/discovery is recorded in `harness.md`, not duplicated in skill bodies.
 - **Layer precedence is not automatic.** Harnesses do not rank portable vs org vs project rules — the agent must follow explicit stacking instructions in `AGENTS.md` / `user.md`.
 
@@ -42,7 +42,9 @@ On Windows (`ENVIRONMENT = windows`), also run the mandatory **Windows `PATH` tr
 
 | Variable | Purpose |
 | --- | --- |
-| `HARNESS_NAME` | Active harness identifier |
+| `HARNESS_NAME` | Active harness identifier inside a single-harness `## Harness: <slug>` block |
+| `HARNESS_NAMES` | Comma-separated harness identifiers ONLY when multiple harnesses genuinely share the exact same rules/discovery block (each must sign off in `SIGNED_OFF_BY`) |
+| `SIGNED_OFF_BY` | Per-harness sign-off stamp (`<slug> (YYYY-MM-DD)` or `pending`) proving the harness probed and verified its own block rather than inheriting silently |
 | `ALWAYS_ON_RULES` | Where thin preamble / composed rules are injected |
 | `SKILLS_DISCOVERY_ROOT` | Where harness auto-discovers linked skills, or `none` |
 | `LOCAL_RULES_DIR` | Machine-local overlay rules (never sync) |
