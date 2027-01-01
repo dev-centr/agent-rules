@@ -3,8 +3,9 @@ name: freecli-cli
 description: >-
   Use when creating or changing a CLI, FreeCLI standards, command-line help,
   help.kdl, prohelp, prohelp-cli, arsd.cli, --help, -help, first-run usage
-  text, a daemon serve command, a hand-written help string, registering a CLI
-  on PATH, canonical shim directory, osh-shim, or .shim.kdl. Legacy aliases
+  text, a daemon serve command, a hand-written help string, a CLI started from
+  a file manager, registering a CLI on PATH, canonical shim directory,
+  osh-shim, or .shim.kdl. Legacy aliases
   (retired names for FreeCLI, still matched): openshell, OpenShell,
   openshell-cli, OpenShellOrg, openshellorg.
 ---
@@ -20,6 +21,7 @@ Formerly skill `openshell-cli`. The OpenShell name is retired (the org is FreeCL
 Read the page that matches the change:
 
 - What it prints: [CLI Output](https://docs.freecli.org/freecli/standard-cli-output/)/ (`CO-n`). House pointer `general/cli-output.md`.
+- Started from a file manager: skill `cli-file-manager-launch` (`CO-28` to `CO-34`). The notice names a designated GUI by window title and does not start it.
 - Console text (`CO-21` to `CO-26`): on Windows write UTF-16 with `WriteConsoleW` to a console and raw UTF-8 (no BOM) to files and pipes, and never change the console code page. A D tool imports `prohelp.termout` (in the next prohelp release) instead of the output names in `std.stdio`. See [Text encoding](https://docs.freecli.org/freecli/standard-cli-output.html#_text_encoding).
 - Help: [CLI Help](https://docs.freecli.org/freecli/standard-cli-help/)/ (`CH-n`).
 - Which arguments are a usage error: [CLI Dispatch](https://docs.freecli.org/freecli/standard-cli-dispatch/)/ (`CD-n`).

@@ -4,7 +4,7 @@ A CLI we build uses the FreeCLI standards and the prohelp library. Do not hand-w
 
 | Job | Where |
 | --- | --- |
-| What the command prints | [CLI Output](https://docs.freecli.org/freecli/standard-cli-output/)/ (`CO-n`). Pointer: `general/cli-output.md`. |
+| What the command prints | [CLI Output](https://docs.freecli.org/freecli/standard-cli-output/)/ (`CO-n`). Pointer: `general/cli-output.md`. A file-manager launch also follows `CO-28` to `CO-34` and skill `cli-file-manager-launch`. |
 | Help | [CLI Help](https://docs.freecli.org/freecli/standard-cli-help/)/ (`CH-n`). The text is an authored `help.kdl`, rendered by [prohelp](https://github.com/FreeCLI/prohelp). |
 | Which arguments are errors | [CLI Dispatch](https://docs.freecli.org/freecli/standard-cli-dispatch/)/ (`CD-n`). |
 | More than one process | [Service Manager](https://docs.freecli.org/freecli/standard-service-manager/)/ (`SM-n`). Pointer: `general/service-manager.md`. |
