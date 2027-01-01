@@ -175,7 +175,7 @@ export function findDarkModeTextGaps(svg, { fileLabel = 'diagram.svg', namespace
   return gaps.map((g) => `${fileLabel}: ${g}`)
 }
 
-/** Strip authoring-only keys before passing a manifest to @dev-centr/themed-svg. */
+/** Strip authoring-only keys before passing a manifest to @devcentr/themed-svg. */
 export function manifestForTransformer(manifest) {
   if (!manifest || typeof manifest !== 'object') return manifest
   const { borrowFromLight, 'x-devcentr-borrow-from-light': _x, ...rest } = manifest
