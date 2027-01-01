@@ -15,6 +15,15 @@ Every web or UI design includes both a light mode and a dark mode.
 - Do not add an explicit "System" setting. When the OS theme changes, clear any manual override so the UI follows the new system theme.
 - Label that control with an icon, never with the words Light or Dark.
 - A short-lived notice, such as the file-manager CLI launch window, follows the system theme and has no theme control. See `general/cli-file-manager-launch.md`.
+- Helper windows and helper processes that are not independent apps follow the parent window theme live. Pass a parent theme handle or mapping into those windows.
+
+## No version in window chrome (required)
+
+Do not put the current app version in a window top bar, title bar, header, or toolbar chip. A version string in primary chrome is clutter.
+
+Put the current version in **Settings → Updates & Diagnostics**, About, and `--version`. Version switching, if the product has it, lives with that Settings surface.
+
+This rule overrides the impulse to surface `vX.Y.Z` from skill `gui-updates-and-diagnostics`. That skill still requires the version on the Settings Updates card, in logs, and in debug info.
 
 After designing a page, load skill **`view-conformance`** and run `dev-centr/ui-check` in light and dark until it passes. See that rule for the intentional-exception carve-out and the suppressions file.
 

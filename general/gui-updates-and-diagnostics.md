@@ -24,7 +24,7 @@ Mount the view directly inside the app's **Settings** surface (as an **Updates &
 
 ### 1. Version & Updates
 
-- Current version (`vX.Y.Z`), build ID / commit SHA, and install channel badge (`direct`, `winget`, `msstore`, `homebrew`, `package_manager`, `scoop`, `store`, `dev`)
+- Current version (`vX.Y.Z`), build ID / commit SHA, and install channel badge (`direct`, `winget`, `msstore`, `homebrew`, `package_manager`, `scoop`, `store`, `dev`). Show the current version on this Settings card. Do not put it in the window top bar, title bar, or header chip (`general/ux-defaults.md`).
 - Live status line (idle, checking, up to date, update available, externally managed, disabled by policy, error) plus download progress or native upgrade command when externally managed
 - **Check for updates** button (always present)
 - **Install update & restart** button when `canApply` is true (verified SHA-256 direct install), or **View release** / Store link when externally managed

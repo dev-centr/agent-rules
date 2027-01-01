@@ -24,7 +24,7 @@ See [reference.md](reference.md) for package coordinates across every stack.
    - Emit the rotating startup banner (`vX.Y.Z`, build ID, target triplet, install channel) into `<appId>.log`.
 2. **Standardized 3-card Settings -> Updates & Diagnostics page**:
    - Mount inside Settings (dedicated Settings tab/section, or tray **Settings…** / **Updates & Diagnostics…** window for tray apps).
-   - **Card 1 — Version & Updates**: current version (`vX.Y.Z`), build ID, install channel badge, status text, **Check for updates** button, **Install update & restart** (direct verified installs only) or native upgrade instructions / **View release** link, and **Check automatically on startup** toggle.
+   - **Card 1 — Version & Updates**: current version (`vX.Y.Z`), build ID, install channel badge, status text, **Check for updates** button, **Install update & restart** (direct verified installs only) or native upgrade instructions / **View release** link, and **Check automatically on startup** toggle. Show that version on this Settings card. Do not put the current version in the window top bar, title bar, or header chip (`ux-defaults`).
    - **Card 2 — Debug Information**: redacted OS/arch, toolkit, channel/policy, daemon health, config dir summary, **Copy debug info** button, and **Export debug dump…** button.
    - **Card 3 — Application Logs**: active log file path + logs folder path, clickable **Open log file** and **Open logs folder** actions, and **Debug logging (verbose)** toggle.
 3. **Update safety & handoff**:

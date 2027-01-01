@@ -8,7 +8,8 @@ description: >-
   headers, Cloudflare-style footer, inline prose links underlined), light/dark
   modes (prefers-color-scheme, iconified header toggle, OS change clears
   override), stable modal/dialog height on tab switch (min-height clamp, ghost
-  scrollbar), or advisory non-blocking ui-check UX defaults.
+  scrollbar), version in the top bar / title bar / header chip, current version
+  display in window chrome, or advisory non-blocking ui-check UX defaults.
 ---
 
 # UX defaults
@@ -24,6 +25,13 @@ Apply [`general/ux-defaults.md`](../../general/ux-defaults.md). The human write-
 3. Provide a UI control to switch themes. Prefer an iconified light/dark state-change button in the top-right of the header, not a dropdown, when a button will do. Do not label that control with the words Light or Dark.
 4. Do not add an explicit "System" setting. When the OS theme changes, clear any manual override so the UI follows the new system theme.
 5. A short-lived notice, such as the file-manager CLI launch window, follows the system theme and has no theme control.
+6. Helper windows that are not independent apps follow the parent window theme live.
+
+## No version in window chrome (required)
+
+1. Do not put the current app version in a window top bar, title bar, header, or toolbar chip.
+2. Put the current version in Settings → Updates & Diagnostics, About, and `--version`.
+3. This overrides the impulse from skill `gui-updates-and-diagnostics` to show `vX.Y.Z` in primary chrome. That skill still owns the Settings Updates card.
 6. After designing a page, load skill **`view-conformance`** and run `dev-centr/ui-check` until it passes (see that skill for the intentional-exception carve-out and the suppressions file).
 
 ## Stable dialog height across option switches (required)
