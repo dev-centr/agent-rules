@@ -1,0 +1,18 @@
+= 2027-01-01
+:hide-page:
+:navtree-parent: changelog.adoc
+:page-audience: Maintainers and harness authors consuming dev-centr/agent-rules
+:page-usage-context: Changelog detail for the file-manager launch detector correction
+:page-orig-author: name=Ryan Johnson; harness=Cursor; model=Composer
+:page-last-author: name=Ryan Johnson; harness=Cursor; model=Composer
+:page-last-edited: 2027-01-01
+
+== IDE terminal is not a file-manager launch
+
+The notice is for a person who started a CLI from a file manager and is not already watching a terminal. Cursor and other IDE terminals run commands on a ConPTY whose root process is alone on that console, so the old Windows test treated those runs as Explorer launches.
+
+The rule and skill now say a ConPTY session is a watched terminal unless a file manager started it and no shell sits in between.
+
+== What changed
+
+* Updated `general/cli-file-manager-launch.md` and skill `cli-file-manager-launch`.

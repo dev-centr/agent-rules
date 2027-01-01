@@ -22,6 +22,11 @@ endif::[]
 
 == 2027-01-01
 
+=== IDE terminal is not a file-manager launch
+
+* The file-manager notice rule now says a Cursor or VS Code ConPTY session is a terminal the person is already watching.
+* Detail: xref:changelog-details/2027-01-01 - IDE terminal is not a file-manager launch.adoc[IDE terminal is not a file-manager launch].
+
 === Notice relaunch must not open the GUI
 
 * A GUI binary that also has commands must send `--dui-cli-notice` through the launch wrapper before it opens the real window.

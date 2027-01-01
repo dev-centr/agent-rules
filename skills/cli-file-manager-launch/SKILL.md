@@ -21,7 +21,7 @@ A shell launch, a pipe, CI, or an agent is not this case. Leave that output on t
 
 ## What to show
 
-1. Detect the launch before the command's normal exit. On Windows, the process owns the console when it is the only process on that console and stdout is the console. A windowed binary with no stdout, started by a file manager, counts too.
+1. Detect the launch before the command's normal exit. On Windows, a classic console launch owns the console when it is the only process on that console and stdout is the console. A ConPTY session used by Cursor, VS Code, or Windows Terminal can look the same; treat that as a file-manager launch only when a file manager is in the ancestry and no shell sits in between. An IDE or agent host, `CURSOR_AGENT`, `VSCODE_PID`, or `TERM_PROGRAM=vscode` means the person is already watching a terminal. A windowed binary with no stdout, started by a file manager, counts too.
 2. Show a small window with a plain sentence about what they started and the text the command printed.
 3. Keep that window open after the command process exits, with the output still readable, until the person closes it. Start the notice in its own process so the command can exit. Freezing the command until Close is allowed only when the output stays visible and the person can tell the window belongs to that command.
 4. If the command is a service, show the window while it runs. Say that closing the window leaves it running. Do not stop the service when the window closes. When the service exits, leave the notice open with the output frozen.

@@ -6,7 +6,7 @@ This applies to every CLI we ship, and to every DUI app that also has a command-
 
 ## What the window does
 
-- A terminal, script, pipe, CI, or agent launch keeps the usual console output and does not open the window.
+- A terminal, script, pipe, CI, or agent launch keeps the usual console output and does not open the window. A Cursor or VS Code terminal is a terminal even when the process is alone on a ConPTY.
 - The notice stays open after the command process exits, and the captured output stays readable until the person closes the window. Run the notice in its own process. Do not tie the window's life to the command process.
 - A service started this way shows the window while it runs. Closing the window does not stop the service. When the service exits, the notice stays open with the output frozen.
 - The output area scrolls. Close sits on the right of a bottom bar.
