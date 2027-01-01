@@ -22,6 +22,11 @@ endif::[]
 
 == 2027-01-01
 
+=== Notice relaunch must not open the GUI
+
+* A GUI binary that also has commands must send `--dui-cli-notice` through the launch wrapper before it opens the real window.
+* Detail: xref:changelog-details/2027-01-01 - file-manager notice relaunch.adoc[Notice relaunch must not open the GUI].
+
 === File-manager notice stays after the command
 
 * The file-manager notice stays open after the command exits, with the captured output still readable.

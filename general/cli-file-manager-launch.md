@@ -17,6 +17,7 @@ This applies to every CLI we ship, and to every DUI app that also has a command-
 ## How to implement it
 
 - A D tool imports `dui.cli_launch` and `dui.window.cli_launch_window`. Wrap a command with `runCliWithLaunchWindow`. Wrap a service with `runServiceWithLaunchWindow`. Those wrappers start the notice in a separate process. Pass `designatedGuiTitle` when a separate window exists.
+- The notice relaunches the same binary with `--dui-cli-notice`. A GUI entry that opens its own window must send that flag through `runCliWithLaunchWindow` before it opens the real window. Otherwise the relaunch opens the GUI instead of the notice.
 - A CLI that cannot link DUI detects the launch itself, writes the captured output to a file or pipe, starts `dui-cli-notice` (`dlang-supplemental/dui`, `tools/cli-notice`), and exits without waiting for the notice to close.
 - Do not add a Launch button.
 - Do not add a Light or Dark button.

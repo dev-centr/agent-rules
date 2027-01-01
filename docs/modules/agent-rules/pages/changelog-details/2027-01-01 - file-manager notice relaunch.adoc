@@ -1,0 +1,16 @@
+= 2027-01-01
+:hide-page:
+:navtree-parent: changelog.adoc
+:page-audience: Maintainers and harness authors consuming dev-centr/agent-rules
+:page-usage-context: Changelog detail for the file-manager notice relaunch rule
+:page-orig-author: name=Ryan Johnson; harness=Cursor; model=Composer
+:page-last-author: name=Ryan Johnson; harness=Cursor; model=Composer
+:page-last-edited: 2027-01-01
+
+== Notice relaunch must not open the GUI
+
+The notice stays open by relaunching the same binary with `--dui-cli-notice`. A GUI entry that only wraps known commands can treat that relaunch as a normal start and open the real window. The rule now says the GUI entry must send that flag through the launch wrapper first.
+
+== What changed
+
+* Updated `general/cli-file-manager-launch.md` and skill `cli-file-manager-launch`.

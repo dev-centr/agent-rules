@@ -32,6 +32,7 @@ A shell launch, a pipe, CI, or an agent is not this case. Leave that output on t
 ## How to wire it
 
 - D: `import dui.cli_launch` and `import dui.window.cli_launch_window`. Command: `runCliWithLaunchWindow`. Service: `runServiceWithLaunchWindow`. The wrapper starts the notice process.
+- The notice relaunches the same binary with `--dui-cli-notice`. If the binary also opens a GUI, handle that flag with `runCliWithLaunchWindow` before opening the real window.
 - Another language: detect the launch in the CLI, capture its output, then start `dui-cli-notice --tool "<name>" --gui "<window title>" --exit <code> --file <output>` and exit without waiting for the notice. `dui-cli-notice --probe` only reports the helper's own launch.
 - `DUI_CLI_WINDOW=0` disables the window. `DUI_CLI_WINDOW=force` shows it. CI does not show it.
 
