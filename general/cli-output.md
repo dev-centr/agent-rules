@@ -9,7 +9,7 @@ The standard is canonical. Do not copy it here; read it when designing what a co
 - Routine checks, progress, and dependency warnings go to a sectioned log (one-line summary at most, pointing at the log section).
 - Failures print the reason inline; never make someone open the log to learn why it failed.
 - On Windows, console text is UTF-16 via WriteConsoleW and everything else is raw UTF-8; never change the console code page (CO-21 to CO-26).
-- A launch from a file manager shows a small notice window with a plain explanation and the command output. A separate GUI is named by window title only; the notice does not start it (CO-28 to CO-34). Detail: `general/cli-file-manager-launch.md`. Skill `cli-file-manager-launch`.
+- A launch from a file manager shows a small notice window with a plain explanation and the command output. The notice stays open after the command exits. A separate GUI is named by window title only; the notice does not start it (CO-28 to CO-36). Detail: `general/cli-file-manager-launch.md`. Skill `cli-file-manager-launch`.
 - Provide `--verbose` (+ `<TOOL>_VERBOSE`), `--json` / JSON Lines, per-OS log locations with rotation, meaningful exit codes, results on stdout and diagnostics on stderr.
 
 Cite requirement ids (`CO-n`) in reviews and issues.

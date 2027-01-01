@@ -13,6 +13,8 @@ Every web or UI design includes both a light mode and a dark mode.
 - Detect the system theme with `prefers-color-scheme` and update the UI live when the OS theme changes.
 - Provide a UI control to switch themes. Prefer an iconified light/dark state-change button in the top-right of the header, not a dropdown, when a button will do.
 - Do not add an explicit "System" setting. When the OS theme changes, clear any manual override so the UI follows the new system theme.
+- Label that control with an icon, never with the words Light or Dark.
+- A short-lived notice, such as the file-manager CLI launch window, follows the system theme and has no theme control. See `general/cli-file-manager-launch.md`.
 
 After designing a page, load skill **`view-conformance`** and run `dev-centr/ui-check` in light and dark until it passes. See that rule for the intentional-exception carve-out and the suppressions file.
 

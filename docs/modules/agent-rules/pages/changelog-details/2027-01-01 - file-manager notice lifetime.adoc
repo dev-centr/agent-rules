@@ -1,0 +1,19 @@
+= 2027-01-01
+:hide-page:
+:navtree-parent: changelog.adoc
+:page-audience: Maintainers and harness authors consuming dev-centr/agent-rules
+:page-usage-context: Changelog detail for the file-manager notice lifetime and layout rule
+:page-orig-author: name=Ryan Johnson; harness=Cursor; model=Composer
+:page-last-author: name=Ryan Johnson; harness=Cursor; model=Composer
+:page-last-edited: 2027-01-01
+
+== File-manager notice stays after the command
+
+A notice that dies with the command leaves the person with a flash and no way to read what happened. The rule now requires the notice to stay open after the command exits, with the output still readable.
+
+== What changed
+
+* Updated `general/cli-file-manager-launch.md` and skill `cli-file-manager-launch`.
+* The output area scrolls. Close sits on the right of a bottom bar.
+* The notice follows the system theme and has no theme control. A lasting window still uses an iconified light and dark button.
+* FreeCLI CLI Output `CO-29`, `CO-35`, and `CO-36` are the requirement text.

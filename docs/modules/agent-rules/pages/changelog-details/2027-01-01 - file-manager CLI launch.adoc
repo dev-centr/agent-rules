@@ -1,0 +1,19 @@
+= 2027-01-01
+:hide-page:
+:navtree-parent: changelog.adoc
+:page-audience: Maintainers and harness authors consuming dev-centr/agent-rules
+:page-usage-context: Changelog detail for the file-manager CLI launch notice rule and skill
+:page-orig-author: name=Ryan Johnson; harness=Cursor; model=Composer
+:page-last-author: name=Ryan Johnson; harness=Cursor; model=Composer
+:page-last-edited: 2027-01-01
+
+== File-manager CLI launch notice
+
+A CLI started from a file manager used to open a console that closed before anyone could read it. This change records the required notice window as a portable rule and skill.
+
+== What changed
+
+* Added `general/cli-file-manager-launch.md` and skill `cli-file-manager-launch`.
+* Pointed `user.md`, `general/freecli-cli.md`, and `skills/CATALOG.md` at that rule.
+* The notice names a separate GUI by its window title. It does not start that GUI.
+* FreeCLI CLI Output `CO-28` through `CO-34` is the requirement text.

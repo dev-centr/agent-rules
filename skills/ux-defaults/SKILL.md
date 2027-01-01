@@ -21,9 +21,10 @@ Apply [`general/ux-defaults.md`](../../general/ux-defaults.md). The human write-
 
 1. Every web or UI design includes both a light mode and a dark mode.
 2. Detect the system theme with `prefers-color-scheme` and update the UI live when the OS theme changes.
-3. Provide a UI control to switch themes. Prefer an iconified light/dark state-change button in the top-right of the header, not a dropdown, when a button will do.
+3. Provide a UI control to switch themes. Prefer an iconified light/dark state-change button in the top-right of the header, not a dropdown, when a button will do. Do not label that control with the words Light or Dark.
 4. Do not add an explicit "System" setting. When the OS theme changes, clear any manual override so the UI follows the new system theme.
-5. After designing a page, load skill **`view-conformance`** and run `dev-centr/ui-check` until it passes (see that skill for the intentional-exception carve-out and the suppressions file).
+5. A short-lived notice, such as the file-manager CLI launch window, follows the system theme and has no theme control.
+6. After designing a page, load skill **`view-conformance`** and run `dev-centr/ui-check` until it passes (see that skill for the intentional-exception carve-out and the suppressions file).
 
 ## Stable dialog height across option switches (required)
 

@@ -3,8 +3,8 @@
 :page-audience: Maintainers and readers tracking functional history of this component
 :page-usage-context: Timeline index on the docs hub; detail pages under `changelog-details/` inherit this audience unless scoped narrower
 :page-orig-author: Ryan Johnson
-:page-last-author: name=Ryan Johnson; harness=antigravity; model=gemini-4-neon
-:page-last-edited: 2026-12-31
+:page-last-author: name=Ryan Johnson; harness=Cursor; model=Composer
+:page-last-edited: 2027-01-01
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -19,6 +19,22 @@ Latest contributor:: {page-last-author}
 Last updated:: {page-last-edited}
 ****
 endif::[]
+
+== 2027-01-01
+
+=== File-manager notice stays after the command
+
+* The file-manager notice stays open after the command exits, with the captured output still readable.
+* The output area scrolls, Close sits on the right of a bottom bar, and the notice follows the system theme with no theme control.
+* A lasting window still uses an iconified light and dark button, never the words Light or Dark.
+* Detail: xref:changelog-details/2027-01-01 - file-manager notice lifetime.adoc[File-manager notice stays after the command].
+
+=== File-manager CLI launch notice
+
+* Added portable rule `general/cli-file-manager-launch.md` and skill `cli-file-manager-launch`.
+* A CLI started from a file manager shows a small notice window with a plain explanation and the command output.
+* When the tool has a separate GUI, the notice names that window title and does not start the GUI.
+* Detail: xref:changelog-details/2027-01-01 - file-manager CLI launch.adoc[File-manager CLI launch notice].
 
 == 2026-12-31
 
