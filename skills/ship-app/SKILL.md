@@ -39,6 +39,7 @@ Treat these as required or adapted per the delivery-class matrix **before** call
 - Update path
 - Installer / package
 - **App icon (blocking):** a designed logo wired into the exe resource, window and taskbar, Start-menu shortcut, installer, and web favicon. Skill `app-icon`; `node $AGENT_RULES_PATH/skills/app-icon/check-app-icon.mjs <repo>` must pass. The shipping checklist fails, and the app is not tagged, released or called 1.0, while it does not.
+- **Single-instance design & exact-version scoping:** During initial app design and scaffolding, always explicitly decide whether the app should be a singleton or multi-instance. If it is a singleton, scope its single-instance lock (mutex, window class / lookup key, lockfile, Tauri single-instance id) to its **exact version string** so different versions can run side by side for comparison while re-launching the same exact version brings its window forward with foreground activation and pulse glow (`general/ux-defaults.md`).
 - CI release pipeline (current action majors per `general/github-actions-versions.md`; `.github/dependabot.yml` for github-actions, grouped, monthly; split fast artifact-free CI from tag/`workflow_dispatch` packaging, and set `retention-days` on every upload — `general/ci-artifact-retention.md`, skill `polyglot-ci`)
 
 Copy the matching **delivery-class** auxiliary matrix (desktop / web / mobile) into the project plan; ship Band A first.

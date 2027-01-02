@@ -9,7 +9,8 @@ description: >-
   modes (prefers-color-scheme, iconified header toggle, OS change clears
   override), stable modal/dialog height on tab switch (min-height clamp, ghost
   scrollbar), version in the top bar / title bar / header chip, current version
-  display in window chrome, or advisory non-blocking ui-check UX defaults.
+  display in window chrome, singleton, single-instance, version-scoped
+  singleton, or advisory non-blocking ui-check UX defaults.
 ---
 
 # UX defaults
@@ -26,6 +27,13 @@ Apply [`general/ux-defaults.md`](../../general/ux-defaults.md). The human write-
 4. Do not add an explicit "System" setting. When the OS theme changes, clear any manual override so the UI follows the new system theme.
 5. A short-lived notice, such as the file-manager CLI launch window, follows the system theme and has no theme control.
 6. Helper windows that are not independent apps follow the parent window theme live.
+
+## Singleton design & exact-version scoping (required)
+
+1. During initial app design and scaffolding, always explicitly decide whether the app should be a singleton (single-instance) or allow multiple instances.
+2. When an app is a singleton, scope its single-instance identity (Win32 named mutex, window class / lookup key, POSIX lockfile, Tauri single-instance identifier) to its **exact version string** (e.g., `Local\DevCentr.<App>.v<sanitizedExactVersion>` and `<WindowClass>_v<sanitizedExactVersion>`) so different versions — including prerelease/build metadata — can run side by side for comparison.
+3. Re-launching the *same exact version* restores without un-maximizing, recovers off-screen windows, brings the existing window reliably to the foreground, and plays a brief (~750ms) accent pulse glow (with reduced-motion fallback).
+4. Reuse shared helpers: `dui.window.single_instance` (D/DUI), `app_essentials.single_instance` / `app_essentials_d.single_instance` (standalone D), and `app_essentials::single_instance` (Rust/Tauri).
 
 ## No version in window chrome (required)
 

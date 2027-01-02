@@ -82,13 +82,16 @@ Make the category headers smaller than the links, in sentence case, with no all-
 
 Leave inline prose links underlined. Those are in running text, not a nav column, and the underline is how readers tell them apart from the words around them.
 
-## Singleton re-launch foreground & pulse glow (required)
+## Singleton design, exact-version scoping, foreground & pulse glow (required)
 
-When a user launches an already-running single-instance desktop app (for example, from the Start Menu, desktop shortcut, taskbar, or another launcher), the running window must:
+1. **Decide single-instance vs. multi-instance during initial design:** Whenever designing or scaffolding a desktop app, explicitly decide whether it should be a singleton (single-instance) or allow multiple instances.
+2. **Version-scoped singletons (required):** Every singleton app MUST scope its single-instance identity (Win32 named mutex, window class / window-lookup key, POSIX lockfile, Tauri single-instance identifier) to its **exact version string** (e.g., `Local\DevCentr.<App>.v<sanitizedExactVersion>` and `<WindowClass>_v<sanitizedExactVersion>`). Different versions (including distinct prerelease/build metadata) must be able to open side by side for comparison, while re-launching the *same exact version* restores, focuses, and plays the accent pulse glow on the existing window.
+
+When a user launches an already-running instance of the same exact version (for example, from the Start Menu, desktop shortcut, taskbar, or another launcher), the running window must:
 
 1. **Restore without un-maximizing** — call `SW_RESTORE` only when minimized (`IsIconic`), otherwise `SW_SHOW` if hidden so maximized windows stay maximized.
 2. **Recover off-screen windows** — if the window is no longer on any connected monitor, move it onto the primary work area.
 3. **Reliably come to the foreground** — pass foreground rights from the launching second instance (`AllowSetForegroundWindow` + synchronous `SendMessageTimeoutW` when targeting an `HWND`), and handle Windows' foreground lock cleanly on the receiving window (`BringWindowToTop` / `SetForegroundWindow`, falling back to temporary `AttachThreadInput` + brief `HWND_TOPMOST`/`HWND_NOTOPMOST` bounce when needed).
 4. **Play a brief (~750ms) accent pulse glow** — pulse the window border and a click-through hollow layered halo (`WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE`; outer halo when normal, inset perimeter glow when maximized) in the app's accent color, with reduced-motion fallback to a calm steady highlight.
 
-Shared helpers live in `dui.window.single_instance` (D/DUI), `app_essentials.single_instance` (standalone D), and `app_essentials::single_instance` (Rust/Tauri).
+Shared version-scoping and activation helpers live in `dui.window.single_instance` (D/DUI), `app_essentials.single_instance` / `app_essentials_d.single_instance` (standalone D), and `app_essentials::single_instance` (Rust/Tauri).
